@@ -18,6 +18,6 @@ Map<String, dynamic> _$ChatMessagesUpdateRequestToJson(
   ChatMessagesUpdateRequest instance,
 ) => <String, dynamic>{
   'messageId': instance.messageId,
-  'text': ?instance.text,
-  'fileId': ?instance.fileId,
+  'text': instance.text,
+  'fileId': instance.fileId,
 };

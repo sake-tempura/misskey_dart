@@ -52,7 +52,7 @@ abstract mixin class $ChatMessagesUpdateRequestCopyWith<$Res>  {
   factory $ChatMessagesUpdateRequestCopyWith(ChatMessagesUpdateRequest value, $Res Function(ChatMessagesUpdateRequest) _then) = _$ChatMessagesUpdateRequestCopyWithImpl;
 @useResult
 $Res call({
- String messageId, String? text, String? fileId
+ String messageId,@JsonKey(includeIfNull: true) String? text,@JsonKey(includeIfNull: true) String? fileId
 });
 
 

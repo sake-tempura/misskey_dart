@@ -7,8 +7,8 @@ part 'chat_messages_update_request.g.dart';
 @JsonSerializable()
 class const ChatMessagesUpdateRequest({
   required final String messageId,
-  required final String? text,
-  required final String? fileId,
+  @JsonKey(includeIfNull: true) required final String? text,
+  @JsonKey(includeIfNull: true) required final String? fileId,
 }) with _$ChatMessagesUpdateRequest {
   factory fromJson(Map<String, Object?> json) =>
       _$ChatMessagesUpdateRequestFromJson(json);
