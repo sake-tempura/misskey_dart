@@ -30,6 +30,8 @@ class const NoteDraft({
   final NoteChannelInfo? channel,
   final bool? localOnly,
   final ReactionAcceptance? reactionAcceptance,
+  final NotesScheduledDelete? scheduledDelete,
+  final NoteDeliveryTargets? deliveryTargets,
   @EpocTimeDateTimeConverter() final DateTime? scheduledAt,
   final bool? isActuallyScheduled,
 }) with _$NoteDraft {
