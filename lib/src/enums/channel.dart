@@ -20,6 +20,9 @@ sealed class const Channel._() with _$Channel {
   /// ロールタイムライン
   const factory roleTimeline() = _RoleTimeline;
 
+  /// リレータイムライン
+  const factory relayTimeline() = _RelayTimeline;
+
   /// チャンネル
   const factory channel() = _ChannelType;
 
@@ -68,6 +71,7 @@ sealed class const Channel._() with _$Channel {
     'globalTimeline': Channel.globalTimeline(),
     'hybridTimeline': Channel.hybridTimeline(),
     'roleTimeline': Channel.roleTimeline(),
+    'relayTimeline': Channel.relayTimeline(),
     'channel': Channel.channel(),
     'userList': Channel.userList(),
     'hashtag': Channel.hashtag(),

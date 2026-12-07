@@ -70,6 +70,12 @@ abstract class UserDetailed implements User {
   String? get pinnedPageId;
   Map<String, dynamic>? get pinnedPage;
   bool get publicReactions;
+  String? get listenbrainz;
+  bool? get hideActivity;
+  bool? get hideNoteFromOverview;
+  bool? get hidePublicNotes;
+  bool? get hideHomeNotes;
+  bool? get hideLocalOnlyNotes;
   // Deleted in Misskey 2023.12.0
   FFVisibility? get ffVisibility;
   FFVisibility? get followersVisibility;
@@ -185,6 +191,12 @@ class const UserDetailedNotMe({
   @override final Map<String, dynamic>? pinnedPage,
   // Added in Misskey 12.93.0
   @override final bool publicReactions = false,
+  @override final String? listenbrainz,
+  @override final bool? hideActivity,
+  @override final bool? hideNoteFromOverview,
+  @override final bool? hidePublicNotes,
+  @override final bool? hideHomeNotes,
+  @override final bool? hideLocalOnlyNotes,
 
   /// removed at 2023.12.0"
   @override
@@ -271,6 +283,12 @@ class const UserDetailedNotMeWithRelations({
   @override final Map<String, dynamic>? pinnedPage,
   // Added in Misskey 12.93.0
   @override final bool publicReactions = false,
+  @override final String? listenbrainz,
+  @override final bool? hideActivity,
+  @override final bool? hideNoteFromOverview,
+  @override final bool? hidePublicNotes,
+  @override final bool? hideHomeNotes,
+  @override final bool? hideLocalOnlyNotes,
 
   /// removed at 2023.12.0"
   @override
@@ -369,6 +387,12 @@ class const MeDetailed({
   @override final Map<String, dynamic>? pinnedPage,
   // Added in Misskey 12.93.0
   @override final bool publicReactions = false,
+  @override final String? listenbrainz,
+  @override final bool? hideActivity,
+  @override final bool? hideNoteFromOverview,
+  @override final bool? hidePublicNotes,
+  @override final bool? hideHomeNotes,
+  @override final bool? hideLocalOnlyNotes,
 
   /// removed at 2023.12.0"
   @override
@@ -408,6 +432,13 @@ class const MeDetailed({
   final bool autoSensitive = false,
   required final bool carefulBot,
   required final bool autoAcceptFollowed,
+  final bool? autoRejectFollowRequest,
+  final bool? autoFollowBack,
+  final bool? autoFollowOnMove,
+  final UserOutboxFilter? outboxFilter,
+  final UserWebFeedFilter? webFeedFilter,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final ReceiveSpecifiedNotesFrom? receiveSpecifiedNotesFrom,
   // Added in Misskey 2026.10.1
   final int? followApprovalLocalSeconds,
   // Added in Misskey 2026.10.1
@@ -441,6 +472,7 @@ class const MeDetailed({
   @MuteWordsConverter() final List<MuteWord>? hardMutedWords,
   // Added in Misskey 12.99.0
   final List<String> mutedInstances = const [],
+  final List<String> blockedInstances = const [],
 
   /// Deprecated in Misskey 2023.9.2
   final List<String>? mutingNotificationTypes,
@@ -503,6 +535,34 @@ class const UserBadgeRole({
   factory fromJson(Map<String, Object?> json) => _$UserBadgeRoleFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserBadgeRoleToJson(this);
+}
+
+enum ReceiveSpecifiedNotesFrom { all, following, nobody }
+
+@freezed
+@JsonSerializable()
+class const UserOutboxFilter({
+  final bool public = true,
+  @JsonKey(name: 'public_non_ltl') final bool publicNonLtl = true,
+  final bool home = true,
+}) with _$UserOutboxFilter {
+  factory fromJson(Map<String, Object?> json) =>
+      _$UserOutboxFilterFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserOutboxFilterToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class const UserWebFeedFilter({
+  final bool disableRss = false,
+  final bool disableAtom = false,
+  final bool disableJson = false,
+}) with _$UserWebFeedFilter {
+  factory fromJson(Map<String, Object?> json) =>
+      _$UserWebFeedFilterFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UserWebFeedFilterToJson(this);
 }
 
 sealed class HideBefore;
@@ -586,6 +646,22 @@ class const UserPolicies({
   final int? mutualLinkSectionLimit, // MisskeyIO
   final int? mutualLinkLimit, // MisskeyIO
   final int? scheduleNoteMax, // CherryPick
+  final bool? canAddRoles,
+  final bool? canCreateRole,
+  final bool? canUseUnFollowNotification,
+  final bool? canUseBlockedNotification,
+  final bool? canUseUnBlockedNotification,
+  final bool? canPublicNonLtlNote,
+  final bool? canReadFollowHistory,
+  final bool? canAutoFollowBack,
+  final bool? canUseTruncate,
+  final bool? canUseMakePrivate,
+  final bool? canUpdateCounters,
+  final bool? canUseGeminiLLMAPI,
+  final bool? canSkipInviteEmailAuth,
+  final bool? canSkipInviteApproval,
+  final bool? canHomeNote,
+  final bool? canUseRemoteIconDecorations,
 }) with _$UserPolicies {
   factory fromJson(Map<String, Object?> json) => _$UserPoliciesFromJson(json);
 
@@ -647,6 +723,7 @@ class const MuteWord({final String? regExp, final List<String>? content})
 class const NotificationRecieveConfigs({
   final NotificationRecieveConfig? note,
   final NotificationRecieveConfig? follow,
+  final NotificationRecieveConfig? unfollow,
   final NotificationRecieveConfig? mention,
   final NotificationRecieveConfig? reply,
   final NotificationRecieveConfig? renote,
@@ -657,6 +734,10 @@ class const NotificationRecieveConfigs({
   final NotificationRecieveConfig? scheduledNotePostFailed,
   final NotificationRecieveConfig? receiveFollowRequest,
   final NotificationRecieveConfig? followRequestAccepted,
+  final NotificationRecieveConfig? followRequestRejected,
+  final NotificationRecieveConfig? blocked,
+  final NotificationRecieveConfig? unblocked,
+  final NotificationRecieveConfig? loginFailed,
   final NotificationRecieveConfig? roleAssigned,
   final NotificationRecieveConfig? chatRoomInvitationReceived,
   final NotificationRecieveConfig? achievementEarned,

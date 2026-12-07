@@ -129,6 +129,64 @@ class const MisskeyDriveFiles({required final ApiService _apiService}) {
     return DriveFile.fromJson(response);
   }
 
+  /// multipart uploadを開始します。
+  Future<DriveFilesCreateMultipartUploadResponse> createMultipartUpload(
+    DriveFilesCreateMultipartUploadRequest request,
+  ) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "drive/files/create-multipart-upload",
+      request.toJson(),
+    );
+    return DriveFilesCreateMultipartUploadResponse.fromJson(response);
+  }
+
+  /// multipart uploadのpartを送信します。
+  Future<DriveFilesUploadMultipartPartResponse> uploadMultipartPart(
+    DriveFilesUploadMultipartPartRequest request,
+    File fileContent,
+  ) async {
+    final response = await _apiService.postWithFile<Map<String, dynamic>>(
+      "drive/files/upload-multipart-part",
+      request.toJson(),
+      fileContent,
+    );
+    return DriveFilesUploadMultipartPartResponse.fromJson(response);
+  }
+
+  /// multipart uploadのpartをバイナリで送信します。
+  Future<DriveFilesUploadMultipartPartResponse> uploadMultipartPartAsBinary(
+    DriveFilesUploadMultipartPartRequest request,
+    Uint8List fileContent,
+  ) async {
+    final response = await _apiService.postWithBinary<Map<String, dynamic>>(
+      "drive/files/upload-multipart-part",
+      request.toJson(),
+      fileContent,
+    );
+    return DriveFilesUploadMultipartPartResponse.fromJson(response);
+  }
+
+  /// multipart uploadを完了します。
+  Future<DriveFile> completeMultipartUpload(
+    DriveFilesMultipartUploadIdRequest request,
+  ) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "drive/files/complete-multipart-upload",
+      request.toJson(),
+    );
+    return DriveFile.fromJson(response);
+  }
+
+  /// multipart uploadを中断します。
+  Future<void> abortMultipartUpload(
+    DriveFilesMultipartUploadIdRequest request,
+  ) async {
+    await _apiService.post<void>(
+      "drive/files/abort-multipart-upload",
+      request.toJson(),
+    );
+  }
+
   /// ドライブにURLからファイルを作成します。
   Future<void> uploadFromUrl(DriveFilesUploadFromUrlRequest request) async {
     await _apiService.post("drive/files/upload-from-url", request.toJson());

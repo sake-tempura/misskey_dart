@@ -45,6 +45,31 @@ class const MisskeyAntenna({required final ApiService _apiService}) {
     return Antenna.fromJson(response);
   }
 
+  /// 保存前の条件で直近ノートを試し打ちします。
+  Future<Iterable<Note>> test(AntennasTestRequest request) async {
+    final response = await _apiService.post<List>(
+      "antennas/test",
+      request.toJson(),
+    );
+    return response.map((e) => Note.fromJson(e));
+  }
+
+  /// ノートごとのアンテナmatch理由を取得します。
+  Future<Iterable<AntennasMatchInfoResponse>> matchInfo(
+    AntennasMatchInfoRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "antennas/match-info",
+      request.toJson(),
+    );
+    return response.map((e) => AntennasMatchInfoResponse.fromJson(e));
+  }
+
+  /// アンテナタイムラインからノートを除外します。
+  Future<void> removeNote(AntennasRemoveNoteRequest request) async {
+    await _apiService.post<void>("antennas/remove-note", request.toJson());
+  }
+
   /// アンテナを更新します。
   Future<void> update(AntennasUpdateRequest request) async {
     await _apiService.post("antennas/update", request.toJson());

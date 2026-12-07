@@ -4,6 +4,17 @@ import 'package:misskey_dart/src/converters/date_time_converter.dart';
 part 'notes_search_request.freezed.dart';
 part 'notes_search_request.g.dart';
 
+enum NotesSearchVisibility { all, public, home, followers, specified }
+
+enum NotesSearchWithWithoutFilter {
+  all,
+  @JsonValue('with')
+  with_,
+  without,
+}
+
+enum NotesSearchOperator { and, or }
+
 @freezed
 @JsonSerializable()
 class const NotesSearchRequest({
@@ -41,6 +52,20 @@ class const NotesSearchRequest({
 
   /// 指定すると、そのチャンネルに属するノートを検索します。userIdと併せて指定した場合、channelIdは無視されます。
   final String? channelId,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchVisibility? visibility,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchWithWithoutFilter? hasFiles,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchWithWithoutFilter? hasCw,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchWithWithoutFilter? hasReply,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchWithWithoutFilter? hasPoll,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final NotesSearchOperator? searchOperator,
+  final List<String>? excludeWords,
+  final bool? advancedSyntax,
 }) with _$NotesSearchRequest {
   factory fromJson(Map<String, dynamic> json) =>
       _$NotesSearchRequestFromJson(json);

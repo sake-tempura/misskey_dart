@@ -11,7 +11,7 @@ GetAvatarDecorationsResponse _$GetAvatarDecorationsResponseFromJson(
 ) => GetAvatarDecorationsResponse(
   id: json['id'] as String,
   name: json['name'] as String,
-  description: json['description'] as String,
+  description: json['description'] as String?,
   url: const NullableUriConverter().fromJson(json['url'] as String?),
   roleIdsThatCanBeUsedThisDecoration:
       (json['roleIdsThatCanBeUsedThisDecoration'] as List<dynamic>?)
@@ -26,7 +26,7 @@ Map<String, dynamic> _$GetAvatarDecorationsResponseToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
-  'description': instance.description,
+  'description': ?instance.description,
   'url': ?const NullableUriConverter().toJson(instance.url),
   'roleIdsThatCanBeUsedThisDecoration':
       instance.roleIdsThatCanBeUsedThisDecoration,

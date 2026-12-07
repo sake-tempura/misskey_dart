@@ -344,6 +344,14 @@ class StreamingService({
   }, id ?? roleId);
 
   @override
+  Stream<StreamingResponse> relayTimelineStream({
+    required String relayId,
+    String? id,
+  }) => addChannel(const Channel.relayTimeline(), {
+    "relayId": relayId,
+  }, id ?? relayId);
+
+  @override
   Stream<StreamingResponse> channelStream({
     required String channelId,
     String? id,

@@ -51,6 +51,7 @@ PushNotificationBody _$PushNotificationBodyFromJson(
   ),
   fileId: json['fileId'] as String?,
   message: json['message'] as String?,
+  ip: json['ip'] as String?,
   errorType: json['errorType'] as String?,
   draft: json['draft'] == null
       ? null
@@ -82,6 +83,7 @@ Map<String, dynamic> _$PushNotificationBodyToJson(
   'exportedEntity': ?_$UserExportableEntitiesEnumMap[instance.exportedEntity],
   'fileId': ?instance.fileId,
   'message': ?instance.message,
+  'ip': ?instance.ip,
   'errorType': ?instance.errorType,
   'draft': ?instance.draft?.toJson(),
 };
@@ -100,6 +102,12 @@ const _$NotificationTypeEnumMap = {
   NotificationType.edited: 'edited',
   NotificationType.receiveFollowRequest: 'receiveFollowRequest',
   NotificationType.followRequestAccepted: 'followRequestAccepted',
+  NotificationType.followRequestRejected: 'followRequestRejected',
+  NotificationType.unfollow: 'unfollow',
+  NotificationType.blocked: 'blocked',
+  NotificationType.unblocked: 'unblocked',
+  NotificationType.loginFailed: 'loginFailed',
+  NotificationType.llmModerationQueue: 'llmModerationQueue',
   NotificationType.roleAssigned: 'roleAssigned',
   NotificationType.chatRoomInvitationReceived: 'chatRoomInvitationReceived',
   NotificationType.achievementEarned: 'achievementEarned',
@@ -186,6 +194,21 @@ PushNotificationNote _$PushNotificationNoteFromJson(
       (json['mentions'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
   myReaction: json['myReaction'] as String?,
+  myReactions: (json['myReactions'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  dontShowOnLtl: json['dontShowOnLtl'] as bool? ?? false,
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
+  deleteAt: _$JsonConverterFromJson<String, DateTime>(
+    json['deleteAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
+  isHidden: json['isHidden'] as bool?,
+  hasPoll: json['hasPoll'] as bool?,
   channel: json['channel'] == null
       ? null
       : NoteChannelInfo.fromJson(json['channel'] as Map<String, dynamic>),
@@ -228,6 +251,12 @@ Map<String, dynamic> _$PushNotificationNoteToJson(
   'visibleUserIds': instance.visibleUserIds,
   'mentions': instance.mentions,
   'myReaction': ?instance.myReaction,
+  'myReactions': ?instance.myReactions,
+  'dontShowOnLtl': instance.dontShowOnLtl,
+  'deliveryTargets': ?instance.deliveryTargets?.toJson(),
+  'deleteAt': const NullableDateTimeConverter().toJson(instance.deleteAt),
+  'isHidden': ?instance.isHidden,
+  'hasPoll': ?instance.hasPoll,
   'channel': ?instance.channel?.toJson(),
   'uri': ?const NullableUriConverter().toJson(instance.uri),
   'url': ?const NullableUriConverter().toJson(instance.url),
@@ -243,6 +272,7 @@ Value? _$JsonConverterFromJson<Json, Value>(
 
 const _$NoteVisibilityEnumMap = {
   NoteVisibility.public: 'public',
+  NoteVisibility.publicNonLtl: 'public_non_ltl',
   NoteVisibility.home: 'home',
   NoteVisibility.followers: 'followers',
   NoteVisibility.specified: 'specified',

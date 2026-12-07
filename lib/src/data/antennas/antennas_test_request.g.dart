@@ -1,0 +1,72 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'antennas_test_request.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AntennasTestRequest _$AntennasTestRequestFromJson(Map<String, dynamic> json) =>
+    AntennasTestRequest(
+      src: $enumDecode(_$AntennaSourceEnumMap, json['src']),
+      userListId: json['userListId'] as String?,
+      keywords: (json['keywords'] as List<dynamic>)
+          .map((e) => (e as List<dynamic>).map((e) => e as String).toList())
+          .toList(),
+      excludeKeywords: (json['excludeKeywords'] as List<dynamic>)
+          .map((e) => (e as List<dynamic>).map((e) => e as String).toList())
+          .toList(),
+      mustExcludeKeywords: (json['mustExcludeKeywords'] as List<dynamic>?)
+          ?.map((e) => (e as List<dynamic>).map((e) => e as String).toList())
+          .toList(),
+      expression: json['expression'] as String?,
+      keywordMode: $enumDecodeNullable(
+        _$AntennaKeywordModeEnumMap,
+        json['keywordMode'],
+        unknownValue: JsonKey.nullForUndefinedEnumValue,
+      ),
+      users: (json['users'] as List<dynamic>).map((e) => e as String).toList(),
+      caseSensitive: json['caseSensitive'] as bool,
+      localOnly: json['localOnly'] as bool?,
+      excludeBots: json['excludeBots'] as bool?,
+      withReplies: json['withReplies'] as bool,
+      withFile: json['withFile'] as bool,
+      excludeNotesInSensitiveChannel:
+          json['excludeNotesInSensitiveChannel'] as bool?,
+      onlyFollowers: json['onlyFollowers'] as bool?,
+      limit: (json['limit'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$AntennasTestRequestToJson(
+  AntennasTestRequest instance,
+) => <String, dynamic>{
+  'src': _$AntennaSourceEnumMap[instance.src]!,
+  'userListId': ?instance.userListId,
+  'keywords': instance.keywords,
+  'excludeKeywords': instance.excludeKeywords,
+  'mustExcludeKeywords': ?instance.mustExcludeKeywords,
+  'expression': ?instance.expression,
+  'keywordMode': ?_$AntennaKeywordModeEnumMap[instance.keywordMode],
+  'users': instance.users,
+  'caseSensitive': instance.caseSensitive,
+  'localOnly': ?instance.localOnly,
+  'excludeBots': ?instance.excludeBots,
+  'withReplies': instance.withReplies,
+  'withFile': instance.withFile,
+  'excludeNotesInSensitiveChannel': ?instance.excludeNotesInSensitiveChannel,
+  'onlyFollowers': ?instance.onlyFollowers,
+  'limit': ?instance.limit,
+};
+
+const _$AntennaSourceEnumMap = {
+  AntennaSource.home: 'home',
+  AntennaSource.all: 'all',
+  AntennaSource.users: 'users',
+  AntennaSource.usersBlackList: 'users_blacklist',
+  AntennaSource.list: 'list',
+};
+
+const _$AntennaKeywordModeEnumMap = {
+  AntennaKeywordMode.literal: 'literal',
+  AntennaKeywordMode.regex: 'regex',
+};

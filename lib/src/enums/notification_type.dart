@@ -14,6 +14,12 @@ enum NotificationType {
   edited, // Sharkey
   receiveFollowRequest,
   followRequestAccepted,
+  followRequestRejected,
+  unfollow,
+  blocked,
+  unblocked,
+  loginFailed,
+  llmModerationQueue,
   roleAssigned,
   chatRoomInvitationReceived,
   achievementEarned,

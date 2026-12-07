@@ -60,6 +60,38 @@ class MisskeyI({required final ApiService _apiService}) {
     return MeDetailed.fromJson(response);
   }
 
+  /// 配送先制御で使うフォロワーサーバー一覧を取得します。
+  Future<IFollowersServersResponse> followersServers() async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "i/followers-servers",
+      {},
+    );
+    return IFollowersServersResponse.fromJson(response);
+  }
+
+  /// アカウント整理を実行します。
+  Future<void> truncateAccount(ITruncateAccountRequest request) async {
+    await _apiService.post<void>("i/truncate-account", request.toJson());
+  }
+
+  /// 不審ログイン判定に使う自分のlogin footprintを取得します。
+  Future<Iterable<Signin>> loginRiskFootprints(
+    ILoginRiskFootprintsRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "i/login-risk-footprints",
+      request.toJson(),
+    );
+    return response.map((e) => Signin.fromJson(e));
+  }
+
+  /// プロフィールカウントを手動上書きします。
+  Future<void> profileCountsControl(
+    IProfileCountsControlRequest request,
+  ) async {
+    await _apiService.post<void>("i/profile-counts-control", request.toJson());
+  }
+
   /// いいねしたページの一覧を取得します。
   Future<Iterable<IPageLikesResponse>> pageLikes(
     IPageLikesRequest request,

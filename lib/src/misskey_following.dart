@@ -40,6 +40,17 @@ class MisskeyFollowing({required final ApiService _apiService}) {
     return UserLite.fromJson(response);
   }
 
+  /// フォロー/フォロー解除/ブロック履歴を取得します。
+  Future<Iterable<FollowingHistoryResponse>> history(
+    FollowingHistoryRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "following/history",
+      request.toJson(),
+    );
+    return response.map((e) => FollowingHistoryResponse.fromJson(e));
+  }
+
   /// フォロー中のすべての人の状態を変更します。
   Future<void> updateAll(FollowingUpdateAllRequest request) async {
     await _apiService.post<void>("following/update-all", request.toJson());
@@ -71,6 +82,17 @@ class const MisskeyFollowingRequests({required final ApiService _apiService}) {
   /// ユーザーからのフォローリクエストを拒否します。
   Future<void> reject(FollowingRequestsRejectRequest request) async {
     await _apiService.post("following/requests/reject", request.toJson());
+  }
+
+  /// フォローリクエスト履歴を取得します。
+  Future<Iterable<FollowingRequestsHistoryResponse>> history(
+    FollowingRequestsHistoryRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "following/requests/history",
+      request.toJson(),
+    );
+    return response.map((e) => FollowingRequestsHistoryResponse.fromJson(e));
   }
 
   /// 送信したフォローリクエストの一覧を取得します。

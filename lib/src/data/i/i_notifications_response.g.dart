@@ -51,6 +51,7 @@ INotificationsResponse _$INotificationsResponseFromJson(
   ),
   fileId: json['fileId'] as String?,
   message: json['message'] as String?,
+  ip: json['ip'] as String?,
   noteIds: (json['noteIds'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
@@ -85,6 +86,7 @@ Map<String, dynamic> _$INotificationsResponseToJson(
   'exportedEntity': ?_$UserExportableEntitiesEnumMap[instance.exportedEntity],
   'fileId': ?instance.fileId,
   'message': ?instance.message,
+  'ip': ?instance.ip,
   'noteIds': ?instance.noteIds,
   'errorType': ?instance.errorType,
   'draft': ?instance.draft?.toJson(),
@@ -104,6 +106,12 @@ const _$NotificationTypeEnumMap = {
   NotificationType.edited: 'edited',
   NotificationType.receiveFollowRequest: 'receiveFollowRequest',
   NotificationType.followRequestAccepted: 'followRequestAccepted',
+  NotificationType.followRequestRejected: 'followRequestRejected',
+  NotificationType.unfollow: 'unfollow',
+  NotificationType.blocked: 'blocked',
+  NotificationType.unblocked: 'unblocked',
+  NotificationType.loginFailed: 'loginFailed',
+  NotificationType.llmModerationQueue: 'llmModerationQueue',
   NotificationType.roleAssigned: 'roleAssigned',
   NotificationType.chatRoomInvitationReceived: 'chatRoomInvitationReceived',
   NotificationType.achievementEarned: 'achievementEarned',

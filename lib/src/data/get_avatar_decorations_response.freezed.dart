@@ -52,7 +52,7 @@ abstract mixin class $GetAvatarDecorationsResponseCopyWith<$Res>  {
   factory $GetAvatarDecorationsResponseCopyWith(GetAvatarDecorationsResponse value, $Res Function(GetAvatarDecorationsResponse) _then) = _$GetAvatarDecorationsResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String description,@NullableUriConverter() Uri? url, List<String> roleIdsThatCanBeUsedThisDecoration, String? category
+ String id, String name, String? description,@NullableUriConverter() Uri? url, List<String> roleIdsThatCanBeUsedThisDecoration, String? category
 });
 
 
@@ -69,12 +69,12 @@ class _$GetAvatarDecorationsResponseCopyWithImpl<$Res>
 
 /// Create a copy of GetAvatarDecorationsResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = null,Object? url = freezed,Object? roleIdsThatCanBeUsedThisDecoration = null,Object? category = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? url = freezed,Object? roleIdsThatCanBeUsedThisDecoration = null,Object? category = freezed,}) {
   return _then(GetAvatarDecorationsResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as Uri?,roleIdsThatCanBeUsedThisDecoration: null == roleIdsThatCanBeUsedThisDecoration ? _self.roleIdsThatCanBeUsedThisDecoration : roleIdsThatCanBeUsedThisDecoration // ignore: cast_nullable_to_non_nullable
 as List<String>,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
 as String?,

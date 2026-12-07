@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:misskey_dart/src/enums/antenna_keyword_mode.dart';
 import 'package:misskey_dart/src/enums/antenna_source.dart';
 
 part 'antennas_create_request.freezed.dart';
@@ -12,6 +13,10 @@ class const AntennasCreateRequest({
   final String? userListId,
   required final List<List<String>> keywords,
   required final List<List<String>> excludeKeywords,
+  final List<List<String>>? mustExcludeKeywords,
+  final String? expression,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final AntennaKeywordMode? keywordMode,
   required final List<String> users,
   final List<String> instances = const [],
   required final bool caseSensitive,
@@ -22,6 +27,7 @@ class const AntennasCreateRequest({
   final bool? localOnly,
   final bool? excludeBots,
   final bool? excludeNotesInSensitiveChannel,
+  final bool? onlyFollowers,
 }) with _$AntennasCreateRequest {
   factory fromJson(Map<String, Object?> json) =>
       _$AntennasCreateRequestFromJson(json);

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:misskey_dart/src/converters/date_time_converter.dart';
+import 'package:misskey_dart/src/enums/antenna_keyword_mode.dart';
 import 'package:misskey_dart/src/enums/antenna_source.dart';
 
 part 'antenna.freezed.dart';
@@ -13,6 +14,10 @@ class const Antenna({
   required final String name,
   required final List<List<String>> keywords,
   required final List<List<String>> excludeKeywords,
+  final List<List<String>> mustExcludeKeywords = const [],
+  final String? expression,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final AntennaKeywordMode? keywordMode,
   @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
   final AntennaSource? src,
   final String? userListId,
@@ -26,6 +31,8 @@ class const Antenna({
   final bool? localOnly,
   final bool? excludeBots,
   final bool? excludeNotesInSensitiveChannel,
+  final bool? onlyFollowers,
+  @NullableDateTimeConverter() final DateTime? lastUsedAt,
 }) with _$Antenna {
   factory fromJson(Map<String, dynamic> json) => _$AntennaFromJson(json);
 

@@ -48,6 +48,32 @@ class const MetaResponse({
   @NullableUriConverter() final Uri? impressumUrl,
   @NullableUriConverter() final Uri? privacyPolicyUrl,
   final int? maxNoteTextLength,
+  final bool? serverOpenAIEnabled,
+  final String? serverOpenAIDestinationId,
+  final List<MetaRecommendedClientPreference> recommendedClientPreferences =
+      const [],
+  final List<String>? customSplashText,
+  final List<MetaBackgroundImage> backgroundImageUrls = const [],
+  @NullableUriConverter() final Uri? customCursorUrl,
+  @NullableUriConverter() final Uri? customCursorPointerUrl,
+  @NullableUriConverter() final Uri? customCursorTextUrl,
+  @NullableUriConverter() final Uri? customCursorProgressUrl,
+  @NullableUriConverter() final Uri? customCursorWaitUrl,
+  final bool? enableContactForm,
+  final int? contactFormLimit,
+  final bool? contactFormRequireAuth,
+  final List<MetaContactFormCategory> contactFormCategories = const [],
+  final bool? useHanaEntrance,
+  final bool? entranceShowTimeLine,
+  final bool? entranceShowFeatured,
+  final bool? entranceShowEmojis,
+  final List<String> entranceSelectEmojis = const [],
+  final bool? entranceShowStats,
+  final bool? entranceShowFederation,
+  final bool? entranceShowDashboard,
+  final bool? entranceShowSignup,
+  final bool? entranceShowAnotherInstance,
+  final bool? entranceShowSignin,
   final List<MetaAd> ads = const [],
   final int? notesPerOneAd,
   final List<String> serverRules = const [],
@@ -69,6 +95,45 @@ class const MetaResponse({
   factory fromJson(Map<String, Object?> json) => _$MetaResponseFromJson(json);
 
   Map<String, dynamic> toJson() => _$MetaResponseToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class const MetaRecommendedClientPreference({
+  required final String key,
+  final Object? value,
+}) with _$MetaRecommendedClientPreference {
+  factory fromJson(Map<String, Object?> json) =>
+      _$MetaRecommendedClientPreferenceFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$MetaRecommendedClientPreferenceToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class const MetaBackgroundImage({
+  @NullableUriConverter() required final Uri url,
+}) with _$MetaBackgroundImage {
+  factory fromJson(Map<String, Object?> json) =>
+      _$MetaBackgroundImageFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MetaBackgroundImageToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class const MetaContactFormCategory({
+  required final String key,
+  required final String text,
+  final bool enabled = true,
+  final int order = 0,
+  final bool isDefault = false,
+}) with _$MetaContactFormCategory {
+  factory fromJson(Map<String, Object?> json) =>
+      _$MetaContactFormCategoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$MetaContactFormCategoryToJson(this);
 }
 
 @freezed

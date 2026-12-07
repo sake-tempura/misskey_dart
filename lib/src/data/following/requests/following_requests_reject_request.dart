@@ -5,8 +5,10 @@ part 'following_requests_reject_request.g.dart';
 
 @freezed
 @JsonSerializable()
-class const FollowingRequestsRejectRequest({required final String userId})
-    with _$FollowingRequestsRejectRequest {
+class const FollowingRequestsRejectRequest({
+  required final String userId,
+  final bool? noSendActivity,
+}) with _$FollowingRequestsRejectRequest {
   factory fromJson(Map<String, dynamic> json) =>
       _$FollowingRequestsRejectRequestFromJson(json);
 

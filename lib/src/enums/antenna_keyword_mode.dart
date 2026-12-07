@@ -1,0 +1,1 @@
+enum AntennaKeywordMode { literal, regex }

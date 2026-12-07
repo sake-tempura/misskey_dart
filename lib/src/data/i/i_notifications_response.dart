@@ -33,6 +33,7 @@ class const INotificationsResponse({
   final UserExportableEntities? exportedEntity,
   final String? fileId,
   final String? message,
+  final String? ip,
   final List<String>? noteIds, // CherryPick
   final String? errorType, // CherryPick
   final ScheduledNote? draft, // MisskeyIO
