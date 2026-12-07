@@ -16,6 +16,8 @@ class const IUpdateRequest({
   final String? location,
   @BirthdayConverter() final DateTime? birthday,
   final String? listenbrainz,
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final bool clearListenbrainz = false,
   final String? lang,
   final String? avatarId,
   final List<IUpdateAvatarDecoration>? avatarDecorations,
@@ -71,7 +73,13 @@ class const IUpdateRequest({
 }) with _$IUpdateRequest {
   factory fromJson(Map<String, dynamic> json) => _$IUpdateRequestFromJson(json);
 
-  Map<String, dynamic> toJson() => _$IUpdateRequestToJson(this);
+  Map<String, dynamic> toJson() {
+    final json = _$IUpdateRequestToJson(this);
+    if (clearListenbrainz && listenbrainz == null) {
+      json['listenbrainz'] = null;
+    }
+    return json;
+  }
 }
 
 @freezed
