@@ -1,0 +1,164 @@
+import 'package:misskey_dart/misskey_dart.dart';
+import 'package:test/test.dart';
+
+Map<String, Object?> userLiteJson() => {'id': 'user1', 'username': 'tester'};
+
+Map<String, Object?> noteJson() => {
+  'id': 'note1',
+  'createdAt': '2026-01-01T00:00:00.000Z',
+  'user': userLiteJson(),
+  'userId': 'user1',
+  'visibility': 'public',
+  'dontShowOnLtl': true,
+  'deliveryTargets': {
+    'mode': 'exclude',
+    'hosts': ['example.com'],
+  },
+  'deleteAt': '2026-01-02T00:00:00.000Z',
+  'isHidden': false,
+  'myReactions': ['👍', '❤'],
+  'hasPoll': true,
+};
+
+void main() {
+  test('Note parses Tempura visibility and delivery fields', () {
+    final note = Note.fromJson(noteJson());
+
+    expect(note.visibility, NoteVisibility.public);
+    expect(note.dontShowOnLtl, isTrue);
+    expect(note.deliveryTargets?.mode, NoteDeliveryTargetMode.exclude);
+    expect(note.deliveryTargets?.hosts, ['example.com']);
+    expect(note.deleteAt, isNotNull);
+    expect(note.myReactions, ['👍', '❤']);
+    expect(note.hasPoll, isTrue);
+  });
+
+  test('NotesCreateRequest serializes public_non_ltl and Tempura fields', () {
+    final json = NotesCreateRequest(
+      text: 'test',
+      visibility: NoteVisibility.publicNonLtl,
+      scheduledDelete: NotesScheduledDelete(
+        deleteAfter: 60000,
+        isScheduledForPrivate: true,
+      ),
+      deliveryTargets: NoteDeliveryTargets(
+        mode: NoteDeliveryTargetMode.include,
+        hosts: ['example.com'],
+      ),
+    ).toJson();
+
+    expect(json['visibility'], 'public_non_ltl');
+    expect(json['scheduledDelete'], {
+      'deleteAfter': 60000,
+      'isScheduledForPrivate': true,
+    });
+    expect(json['deliveryTargets'], {
+      'mode': 'include',
+      'hosts': ['example.com'],
+    });
+  });
+
+  test('custom timeline request serializes enum values', () {
+    final json = NotesCustomTimelineRequest(
+      useHome: true,
+      relayIds: ['relay1'],
+      visibilityFilter: CustomTimelineVisibilityFilter.publicNonLtl,
+      replyFilter: CustomTimelineReplyFilter.only,
+    ).toJson();
+
+    expect(json['useHome'], isTrue);
+    expect(json['relayIds'], ['relay1']);
+    expect(json['visibilityFilter'], 'public_non_ltl');
+    expect(json['replyFilter'], 'only');
+  });
+
+  test('MetaResponse parses LLM and contact form settings', () {
+    final meta = MetaResponse.fromJson({
+      'serverOpenAIEnabled': true,
+      'serverOpenAIDestinationId': 'destination',
+      'enableContactForm': true,
+      'contactFormLimit': 3,
+      'contactFormRequireAuth': false,
+      'contactFormCategories': [
+        {
+          'key': 'bug_report',
+          'text': 'Bug Report',
+          'enabled': true,
+          'order': 1,
+          'isDefault': true,
+        },
+      ],
+    });
+
+    expect(meta.serverOpenAIEnabled, isTrue);
+    expect(meta.serverOpenAIDestinationId, 'destination');
+    expect(meta.contactFormCategories.single.key, 'bug_report');
+    expect(meta.contactFormCategories.single.isDefault, isTrue);
+  });
+
+  test('UserPolicies parses Tempura policies', () {
+    final policies = UserPolicies.fromJson({
+      'canPublicNonLtlNote': true,
+      'canUseGeminiLLMAPI': true,
+      'canReadFollowHistory': true,
+      'canUseMakePrivate': true,
+      'canUpdateCounters': true,
+    });
+
+    expect(policies.canPublicNonLtlNote, isTrue);
+    expect(policies.canUseGeminiLLMAPI, isTrue);
+    expect(policies.canReadFollowHistory, isTrue);
+    expect(policies.canUseMakePrivate, isTrue);
+    expect(policies.canUpdateCounters, isTrue);
+  });
+
+  test('LLM models response accepts snake_case provider metadata', () {
+    final response = NotesLlmModelsResponse.fromJson({
+      'models': [
+        {
+          'id': 'model1',
+          'input_modalities': ['text'],
+          'context_window': 128000,
+          'isServerModel': true,
+        },
+      ],
+    });
+
+    expect(response.models.single.id, 'model1');
+    expect(response.models.single.inputModalitiesSnake, ['text']);
+    expect(response.models.single.contextWindowSnake, 128000);
+    expect(response.models.single.isServerModel, isTrue);
+  });
+
+  test('chat update request serializes explicit null text and fileId', () {
+    final json = ChatMessagesUpdateRequest(
+      messageId: 'message1',
+      text: null,
+      fileId: null,
+    ).toJson();
+
+    expect(json.containsKey('text'), isTrue);
+    expect(json.containsKey('fileId'), isTrue);
+    expect(json['text'], isNull);
+    expect(json['fileId'], isNull);
+  });
+
+  test('i update request serializes explicit listenbrainz clear only', () {
+    final normal = IUpdateRequest().toJson();
+    final clear = IUpdateRequest(clearListenbrainz: true).toJson();
+
+    expect(normal.containsKey('listenbrainz'), isFalse);
+    expect(clear.containsKey('listenbrainz'), isTrue);
+    expect(clear['listenbrainz'], isNull);
+  });
+
+  test('LLM model context length accepts numeric strings', () {
+    final response = NotesLlmModelsResponse.fromJson({
+      'models': [
+        {'id': 'model1', 'context_length': '128000'},
+      ],
+    });
+
+    expect(response.models.single.contextLengthSnake, 128000);
+  });
+}

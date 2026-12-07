@@ -9,6 +9,10 @@ part of 'chat_message.dart';
 ChatMessage _$ChatMessageFromJson(Map<String, dynamic> json) => ChatMessage(
   id: json['id'] as String,
   createdAt: const DateTimeConverter().fromJson(json['createdAt'] as String),
+  updatedAt: _$JsonConverterFromJson<String, DateTime>(
+    json['updatedAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
   text: json['text'] as String?,
   fromUserId: json['fromUserId'] as String,
   fromUser: json['fromUser'] == null
@@ -38,6 +42,7 @@ Map<String, dynamic> _$ChatMessageToJson(ChatMessage instance) =>
     <String, dynamic>{
       'id': instance.id,
       'createdAt': const DateTimeConverter().toJson(instance.createdAt),
+      'updatedAt': const NullableDateTimeConverter().toJson(instance.updatedAt),
       'text': ?instance.text,
       'fromUserId': instance.fromUserId,
       'fromUser': ?instance.fromUser?.toJson(),
@@ -50,6 +55,11 @@ Map<String, dynamic> _$ChatMessageToJson(ChatMessage instance) =>
       'isRead': ?instance.isRead,
       'reactions': instance.reactions.map((e) => e.toJson()).toList(),
     };
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) => json == null ? null : fromJson(json as Json);
 
 ChatMessageReaction _$ChatMessageReactionFromJson(Map<String, dynamic> json) =>
     ChatMessageReaction(

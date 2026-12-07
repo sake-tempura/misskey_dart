@@ -57,6 +57,7 @@ class const PushNotificationBody({
   final UserExportableEntities? exportedEntity,
   final String? fileId,
   final String? message,
+  final String? ip,
   final String? errorType, // CherryPick
   final ScheduledNote? draft, // MisskeyIO
 }) with _$PushNotificationBody {
@@ -93,6 +94,12 @@ class const PushNotificationNote({
   final List<String> visibleUserIds = const [],
   final List<String> mentions = const [],
   final String? myReaction,
+  final List<String>? myReactions,
+  final bool dontShowOnLtl = false,
+  final NoteDeliveryTargets? deliveryTargets,
+  @NullableDateTimeConverter() final DateTime? deleteAt,
+  final bool? isHidden,
+  final bool? hasPoll,
   final NoteChannelInfo? channel,
   @NullableUriConverter() final Uri? uri,
   @NullableUriConverter() final Uri? url,

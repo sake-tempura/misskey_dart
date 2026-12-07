@@ -206,6 +206,38 @@ String toString() {
 /// @nodoc
 
 
+class _RelayTimeline extends Channel {
+  const _RelayTimeline(): super._();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RelayTimeline);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'Channel.relayTimeline()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
 class _ChannelType extends Channel {
   const _ChannelType(): super._();
   

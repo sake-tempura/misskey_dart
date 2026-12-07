@@ -35,6 +35,16 @@ NotesCreateRequest _$NotesCreateRequestFromJson(
   poll: json['poll'] == null
       ? null
       : NotesCreatePollRequest.fromJson(json['poll'] as Map<String, dynamic>),
+  scheduledDelete: json['scheduledDelete'] == null
+      ? null
+      : NotesScheduledDelete.fromJson(
+          json['scheduledDelete'] as Map<String, dynamic>,
+        ),
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
   scheduledAt: _$JsonConverterFromJson<int, DateTime>(
     json['scheduledAt'],
     const EpocTimeDateTimeConverter().fromJson,
@@ -59,6 +69,8 @@ Map<String, dynamic> _$NotesCreateRequestToJson(NotesCreateRequest instance) =>
       'renoteId': ?instance.renoteId,
       'channelId': ?instance.channelId,
       'poll': ?instance.poll?.toJson(),
+      'scheduledDelete': ?instance.scheduledDelete?.toJson(),
+      'deliveryTargets': ?instance.deliveryTargets?.toJson(),
       'scheduledAt': ?_$JsonConverterToJson<int, DateTime>(
         instance.scheduledAt,
         const EpocTimeDateTimeConverter().toJson,
@@ -67,6 +79,7 @@ Map<String, dynamic> _$NotesCreateRequestToJson(NotesCreateRequest instance) =>
 
 const _$NoteVisibilityEnumMap = {
   NoteVisibility.public: 'public',
+  NoteVisibility.publicNonLtl: 'public_non_ltl',
   NoteVisibility.home: 'home',
   NoteVisibility.followers: 'followers',
   NoteVisibility.specified: 'specified',
@@ -89,3 +102,25 @@ Json? _$JsonConverterToJson<Json, Value>(
   Value? value,
   Json? Function(Value value) toJson,
 ) => value == null ? null : toJson(value);
+
+NotesScheduledDelete _$NotesScheduledDeleteFromJson(
+  Map<String, dynamic> json,
+) => NotesScheduledDelete(
+  deleteAt: _$JsonConverterFromJson<int, DateTime>(
+    json['deleteAt'],
+    const EpocTimeDateTimeConverter().fromJson,
+  ),
+  deleteAfter: (json['deleteAfter'] as num?)?.toInt(),
+  isScheduledForPrivate: json['isScheduledForPrivate'] as bool?,
+);
+
+Map<String, dynamic> _$NotesScheduledDeleteToJson(
+  NotesScheduledDelete instance,
+) => <String, dynamic>{
+  'deleteAt': ?_$JsonConverterToJson<int, DateTime>(
+    instance.deleteAt,
+    const EpocTimeDateTimeConverter().toJson,
+  ),
+  'deleteAfter': ?instance.deleteAfter,
+  'isScheduledForPrivate': ?instance.isScheduledForPrivate,
+};

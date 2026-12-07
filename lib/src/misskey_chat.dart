@@ -9,6 +9,7 @@ import 'package:misskey_dart/src/data/chat/chat_messages_room_timeline_request.d
 import 'package:misskey_dart/src/data/chat/chat_messages_search_request.dart';
 import 'package:misskey_dart/src/data/chat/chat_messages_show_request.dart';
 import 'package:misskey_dart/src/data/chat/chat_messages_unreact_request.dart';
+import 'package:misskey_dart/src/data/chat/chat_messages_update_request.dart';
 import 'package:misskey_dart/src/data/chat/chat_messages_user_timeline_request.dart';
 import 'package:misskey_dart/src/data/chat/chat_room.dart';
 import 'package:misskey_dart/src/data/chat/chat_rooms_create_request.dart';
@@ -64,6 +65,15 @@ class const MisskeyChatMessages({required final ApiService _apiService}) {
   ) async {
     final response = await _apiService.post<Map<String, dynamic>>(
       "chat/messages/create-to-user",
+      request.toJson(),
+    );
+    return ChatMessage.fromJson(response);
+  }
+
+  /// チャットメッセージを編集します
+  Future<ChatMessage> update(ChatMessagesUpdateRequest request) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "chat/messages/update",
       request.toJson(),
     );
     return ChatMessage.fromJson(response);

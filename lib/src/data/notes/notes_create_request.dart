@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:misskey_dart/src/converters/date_time_converter.dart';
+import 'package:misskey_dart/src/data/base/note_delivery_targets.dart';
 import 'package:misskey_dart/src/data/notes/notes_create_poll_request.dart';
 import 'package:misskey_dart/src/enums/note_visibility.dart';
 import 'package:misskey_dart/src/enums/reaction_acceptance.dart';
@@ -44,10 +45,25 @@ class const NotesCreateRequest({
   final String? renoteId,
   final String? channelId,
   final NotesCreatePollRequest? poll,
+  final NotesScheduledDelete? scheduledDelete,
+  final NoteDeliveryTargets? deliveryTargets,
   @EpocTimeDateTimeConverter() final DateTime? scheduledAt,
 }) with _$NotesCreateRequest {
   factory fromJson(Map<String, Object?> json) =>
       _$NotesCreateRequestFromJson(json);
 
   Map<String, dynamic> toJson() => _$NotesCreateRequestToJson(this);
+}
+
+@freezed
+@JsonSerializable()
+class const NotesScheduledDelete({
+  @EpocTimeDateTimeConverter() final DateTime? deleteAt,
+  final int? deleteAfter,
+  final bool? isScheduledForPrivate,
+}) with _$NotesScheduledDelete {
+  factory fromJson(Map<String, Object?> json) =>
+      _$NotesScheduledDeleteFromJson(json);
+
+  Map<String, dynamic> toJson() => _$NotesScheduledDeleteToJson(this);
 }

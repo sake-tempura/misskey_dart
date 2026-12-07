@@ -28,20 +28,20 @@ $MetaResponseCopyWith<MetaResponse> get copyWith => _$MetaResponseCopyWithImpl<M
 @override
 bool operator ==(Object other) {
   final _this = this as MetaResponse;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaResponse&&(identical(other.maintainerName, _this.maintainerName) || other.maintainerName == _this.maintainerName)&&(identical(other.maintainerEmail, _this.maintainerEmail) || other.maintainerEmail == _this.maintainerEmail)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.providesTarball, _this.providesTarball) || other.providesTarball == _this.providesTarball)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortName, _this.shortName) || other.shortName == _this.shortName)&&(identical(other.uri, _this.uri) || other.uri == _this.uri)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.langs, _this.langs)&&(identical(other.tosUrl, _this.tosUrl) || other.tosUrl == _this.tosUrl)&&(identical(other.repositoryUrl, _this.repositoryUrl) || other.repositoryUrl == _this.repositoryUrl)&&(identical(other.feedbackUrl, _this.feedbackUrl) || other.feedbackUrl == _this.feedbackUrl)&&(identical(other.defaultDarkTheme, _this.defaultDarkTheme) || other.defaultDarkTheme == _this.defaultDarkTheme)&&(identical(other.defaultLightTheme, _this.defaultLightTheme) || other.defaultLightTheme == _this.defaultLightTheme)&&(identical(other.disableRegistration, _this.disableRegistration) || other.disableRegistration == _this.disableRegistration)&&(identical(other.emailRequiredForSignup, _this.emailRequiredForSignup) || other.emailRequiredForSignup == _this.emailRequiredForSignup)&&(identical(other.enableHcaptcha, _this.enableHcaptcha) || other.enableHcaptcha == _this.enableHcaptcha)&&(identical(other.hcaptchaSiteKey, _this.hcaptchaSiteKey) || other.hcaptchaSiteKey == _this.hcaptchaSiteKey)&&(identical(other.enableMcaptcha, _this.enableMcaptcha) || other.enableMcaptcha == _this.enableMcaptcha)&&(identical(other.mcaptchaSiteKey, _this.mcaptchaSiteKey) || other.mcaptchaSiteKey == _this.mcaptchaSiteKey)&&(identical(other.mcaptchaInstanceUrl, _this.mcaptchaInstanceUrl) || other.mcaptchaInstanceUrl == _this.mcaptchaInstanceUrl)&&(identical(other.enableRecaptcha, _this.enableRecaptcha) || other.enableRecaptcha == _this.enableRecaptcha)&&(identical(other.recaptchaSiteKey, _this.recaptchaSiteKey) || other.recaptchaSiteKey == _this.recaptchaSiteKey)&&(identical(other.enableTurnstile, _this.enableTurnstile) || other.enableTurnstile == _this.enableTurnstile)&&(identical(other.turnstileSiteKey, _this.turnstileSiteKey) || other.turnstileSiteKey == _this.turnstileSiteKey)&&(identical(other.swPublickey, _this.swPublickey) || other.swPublickey == _this.swPublickey)&&(identical(other.themeColor, _this.themeColor) || other.themeColor == _this.themeColor)&&(identical(other.mascotImageUrl, _this.mascotImageUrl) || other.mascotImageUrl == _this.mascotImageUrl)&&(identical(other.bannerUrl, _this.bannerUrl) || other.bannerUrl == _this.bannerUrl)&&(identical(other.infoImageUrl, _this.infoImageUrl) || other.infoImageUrl == _this.infoImageUrl)&&(identical(other.errorImageUrl, _this.errorImageUrl) || other.errorImageUrl == _this.errorImageUrl)&&(identical(other.serverErrorImageUrl, _this.serverErrorImageUrl) || other.serverErrorImageUrl == _this.serverErrorImageUrl)&&(identical(other.notFountImageUrl, _this.notFountImageUrl) || other.notFountImageUrl == _this.notFountImageUrl)&&(identical(other.iconUrl, _this.iconUrl) || other.iconUrl == _this.iconUrl)&&(identical(other.backgroundImageUrl, _this.backgroundImageUrl) || other.backgroundImageUrl == _this.backgroundImageUrl)&&(identical(other.logoImageUrl, _this.logoImageUrl) || other.logoImageUrl == _this.logoImageUrl)&&(identical(other.impressumUrl, _this.impressumUrl) || other.impressumUrl == _this.impressumUrl)&&(identical(other.privacyPolicyUrl, _this.privacyPolicyUrl) || other.privacyPolicyUrl == _this.privacyPolicyUrl)&&(identical(other.maxNoteTextLength, _this.maxNoteTextLength) || other.maxNoteTextLength == _this.maxNoteTextLength)&&const DeepCollectionEquality().equals(other.ads, _this.ads)&&(identical(other.notesPerOneAd, _this.notesPerOneAd) || other.notesPerOneAd == _this.notesPerOneAd)&&const DeepCollectionEquality().equals(other.serverRules, _this.serverRules)&&(identical(other.policies, _this.policies) || other.policies == _this.policies)&&(identical(other.federation, _this.federation) || other.federation == _this.federation)&&(identical(other.requireSetup, _this.requireSetup) || other.requireSetup == _this.requireSetup)&&(identical(other.enableEmail, _this.enableEmail) || other.enableEmail == _this.enableEmail)&&(identical(other.enableServiceWorker, _this.enableServiceWorker) || other.enableServiceWorker == _this.enableServiceWorker)&&(identical(other.translatorAvailable, _this.translatorAvailable) || other.translatorAvailable == _this.translatorAvailable)&&(identical(other.proxyAccountName, _this.proxyAccountName) || other.proxyAccountName == _this.proxyAccountName)&&(identical(other.mediaProxy, _this.mediaProxy) || other.mediaProxy == _this.mediaProxy)&&(identical(other.enableUrlPreview, _this.enableUrlPreview) || other.enableUrlPreview == _this.enableUrlPreview)&&(identical(other.enableSkebStatus, _this.enableSkebStatus) || other.enableSkebStatus == _this.enableSkebStatus)&&(identical(other.cacheRemoteFiles, _this.cacheRemoteFiles) || other.cacheRemoteFiles == _this.cacheRemoteFiles)&&(identical(other.cacheRemoteSensitiveFiles, _this.cacheRemoteSensitiveFiles) || other.cacheRemoteSensitiveFiles == _this.cacheRemoteSensitiveFiles)&&(identical(other.features, _this.features) || other.features == _this.features));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaResponse&&(identical(other.maintainerName, _this.maintainerName) || other.maintainerName == _this.maintainerName)&&(identical(other.maintainerEmail, _this.maintainerEmail) || other.maintainerEmail == _this.maintainerEmail)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.providesTarball, _this.providesTarball) || other.providesTarball == _this.providesTarball)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.shortName, _this.shortName) || other.shortName == _this.shortName)&&(identical(other.uri, _this.uri) || other.uri == _this.uri)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.langs, _this.langs)&&(identical(other.tosUrl, _this.tosUrl) || other.tosUrl == _this.tosUrl)&&(identical(other.repositoryUrl, _this.repositoryUrl) || other.repositoryUrl == _this.repositoryUrl)&&(identical(other.feedbackUrl, _this.feedbackUrl) || other.feedbackUrl == _this.feedbackUrl)&&(identical(other.defaultDarkTheme, _this.defaultDarkTheme) || other.defaultDarkTheme == _this.defaultDarkTheme)&&(identical(other.defaultLightTheme, _this.defaultLightTheme) || other.defaultLightTheme == _this.defaultLightTheme)&&(identical(other.disableRegistration, _this.disableRegistration) || other.disableRegistration == _this.disableRegistration)&&(identical(other.emailRequiredForSignup, _this.emailRequiredForSignup) || other.emailRequiredForSignup == _this.emailRequiredForSignup)&&(identical(other.enableHcaptcha, _this.enableHcaptcha) || other.enableHcaptcha == _this.enableHcaptcha)&&(identical(other.hcaptchaSiteKey, _this.hcaptchaSiteKey) || other.hcaptchaSiteKey == _this.hcaptchaSiteKey)&&(identical(other.enableMcaptcha, _this.enableMcaptcha) || other.enableMcaptcha == _this.enableMcaptcha)&&(identical(other.mcaptchaSiteKey, _this.mcaptchaSiteKey) || other.mcaptchaSiteKey == _this.mcaptchaSiteKey)&&(identical(other.mcaptchaInstanceUrl, _this.mcaptchaInstanceUrl) || other.mcaptchaInstanceUrl == _this.mcaptchaInstanceUrl)&&(identical(other.enableRecaptcha, _this.enableRecaptcha) || other.enableRecaptcha == _this.enableRecaptcha)&&(identical(other.recaptchaSiteKey, _this.recaptchaSiteKey) || other.recaptchaSiteKey == _this.recaptchaSiteKey)&&(identical(other.enableTurnstile, _this.enableTurnstile) || other.enableTurnstile == _this.enableTurnstile)&&(identical(other.turnstileSiteKey, _this.turnstileSiteKey) || other.turnstileSiteKey == _this.turnstileSiteKey)&&(identical(other.swPublickey, _this.swPublickey) || other.swPublickey == _this.swPublickey)&&(identical(other.themeColor, _this.themeColor) || other.themeColor == _this.themeColor)&&(identical(other.mascotImageUrl, _this.mascotImageUrl) || other.mascotImageUrl == _this.mascotImageUrl)&&(identical(other.bannerUrl, _this.bannerUrl) || other.bannerUrl == _this.bannerUrl)&&(identical(other.infoImageUrl, _this.infoImageUrl) || other.infoImageUrl == _this.infoImageUrl)&&(identical(other.errorImageUrl, _this.errorImageUrl) || other.errorImageUrl == _this.errorImageUrl)&&(identical(other.serverErrorImageUrl, _this.serverErrorImageUrl) || other.serverErrorImageUrl == _this.serverErrorImageUrl)&&(identical(other.notFountImageUrl, _this.notFountImageUrl) || other.notFountImageUrl == _this.notFountImageUrl)&&(identical(other.iconUrl, _this.iconUrl) || other.iconUrl == _this.iconUrl)&&(identical(other.backgroundImageUrl, _this.backgroundImageUrl) || other.backgroundImageUrl == _this.backgroundImageUrl)&&(identical(other.logoImageUrl, _this.logoImageUrl) || other.logoImageUrl == _this.logoImageUrl)&&(identical(other.impressumUrl, _this.impressumUrl) || other.impressumUrl == _this.impressumUrl)&&(identical(other.privacyPolicyUrl, _this.privacyPolicyUrl) || other.privacyPolicyUrl == _this.privacyPolicyUrl)&&(identical(other.maxNoteTextLength, _this.maxNoteTextLength) || other.maxNoteTextLength == _this.maxNoteTextLength)&&(identical(other.serverOpenAIEnabled, _this.serverOpenAIEnabled) || other.serverOpenAIEnabled == _this.serverOpenAIEnabled)&&(identical(other.serverOpenAIDestinationId, _this.serverOpenAIDestinationId) || other.serverOpenAIDestinationId == _this.serverOpenAIDestinationId)&&const DeepCollectionEquality().equals(other.recommendedClientPreferences, _this.recommendedClientPreferences)&&const DeepCollectionEquality().equals(other.customSplashText, _this.customSplashText)&&const DeepCollectionEquality().equals(other.backgroundImageUrls, _this.backgroundImageUrls)&&(identical(other.customCursorUrl, _this.customCursorUrl) || other.customCursorUrl == _this.customCursorUrl)&&(identical(other.customCursorPointerUrl, _this.customCursorPointerUrl) || other.customCursorPointerUrl == _this.customCursorPointerUrl)&&(identical(other.customCursorTextUrl, _this.customCursorTextUrl) || other.customCursorTextUrl == _this.customCursorTextUrl)&&(identical(other.customCursorProgressUrl, _this.customCursorProgressUrl) || other.customCursorProgressUrl == _this.customCursorProgressUrl)&&(identical(other.customCursorWaitUrl, _this.customCursorWaitUrl) || other.customCursorWaitUrl == _this.customCursorWaitUrl)&&(identical(other.enableContactForm, _this.enableContactForm) || other.enableContactForm == _this.enableContactForm)&&(identical(other.contactFormLimit, _this.contactFormLimit) || other.contactFormLimit == _this.contactFormLimit)&&(identical(other.contactFormRequireAuth, _this.contactFormRequireAuth) || other.contactFormRequireAuth == _this.contactFormRequireAuth)&&const DeepCollectionEquality().equals(other.contactFormCategories, _this.contactFormCategories)&&(identical(other.useHanaEntrance, _this.useHanaEntrance) || other.useHanaEntrance == _this.useHanaEntrance)&&(identical(other.entranceShowTimeLine, _this.entranceShowTimeLine) || other.entranceShowTimeLine == _this.entranceShowTimeLine)&&(identical(other.entranceShowFeatured, _this.entranceShowFeatured) || other.entranceShowFeatured == _this.entranceShowFeatured)&&(identical(other.entranceShowEmojis, _this.entranceShowEmojis) || other.entranceShowEmojis == _this.entranceShowEmojis)&&const DeepCollectionEquality().equals(other.entranceSelectEmojis, _this.entranceSelectEmojis)&&(identical(other.entranceShowStats, _this.entranceShowStats) || other.entranceShowStats == _this.entranceShowStats)&&(identical(other.entranceShowFederation, _this.entranceShowFederation) || other.entranceShowFederation == _this.entranceShowFederation)&&(identical(other.entranceShowDashboard, _this.entranceShowDashboard) || other.entranceShowDashboard == _this.entranceShowDashboard)&&(identical(other.entranceShowSignup, _this.entranceShowSignup) || other.entranceShowSignup == _this.entranceShowSignup)&&(identical(other.entranceShowAnotherInstance, _this.entranceShowAnotherInstance) || other.entranceShowAnotherInstance == _this.entranceShowAnotherInstance)&&(identical(other.entranceShowSignin, _this.entranceShowSignin) || other.entranceShowSignin == _this.entranceShowSignin)&&const DeepCollectionEquality().equals(other.ads, _this.ads)&&(identical(other.notesPerOneAd, _this.notesPerOneAd) || other.notesPerOneAd == _this.notesPerOneAd)&&const DeepCollectionEquality().equals(other.serverRules, _this.serverRules)&&(identical(other.policies, _this.policies) || other.policies == _this.policies)&&(identical(other.federation, _this.federation) || other.federation == _this.federation)&&(identical(other.requireSetup, _this.requireSetup) || other.requireSetup == _this.requireSetup)&&(identical(other.enableEmail, _this.enableEmail) || other.enableEmail == _this.enableEmail)&&(identical(other.enableServiceWorker, _this.enableServiceWorker) || other.enableServiceWorker == _this.enableServiceWorker)&&(identical(other.translatorAvailable, _this.translatorAvailable) || other.translatorAvailable == _this.translatorAvailable)&&(identical(other.proxyAccountName, _this.proxyAccountName) || other.proxyAccountName == _this.proxyAccountName)&&(identical(other.mediaProxy, _this.mediaProxy) || other.mediaProxy == _this.mediaProxy)&&(identical(other.enableUrlPreview, _this.enableUrlPreview) || other.enableUrlPreview == _this.enableUrlPreview)&&(identical(other.enableSkebStatus, _this.enableSkebStatus) || other.enableSkebStatus == _this.enableSkebStatus)&&(identical(other.cacheRemoteFiles, _this.cacheRemoteFiles) || other.cacheRemoteFiles == _this.cacheRemoteFiles)&&(identical(other.cacheRemoteSensitiveFiles, _this.cacheRemoteSensitiveFiles) || other.cacheRemoteSensitiveFiles == _this.cacheRemoteSensitiveFiles)&&(identical(other.features, _this.features) || other.features == _this.features));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as MetaResponse;
-  return Object.hashAll([runtimeType,_this.maintainerName,_this.maintainerEmail,_this.version,_this.providesTarball,_this.name,_this.shortName,_this.uri,_this.description,const DeepCollectionEquality().hash(_this.langs),_this.tosUrl,_this.repositoryUrl,_this.feedbackUrl,_this.defaultDarkTheme,_this.defaultLightTheme,_this.disableRegistration,_this.emailRequiredForSignup,_this.enableHcaptcha,_this.hcaptchaSiteKey,_this.enableMcaptcha,_this.mcaptchaSiteKey,_this.mcaptchaInstanceUrl,_this.enableRecaptcha,_this.recaptchaSiteKey,_this.enableTurnstile,_this.turnstileSiteKey,_this.swPublickey,_this.themeColor,_this.mascotImageUrl,_this.bannerUrl,_this.infoImageUrl,_this.errorImageUrl,_this.serverErrorImageUrl,_this.notFountImageUrl,_this.iconUrl,_this.backgroundImageUrl,_this.logoImageUrl,_this.impressumUrl,_this.privacyPolicyUrl,_this.maxNoteTextLength,const DeepCollectionEquality().hash(_this.ads),_this.notesPerOneAd,const DeepCollectionEquality().hash(_this.serverRules),_this.policies,_this.federation,_this.requireSetup,_this.enableEmail,_this.enableServiceWorker,_this.translatorAvailable,_this.proxyAccountName,_this.mediaProxy,_this.enableUrlPreview,_this.enableSkebStatus,_this.cacheRemoteFiles,_this.cacheRemoteSensitiveFiles,_this.features]);
+  return Object.hashAll([runtimeType,_this.maintainerName,_this.maintainerEmail,_this.version,_this.providesTarball,_this.name,_this.shortName,_this.uri,_this.description,const DeepCollectionEquality().hash(_this.langs),_this.tosUrl,_this.repositoryUrl,_this.feedbackUrl,_this.defaultDarkTheme,_this.defaultLightTheme,_this.disableRegistration,_this.emailRequiredForSignup,_this.enableHcaptcha,_this.hcaptchaSiteKey,_this.enableMcaptcha,_this.mcaptchaSiteKey,_this.mcaptchaInstanceUrl,_this.enableRecaptcha,_this.recaptchaSiteKey,_this.enableTurnstile,_this.turnstileSiteKey,_this.swPublickey,_this.themeColor,_this.mascotImageUrl,_this.bannerUrl,_this.infoImageUrl,_this.errorImageUrl,_this.serverErrorImageUrl,_this.notFountImageUrl,_this.iconUrl,_this.backgroundImageUrl,_this.logoImageUrl,_this.impressumUrl,_this.privacyPolicyUrl,_this.maxNoteTextLength,_this.serverOpenAIEnabled,_this.serverOpenAIDestinationId,const DeepCollectionEquality().hash(_this.recommendedClientPreferences),const DeepCollectionEquality().hash(_this.customSplashText),const DeepCollectionEquality().hash(_this.backgroundImageUrls),_this.customCursorUrl,_this.customCursorPointerUrl,_this.customCursorTextUrl,_this.customCursorProgressUrl,_this.customCursorWaitUrl,_this.enableContactForm,_this.contactFormLimit,_this.contactFormRequireAuth,const DeepCollectionEquality().hash(_this.contactFormCategories),_this.useHanaEntrance,_this.entranceShowTimeLine,_this.entranceShowFeatured,_this.entranceShowEmojis,const DeepCollectionEquality().hash(_this.entranceSelectEmojis),_this.entranceShowStats,_this.entranceShowFederation,_this.entranceShowDashboard,_this.entranceShowSignup,_this.entranceShowAnotherInstance,_this.entranceShowSignin,const DeepCollectionEquality().hash(_this.ads),_this.notesPerOneAd,const DeepCollectionEquality().hash(_this.serverRules),_this.policies,_this.federation,_this.requireSetup,_this.enableEmail,_this.enableServiceWorker,_this.translatorAvailable,_this.proxyAccountName,_this.mediaProxy,_this.enableUrlPreview,_this.enableSkebStatus,_this.cacheRemoteFiles,_this.cacheRemoteSensitiveFiles,_this.features]);
 }
 
 @override
 String toString() {
   final _this = this as MetaResponse;
-  return 'MetaResponse(maintainerName: ${_this.maintainerName}, maintainerEmail: ${_this.maintainerEmail}, version: ${_this.version}, providesTarball: ${_this.providesTarball}, name: ${_this.name}, shortName: ${_this.shortName}, uri: ${_this.uri}, description: ${_this.description}, langs: ${_this.langs}, tosUrl: ${_this.tosUrl}, repositoryUrl: ${_this.repositoryUrl}, feedbackUrl: ${_this.feedbackUrl}, defaultDarkTheme: ${_this.defaultDarkTheme}, defaultLightTheme: ${_this.defaultLightTheme}, disableRegistration: ${_this.disableRegistration}, emailRequiredForSignup: ${_this.emailRequiredForSignup}, enableHcaptcha: ${_this.enableHcaptcha}, hcaptchaSiteKey: ${_this.hcaptchaSiteKey}, enableMcaptcha: ${_this.enableMcaptcha}, mcaptchaSiteKey: ${_this.mcaptchaSiteKey}, mcaptchaInstanceUrl: ${_this.mcaptchaInstanceUrl}, enableRecaptcha: ${_this.enableRecaptcha}, recaptchaSiteKey: ${_this.recaptchaSiteKey}, enableTurnstile: ${_this.enableTurnstile}, turnstileSiteKey: ${_this.turnstileSiteKey}, swPublickey: ${_this.swPublickey}, themeColor: ${_this.themeColor}, mascotImageUrl: ${_this.mascotImageUrl}, bannerUrl: ${_this.bannerUrl}, infoImageUrl: ${_this.infoImageUrl}, errorImageUrl: ${_this.errorImageUrl}, serverErrorImageUrl: ${_this.serverErrorImageUrl}, notFountImageUrl: ${_this.notFountImageUrl}, iconUrl: ${_this.iconUrl}, backgroundImageUrl: ${_this.backgroundImageUrl}, logoImageUrl: ${_this.logoImageUrl}, impressumUrl: ${_this.impressumUrl}, privacyPolicyUrl: ${_this.privacyPolicyUrl}, maxNoteTextLength: ${_this.maxNoteTextLength}, ads: ${_this.ads}, notesPerOneAd: ${_this.notesPerOneAd}, serverRules: ${_this.serverRules}, policies: ${_this.policies}, federation: ${_this.federation}, requireSetup: ${_this.requireSetup}, enableEmail: ${_this.enableEmail}, enableServiceWorker: ${_this.enableServiceWorker}, translatorAvailable: ${_this.translatorAvailable}, proxyAccountName: ${_this.proxyAccountName}, mediaProxy: ${_this.mediaProxy}, enableUrlPreview: ${_this.enableUrlPreview}, enableSkebStatus: ${_this.enableSkebStatus}, cacheRemoteFiles: ${_this.cacheRemoteFiles}, cacheRemoteSensitiveFiles: ${_this.cacheRemoteSensitiveFiles}, features: ${_this.features})';
+  return 'MetaResponse(maintainerName: ${_this.maintainerName}, maintainerEmail: ${_this.maintainerEmail}, version: ${_this.version}, providesTarball: ${_this.providesTarball}, name: ${_this.name}, shortName: ${_this.shortName}, uri: ${_this.uri}, description: ${_this.description}, langs: ${_this.langs}, tosUrl: ${_this.tosUrl}, repositoryUrl: ${_this.repositoryUrl}, feedbackUrl: ${_this.feedbackUrl}, defaultDarkTheme: ${_this.defaultDarkTheme}, defaultLightTheme: ${_this.defaultLightTheme}, disableRegistration: ${_this.disableRegistration}, emailRequiredForSignup: ${_this.emailRequiredForSignup}, enableHcaptcha: ${_this.enableHcaptcha}, hcaptchaSiteKey: ${_this.hcaptchaSiteKey}, enableMcaptcha: ${_this.enableMcaptcha}, mcaptchaSiteKey: ${_this.mcaptchaSiteKey}, mcaptchaInstanceUrl: ${_this.mcaptchaInstanceUrl}, enableRecaptcha: ${_this.enableRecaptcha}, recaptchaSiteKey: ${_this.recaptchaSiteKey}, enableTurnstile: ${_this.enableTurnstile}, turnstileSiteKey: ${_this.turnstileSiteKey}, swPublickey: ${_this.swPublickey}, themeColor: ${_this.themeColor}, mascotImageUrl: ${_this.mascotImageUrl}, bannerUrl: ${_this.bannerUrl}, infoImageUrl: ${_this.infoImageUrl}, errorImageUrl: ${_this.errorImageUrl}, serverErrorImageUrl: ${_this.serverErrorImageUrl}, notFountImageUrl: ${_this.notFountImageUrl}, iconUrl: ${_this.iconUrl}, backgroundImageUrl: ${_this.backgroundImageUrl}, logoImageUrl: ${_this.logoImageUrl}, impressumUrl: ${_this.impressumUrl}, privacyPolicyUrl: ${_this.privacyPolicyUrl}, maxNoteTextLength: ${_this.maxNoteTextLength}, serverOpenAIEnabled: ${_this.serverOpenAIEnabled}, serverOpenAIDestinationId: ${_this.serverOpenAIDestinationId}, recommendedClientPreferences: ${_this.recommendedClientPreferences}, customSplashText: ${_this.customSplashText}, backgroundImageUrls: ${_this.backgroundImageUrls}, customCursorUrl: ${_this.customCursorUrl}, customCursorPointerUrl: ${_this.customCursorPointerUrl}, customCursorTextUrl: ${_this.customCursorTextUrl}, customCursorProgressUrl: ${_this.customCursorProgressUrl}, customCursorWaitUrl: ${_this.customCursorWaitUrl}, enableContactForm: ${_this.enableContactForm}, contactFormLimit: ${_this.contactFormLimit}, contactFormRequireAuth: ${_this.contactFormRequireAuth}, contactFormCategories: ${_this.contactFormCategories}, useHanaEntrance: ${_this.useHanaEntrance}, entranceShowTimeLine: ${_this.entranceShowTimeLine}, entranceShowFeatured: ${_this.entranceShowFeatured}, entranceShowEmojis: ${_this.entranceShowEmojis}, entranceSelectEmojis: ${_this.entranceSelectEmojis}, entranceShowStats: ${_this.entranceShowStats}, entranceShowFederation: ${_this.entranceShowFederation}, entranceShowDashboard: ${_this.entranceShowDashboard}, entranceShowSignup: ${_this.entranceShowSignup}, entranceShowAnotherInstance: ${_this.entranceShowAnotherInstance}, entranceShowSignin: ${_this.entranceShowSignin}, ads: ${_this.ads}, notesPerOneAd: ${_this.notesPerOneAd}, serverRules: ${_this.serverRules}, policies: ${_this.policies}, federation: ${_this.federation}, requireSetup: ${_this.requireSetup}, enableEmail: ${_this.enableEmail}, enableServiceWorker: ${_this.enableServiceWorker}, translatorAvailable: ${_this.translatorAvailable}, proxyAccountName: ${_this.proxyAccountName}, mediaProxy: ${_this.mediaProxy}, enableUrlPreview: ${_this.enableUrlPreview}, enableSkebStatus: ${_this.enableSkebStatus}, cacheRemoteFiles: ${_this.cacheRemoteFiles}, cacheRemoteSensitiveFiles: ${_this.cacheRemoteSensitiveFiles}, features: ${_this.features})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $MetaResponseCopyWith<$Res>  {
   factory $MetaResponseCopyWith(MetaResponse value, $Res Function(MetaResponse) _then) = _$MetaResponseCopyWithImpl;
 @useResult
 $Res call({
- String? maintainerName, String? maintainerEmail, String? version, bool? providesTarball, String? name, String? shortName,@NullableUriConverter() Uri? uri, String? description, List<String> langs,@NullableUriConverter() Uri? tosUrl,@NullableUriConverter() Uri? repositoryUrl, String? feedbackUrl, String? defaultDarkTheme, String? defaultLightTheme, bool? disableRegistration, bool? emailRequiredForSignup, bool? enableHcaptcha, String? hcaptchaSiteKey, bool? enableMcaptcha, String? mcaptchaSiteKey,@NullableUriConverter() Uri? mcaptchaInstanceUrl, bool? enableRecaptcha, String? recaptchaSiteKey, bool? enableTurnstile, String? turnstileSiteKey, String? swPublickey, String? themeColor,@NullableUriConverter() Uri? mascotImageUrl,@NullableUriConverter() Uri? bannerUrl,@NullableUriConverter() Uri? infoImageUrl,@NullableUriConverter() Uri? errorImageUrl,@NullableUriConverter() Uri? serverErrorImageUrl,@NullableUriConverter() Uri? notFountImageUrl,@NullableUriConverter() Uri? iconUrl,@NullableUriConverter() Uri? backgroundImageUrl,@NullableUriConverter() Uri? logoImageUrl,@NullableUriConverter() Uri? impressumUrl,@NullableUriConverter() Uri? privacyPolicyUrl, int? maxNoteTextLength, List<MetaAd> ads, int? notesPerOneAd, List<String> serverRules, UserPolicies? policies,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) MetaFederation? federation, bool? requireSetup, bool? enableEmail, bool? enableServiceWorker, bool? translatorAvailable, String? proxyAccountName, String? mediaProxy, bool? enableUrlPreview, bool? enableSkebStatus, bool? cacheRemoteFiles, bool? cacheRemoteSensitiveFiles, MetaFeature? features
+ String? maintainerName, String? maintainerEmail, String? version, bool? providesTarball, String? name, String? shortName,@NullableUriConverter() Uri? uri, String? description, List<String> langs,@NullableUriConverter() Uri? tosUrl,@NullableUriConverter() Uri? repositoryUrl, String? feedbackUrl, String? defaultDarkTheme, String? defaultLightTheme, bool? disableRegistration, bool? emailRequiredForSignup, bool? enableHcaptcha, String? hcaptchaSiteKey, bool? enableMcaptcha, String? mcaptchaSiteKey,@NullableUriConverter() Uri? mcaptchaInstanceUrl, bool? enableRecaptcha, String? recaptchaSiteKey, bool? enableTurnstile, String? turnstileSiteKey, String? swPublickey, String? themeColor,@NullableUriConverter() Uri? mascotImageUrl,@NullableUriConverter() Uri? bannerUrl,@NullableUriConverter() Uri? infoImageUrl,@NullableUriConverter() Uri? errorImageUrl,@NullableUriConverter() Uri? serverErrorImageUrl,@NullableUriConverter() Uri? notFountImageUrl,@NullableUriConverter() Uri? iconUrl,@NullableUriConverter() Uri? backgroundImageUrl,@NullableUriConverter() Uri? logoImageUrl,@NullableUriConverter() Uri? impressumUrl,@NullableUriConverter() Uri? privacyPolicyUrl, int? maxNoteTextLength, bool? serverOpenAIEnabled, String? serverOpenAIDestinationId, List<MetaRecommendedClientPreference> recommendedClientPreferences, List<String>? customSplashText, List<MetaBackgroundImage> backgroundImageUrls,@NullableUriConverter() Uri? customCursorUrl,@NullableUriConverter() Uri? customCursorPointerUrl,@NullableUriConverter() Uri? customCursorTextUrl,@NullableUriConverter() Uri? customCursorProgressUrl,@NullableUriConverter() Uri? customCursorWaitUrl, bool? enableContactForm, int? contactFormLimit, bool? contactFormRequireAuth, List<MetaContactFormCategory> contactFormCategories, bool? useHanaEntrance, bool? entranceShowTimeLine, bool? entranceShowFeatured, bool? entranceShowEmojis, List<String> entranceSelectEmojis, bool? entranceShowStats, bool? entranceShowFederation, bool? entranceShowDashboard, bool? entranceShowSignup, bool? entranceShowAnotherInstance, bool? entranceShowSignin, List<MetaAd> ads, int? notesPerOneAd, List<String> serverRules, UserPolicies? policies,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) MetaFederation? federation, bool? requireSetup, bool? enableEmail, bool? enableServiceWorker, bool? translatorAvailable, String? proxyAccountName, String? mediaProxy, bool? enableUrlPreview, bool? enableSkebStatus, bool? cacheRemoteFiles, bool? cacheRemoteSensitiveFiles, MetaFeature? features
 });
 
 
@@ -69,7 +69,7 @@ class _$MetaResponseCopyWithImpl<$Res>
 
 /// Create a copy of MetaResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? maintainerName = freezed,Object? maintainerEmail = freezed,Object? version = freezed,Object? providesTarball = freezed,Object? name = freezed,Object? shortName = freezed,Object? uri = freezed,Object? description = freezed,Object? langs = null,Object? tosUrl = freezed,Object? repositoryUrl = freezed,Object? feedbackUrl = freezed,Object? defaultDarkTheme = freezed,Object? defaultLightTheme = freezed,Object? disableRegistration = freezed,Object? emailRequiredForSignup = freezed,Object? enableHcaptcha = freezed,Object? hcaptchaSiteKey = freezed,Object? enableMcaptcha = freezed,Object? mcaptchaSiteKey = freezed,Object? mcaptchaInstanceUrl = freezed,Object? enableRecaptcha = freezed,Object? recaptchaSiteKey = freezed,Object? enableTurnstile = freezed,Object? turnstileSiteKey = freezed,Object? swPublickey = freezed,Object? themeColor = freezed,Object? mascotImageUrl = freezed,Object? bannerUrl = freezed,Object? infoImageUrl = freezed,Object? errorImageUrl = freezed,Object? serverErrorImageUrl = freezed,Object? notFountImageUrl = freezed,Object? iconUrl = freezed,Object? backgroundImageUrl = freezed,Object? logoImageUrl = freezed,Object? impressumUrl = freezed,Object? privacyPolicyUrl = freezed,Object? maxNoteTextLength = freezed,Object? ads = null,Object? notesPerOneAd = freezed,Object? serverRules = null,Object? policies = freezed,Object? federation = freezed,Object? requireSetup = freezed,Object? enableEmail = freezed,Object? enableServiceWorker = freezed,Object? translatorAvailable = freezed,Object? proxyAccountName = freezed,Object? mediaProxy = freezed,Object? enableUrlPreview = freezed,Object? enableSkebStatus = freezed,Object? cacheRemoteFiles = freezed,Object? cacheRemoteSensitiveFiles = freezed,Object? features = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? maintainerName = freezed,Object? maintainerEmail = freezed,Object? version = freezed,Object? providesTarball = freezed,Object? name = freezed,Object? shortName = freezed,Object? uri = freezed,Object? description = freezed,Object? langs = null,Object? tosUrl = freezed,Object? repositoryUrl = freezed,Object? feedbackUrl = freezed,Object? defaultDarkTheme = freezed,Object? defaultLightTheme = freezed,Object? disableRegistration = freezed,Object? emailRequiredForSignup = freezed,Object? enableHcaptcha = freezed,Object? hcaptchaSiteKey = freezed,Object? enableMcaptcha = freezed,Object? mcaptchaSiteKey = freezed,Object? mcaptchaInstanceUrl = freezed,Object? enableRecaptcha = freezed,Object? recaptchaSiteKey = freezed,Object? enableTurnstile = freezed,Object? turnstileSiteKey = freezed,Object? swPublickey = freezed,Object? themeColor = freezed,Object? mascotImageUrl = freezed,Object? bannerUrl = freezed,Object? infoImageUrl = freezed,Object? errorImageUrl = freezed,Object? serverErrorImageUrl = freezed,Object? notFountImageUrl = freezed,Object? iconUrl = freezed,Object? backgroundImageUrl = freezed,Object? logoImageUrl = freezed,Object? impressumUrl = freezed,Object? privacyPolicyUrl = freezed,Object? maxNoteTextLength = freezed,Object? serverOpenAIEnabled = freezed,Object? serverOpenAIDestinationId = freezed,Object? recommendedClientPreferences = null,Object? customSplashText = freezed,Object? backgroundImageUrls = null,Object? customCursorUrl = freezed,Object? customCursorPointerUrl = freezed,Object? customCursorTextUrl = freezed,Object? customCursorProgressUrl = freezed,Object? customCursorWaitUrl = freezed,Object? enableContactForm = freezed,Object? contactFormLimit = freezed,Object? contactFormRequireAuth = freezed,Object? contactFormCategories = null,Object? useHanaEntrance = freezed,Object? entranceShowTimeLine = freezed,Object? entranceShowFeatured = freezed,Object? entranceShowEmojis = freezed,Object? entranceSelectEmojis = null,Object? entranceShowStats = freezed,Object? entranceShowFederation = freezed,Object? entranceShowDashboard = freezed,Object? entranceShowSignup = freezed,Object? entranceShowAnotherInstance = freezed,Object? entranceShowSignin = freezed,Object? ads = null,Object? notesPerOneAd = freezed,Object? serverRules = null,Object? policies = freezed,Object? federation = freezed,Object? requireSetup = freezed,Object? enableEmail = freezed,Object? enableServiceWorker = freezed,Object? translatorAvailable = freezed,Object? proxyAccountName = freezed,Object? mediaProxy = freezed,Object? enableUrlPreview = freezed,Object? enableSkebStatus = freezed,Object? cacheRemoteFiles = freezed,Object? cacheRemoteSensitiveFiles = freezed,Object? features = freezed,}) {
   return _then(MetaResponse(
 maintainerName: freezed == maintainerName ? _self.maintainerName : maintainerName // ignore: cast_nullable_to_non_nullable
 as String?,maintainerEmail: freezed == maintainerEmail ? _self.maintainerEmail : maintainerEmail // ignore: cast_nullable_to_non_nullable
@@ -110,7 +110,32 @@ as Uri?,logoImageUrl: freezed == logoImageUrl ? _self.logoImageUrl : logoImageUr
 as Uri?,impressumUrl: freezed == impressumUrl ? _self.impressumUrl : impressumUrl // ignore: cast_nullable_to_non_nullable
 as Uri?,privacyPolicyUrl: freezed == privacyPolicyUrl ? _self.privacyPolicyUrl : privacyPolicyUrl // ignore: cast_nullable_to_non_nullable
 as Uri?,maxNoteTextLength: freezed == maxNoteTextLength ? _self.maxNoteTextLength : maxNoteTextLength // ignore: cast_nullable_to_non_nullable
-as int?,ads: null == ads ? _self.ads : ads // ignore: cast_nullable_to_non_nullable
+as int?,serverOpenAIEnabled: freezed == serverOpenAIEnabled ? _self.serverOpenAIEnabled : serverOpenAIEnabled // ignore: cast_nullable_to_non_nullable
+as bool?,serverOpenAIDestinationId: freezed == serverOpenAIDestinationId ? _self.serverOpenAIDestinationId : serverOpenAIDestinationId // ignore: cast_nullable_to_non_nullable
+as String?,recommendedClientPreferences: null == recommendedClientPreferences ? _self.recommendedClientPreferences : recommendedClientPreferences // ignore: cast_nullable_to_non_nullable
+as List<MetaRecommendedClientPreference>,customSplashText: freezed == customSplashText ? _self.customSplashText : customSplashText // ignore: cast_nullable_to_non_nullable
+as List<String>?,backgroundImageUrls: null == backgroundImageUrls ? _self.backgroundImageUrls : backgroundImageUrls // ignore: cast_nullable_to_non_nullable
+as List<MetaBackgroundImage>,customCursorUrl: freezed == customCursorUrl ? _self.customCursorUrl : customCursorUrl // ignore: cast_nullable_to_non_nullable
+as Uri?,customCursorPointerUrl: freezed == customCursorPointerUrl ? _self.customCursorPointerUrl : customCursorPointerUrl // ignore: cast_nullable_to_non_nullable
+as Uri?,customCursorTextUrl: freezed == customCursorTextUrl ? _self.customCursorTextUrl : customCursorTextUrl // ignore: cast_nullable_to_non_nullable
+as Uri?,customCursorProgressUrl: freezed == customCursorProgressUrl ? _self.customCursorProgressUrl : customCursorProgressUrl // ignore: cast_nullable_to_non_nullable
+as Uri?,customCursorWaitUrl: freezed == customCursorWaitUrl ? _self.customCursorWaitUrl : customCursorWaitUrl // ignore: cast_nullable_to_non_nullable
+as Uri?,enableContactForm: freezed == enableContactForm ? _self.enableContactForm : enableContactForm // ignore: cast_nullable_to_non_nullable
+as bool?,contactFormLimit: freezed == contactFormLimit ? _self.contactFormLimit : contactFormLimit // ignore: cast_nullable_to_non_nullable
+as int?,contactFormRequireAuth: freezed == contactFormRequireAuth ? _self.contactFormRequireAuth : contactFormRequireAuth // ignore: cast_nullable_to_non_nullable
+as bool?,contactFormCategories: null == contactFormCategories ? _self.contactFormCategories : contactFormCategories // ignore: cast_nullable_to_non_nullable
+as List<MetaContactFormCategory>,useHanaEntrance: freezed == useHanaEntrance ? _self.useHanaEntrance : useHanaEntrance // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowTimeLine: freezed == entranceShowTimeLine ? _self.entranceShowTimeLine : entranceShowTimeLine // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowFeatured: freezed == entranceShowFeatured ? _self.entranceShowFeatured : entranceShowFeatured // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowEmojis: freezed == entranceShowEmojis ? _self.entranceShowEmojis : entranceShowEmojis // ignore: cast_nullable_to_non_nullable
+as bool?,entranceSelectEmojis: null == entranceSelectEmojis ? _self.entranceSelectEmojis : entranceSelectEmojis // ignore: cast_nullable_to_non_nullable
+as List<String>,entranceShowStats: freezed == entranceShowStats ? _self.entranceShowStats : entranceShowStats // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowFederation: freezed == entranceShowFederation ? _self.entranceShowFederation : entranceShowFederation // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowDashboard: freezed == entranceShowDashboard ? _self.entranceShowDashboard : entranceShowDashboard // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowSignup: freezed == entranceShowSignup ? _self.entranceShowSignup : entranceShowSignup // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowAnotherInstance: freezed == entranceShowAnotherInstance ? _self.entranceShowAnotherInstance : entranceShowAnotherInstance // ignore: cast_nullable_to_non_nullable
+as bool?,entranceShowSignin: freezed == entranceShowSignin ? _self.entranceShowSignin : entranceShowSignin // ignore: cast_nullable_to_non_nullable
+as bool?,ads: null == ads ? _self.ads : ads // ignore: cast_nullable_to_non_nullable
 as List<MetaAd>,notesPerOneAd: freezed == notesPerOneAd ? _self.notesPerOneAd : notesPerOneAd // ignore: cast_nullable_to_non_nullable
 as int?,serverRules: null == serverRules ? _self.serverRules : serverRules // ignore: cast_nullable_to_non_nullable
 as List<String>,policies: freezed == policies ? _self.policies : policies // ignore: cast_nullable_to_non_nullable
@@ -154,6 +179,214 @@ $MetaFeatureCopyWith<$Res>? get features {
     return _then(_self.copyWith(features: value));
   });
 }
+}
+
+
+
+
+/// @nodoc
+mixin _$MetaRecommendedClientPreference {
+
+
+/// Create a copy of MetaRecommendedClientPreference
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MetaRecommendedClientPreferenceCopyWith<MetaRecommendedClientPreference> get copyWith => _$MetaRecommendedClientPreferenceCopyWithImpl<MetaRecommendedClientPreference>(this as MetaRecommendedClientPreference, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MetaRecommendedClientPreference;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaRecommendedClientPreference&&(identical(other.key, _this.key) || other.key == _this.key)&&const DeepCollectionEquality().equals(other.value, _this.value));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as MetaRecommendedClientPreference;
+  return Object.hash(runtimeType,_this.key,const DeepCollectionEquality().hash(_this.value));
+}
+
+@override
+String toString() {
+  final _this = this as MetaRecommendedClientPreference;
+  return 'MetaRecommendedClientPreference(key: ${_this.key}, value: ${_this.value})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MetaRecommendedClientPreferenceCopyWith<$Res>  {
+  factory $MetaRecommendedClientPreferenceCopyWith(MetaRecommendedClientPreference value, $Res Function(MetaRecommendedClientPreference) _then) = _$MetaRecommendedClientPreferenceCopyWithImpl;
+@useResult
+$Res call({
+ String key, Object? value
+});
+
+
+
+
+}
+/// @nodoc
+class _$MetaRecommendedClientPreferenceCopyWithImpl<$Res>
+    implements $MetaRecommendedClientPreferenceCopyWith<$Res> {
+  _$MetaRecommendedClientPreferenceCopyWithImpl(this._self, this._then);
+
+  final MetaRecommendedClientPreference _self;
+  final $Res Function(MetaRecommendedClientPreference) _then;
+
+/// Create a copy of MetaRecommendedClientPreference
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? key = null,Object? value = freezed,}) {
+  return _then(MetaRecommendedClientPreference(
+key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
+as String,value: freezed == value ? _self.value : value ,
+  ));
+}
+
+}
+
+
+
+
+/// @nodoc
+mixin _$MetaBackgroundImage {
+
+
+/// Create a copy of MetaBackgroundImage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MetaBackgroundImageCopyWith<MetaBackgroundImage> get copyWith => _$MetaBackgroundImageCopyWithImpl<MetaBackgroundImage>(this as MetaBackgroundImage, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MetaBackgroundImage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaBackgroundImage&&(identical(other.url, _this.url) || other.url == _this.url));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as MetaBackgroundImage;
+  return Object.hash(runtimeType,_this.url);
+}
+
+@override
+String toString() {
+  final _this = this as MetaBackgroundImage;
+  return 'MetaBackgroundImage(url: ${_this.url})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MetaBackgroundImageCopyWith<$Res>  {
+  factory $MetaBackgroundImageCopyWith(MetaBackgroundImage value, $Res Function(MetaBackgroundImage) _then) = _$MetaBackgroundImageCopyWithImpl;
+@useResult
+$Res call({
+@NullableUriConverter() Uri url
+});
+
+
+
+
+}
+/// @nodoc
+class _$MetaBackgroundImageCopyWithImpl<$Res>
+    implements $MetaBackgroundImageCopyWith<$Res> {
+  _$MetaBackgroundImageCopyWithImpl(this._self, this._then);
+
+  final MetaBackgroundImage _self;
+  final $Res Function(MetaBackgroundImage) _then;
+
+/// Create a copy of MetaBackgroundImage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? url = null,}) {
+  return _then(MetaBackgroundImage(
+url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as Uri,
+  ));
+}
+
+}
+
+
+
+
+/// @nodoc
+mixin _$MetaContactFormCategory {
+
+
+/// Create a copy of MetaContactFormCategory
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$MetaContactFormCategoryCopyWith<MetaContactFormCategory> get copyWith => _$MetaContactFormCategoryCopyWithImpl<MetaContactFormCategory>(this as MetaContactFormCategory, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as MetaContactFormCategory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MetaContactFormCategory&&(identical(other.key, _this.key) || other.key == _this.key)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.order, _this.order) || other.order == _this.order)&&(identical(other.isDefault, _this.isDefault) || other.isDefault == _this.isDefault));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as MetaContactFormCategory;
+  return Object.hash(runtimeType,_this.key,_this.text,_this.enabled,_this.order,_this.isDefault);
+}
+
+@override
+String toString() {
+  final _this = this as MetaContactFormCategory;
+  return 'MetaContactFormCategory(key: ${_this.key}, text: ${_this.text}, enabled: ${_this.enabled}, order: ${_this.order}, isDefault: ${_this.isDefault})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $MetaContactFormCategoryCopyWith<$Res>  {
+  factory $MetaContactFormCategoryCopyWith(MetaContactFormCategory value, $Res Function(MetaContactFormCategory) _then) = _$MetaContactFormCategoryCopyWithImpl;
+@useResult
+$Res call({
+ String key, String text, bool enabled, int order, bool isDefault
+});
+
+
+
+
+}
+/// @nodoc
+class _$MetaContactFormCategoryCopyWithImpl<$Res>
+    implements $MetaContactFormCategoryCopyWith<$Res> {
+  _$MetaContactFormCategoryCopyWithImpl(this._self, this._then);
+
+  final MetaContactFormCategory _self;
+  final $Res Function(MetaContactFormCategory) _then;
+
+/// Create a copy of MetaContactFormCategory
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? key = null,Object? text = null,Object? enabled = null,Object? order = null,Object? isDefault = null,}) {
+  return _then(MetaContactFormCategory(
+key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
+as bool,order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+as int,isDefault: null == isDefault ? _self.isDefault : isDefault // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
 }
 
 

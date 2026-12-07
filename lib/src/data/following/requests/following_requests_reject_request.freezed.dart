@@ -28,20 +28,20 @@ $FollowingRequestsRejectRequestCopyWith<FollowingRequestsRejectRequest> get copy
 @override
 bool operator ==(Object other) {
   final _this = this as FollowingRequestsRejectRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FollowingRequestsRejectRequest&&(identical(other.userId, _this.userId) || other.userId == _this.userId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FollowingRequestsRejectRequest&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.noSendActivity, _this.noSendActivity) || other.noSendActivity == _this.noSendActivity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as FollowingRequestsRejectRequest;
-  return Object.hash(runtimeType,_this.userId);
+  return Object.hash(runtimeType,_this.userId,_this.noSendActivity);
 }
 
 @override
 String toString() {
   final _this = this as FollowingRequestsRejectRequest;
-  return 'FollowingRequestsRejectRequest(userId: ${_this.userId})';
+  return 'FollowingRequestsRejectRequest(userId: ${_this.userId}, noSendActivity: ${_this.noSendActivity})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $FollowingRequestsRejectRequestCopyWith<$Res>  {
   factory $FollowingRequestsRejectRequestCopyWith(FollowingRequestsRejectRequest value, $Res Function(FollowingRequestsRejectRequest) _then) = _$FollowingRequestsRejectRequestCopyWithImpl;
 @useResult
 $Res call({
- String userId
+ String userId, bool? noSendActivity
 });
 
 
@@ -69,10 +69,11 @@ class _$FollowingRequestsRejectRequestCopyWithImpl<$Res>
 
 /// Create a copy of FollowingRequestsRejectRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? noSendActivity = freezed,}) {
   return _then(FollowingRequestsRejectRequest(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,noSendActivity: freezed == noSendActivity ? _self.noSendActivity : noSendActivity // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

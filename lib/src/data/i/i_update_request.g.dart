@@ -14,6 +14,7 @@ IUpdateRequest _$IUpdateRequestFromJson(
   followedMessage: json['followedMessage'] as String?,
   location: json['location'] as String?,
   birthday: const BirthdayConverter().fromJson(json['birthday'] as String?),
+  listenbrainz: json['listenbrainz'] as String?,
   lang: json['lang'] as String?,
   avatarId: json['avatarId'] as String?,
   avatarDecorations: (json['avatarDecorations'] as List<dynamic>?)
@@ -27,8 +28,29 @@ IUpdateRequest _$IUpdateRequestFromJson(
   isExplorable: json['isExplorable'] as bool?,
   hideOnlineStatus: json['hideOnlineStatus'] as bool?,
   publicReactions: json['publicReactions'] as bool?,
+  hideActivity: json['hideActivity'] as bool?,
+  hideNoteFromOverview: json['hideNoteFromOverview'] as bool?,
+  hidePublicNotes: json['hidePublicNotes'] as bool?,
+  hideHomeNotes: json['hideHomeNotes'] as bool?,
+  hideLocalOnlyNotes: json['hideLocalOnlyNotes'] as bool?,
   carefulBot: json['carefulBot'] as bool?,
   autoAcceptFollowed: json['autoAcceptFollowed'] as bool?,
+  autoRejectFollowRequest: json['autoRejectFollowRequest'] as bool?,
+  autoFollowBack: json['autoFollowBack'] as bool?,
+  autoFollowOnMove: json['autoFollowOnMove'] as bool?,
+  outboxFilter: json['outboxFilter'] == null
+      ? null
+      : UserOutboxFilter.fromJson(json['outboxFilter'] as Map<String, dynamic>),
+  webFeedFilter: json['webFeedFilter'] == null
+      ? null
+      : UserWebFeedFilter.fromJson(
+          json['webFeedFilter'] as Map<String, dynamic>,
+        ),
+  receiveSpecifiedNotesFrom: $enumDecodeNullable(
+    _$ReceiveSpecifiedNotesFromEnumMap,
+    json['receiveSpecifiedNotesFrom'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
   followApprovalLocalSeconds: (json['followApprovalLocalSeconds'] as num?)
       ?.toInt(),
   followApprovalRemoteSeconds: (json['followApprovalRemoteSeconds'] as num?)
@@ -76,6 +98,9 @@ IUpdateRequest _$IUpdateRequestFromJson(
   mutedInstances: (json['mutedInstances'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
+  blockedInstances: (json['blockedInstances'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
   notificationRecieveConfig: json['notificationRecieveConfig'] == null
       ? null
       : NotificationRecieveConfigs.fromJson(
@@ -100,6 +125,7 @@ Map<String, dynamic> _$IUpdateRequestToJson(
   'followedMessage': ?instance.followedMessage,
   'location': ?instance.location,
   'birthday': ?const BirthdayConverter().toJson(instance.birthday),
+  'listenbrainz': ?instance.listenbrainz,
   'lang': ?instance.lang,
   'avatarId': ?instance.avatarId,
   'avatarDecorations': ?instance.avatarDecorations
@@ -111,8 +137,20 @@ Map<String, dynamic> _$IUpdateRequestToJson(
   'isExplorable': ?instance.isExplorable,
   'hideOnlineStatus': ?instance.hideOnlineStatus,
   'publicReactions': ?instance.publicReactions,
+  'hideActivity': ?instance.hideActivity,
+  'hideNoteFromOverview': ?instance.hideNoteFromOverview,
+  'hidePublicNotes': ?instance.hidePublicNotes,
+  'hideHomeNotes': ?instance.hideHomeNotes,
+  'hideLocalOnlyNotes': ?instance.hideLocalOnlyNotes,
   'carefulBot': ?instance.carefulBot,
   'autoAcceptFollowed': ?instance.autoAcceptFollowed,
+  'autoRejectFollowRequest': ?instance.autoRejectFollowRequest,
+  'autoFollowBack': ?instance.autoFollowBack,
+  'autoFollowOnMove': ?instance.autoFollowOnMove,
+  'outboxFilter': ?instance.outboxFilter?.toJson(),
+  'webFeedFilter': ?instance.webFeedFilter?.toJson(),
+  'receiveSpecifiedNotesFrom':
+      ?_$ReceiveSpecifiedNotesFromEnumMap[instance.receiveSpecifiedNotesFrom],
   'followApprovalLocalSeconds': ?instance.followApprovalLocalSeconds,
   'followApprovalRemoteSeconds': ?instance.followApprovalRemoteSeconds,
   'noCrawle': ?instance.noCrawle,
@@ -145,12 +183,19 @@ Map<String, dynamic> _$IUpdateRequestToJson(
       ?.map(const MuteWordsConverter().toJson)
       .toList(),
   'mutedInstances': ?instance.mutedInstances,
+  'blockedInstances': ?instance.blockedInstances,
   'notificationRecieveConfig': ?instance.notificationRecieveConfig?.toJson(),
   'emailNotificationTypes': ?instance.emailNotificationTypes,
   'alsoKnownAs': ?instance.alsoKnownAs,
   'mutualLinkSections': ?instance.mutualLinkSections
       ?.map((e) => e.toJson())
       .toList(),
+};
+
+const _$ReceiveSpecifiedNotesFromEnumMap = {
+  ReceiveSpecifiedNotesFrom.all: 'all',
+  ReceiveSpecifiedNotesFrom.following: 'following',
+  ReceiveSpecifiedNotesFrom.nobody: 'nobody',
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(

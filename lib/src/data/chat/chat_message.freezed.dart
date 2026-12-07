@@ -28,20 +28,20 @@ $ChatMessageCopyWith<ChatMessage> get copyWith => _$ChatMessageCopyWithImpl<Chat
 @override
 bool operator ==(Object other) {
   final _this = this as ChatMessage;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.fromUserId, _this.fromUserId) || other.fromUserId == _this.fromUserId)&&(identical(other.fromUser, _this.fromUser) || other.fromUser == _this.fromUser)&&(identical(other.toUserId, _this.toUserId) || other.toUserId == _this.toUserId)&&(identical(other.toUser, _this.toUser) || other.toUser == _this.toUser)&&(identical(other.toRoomId, _this.toRoomId) || other.toRoomId == _this.toRoomId)&&(identical(other.toRoom, _this.toRoom) || other.toRoom == _this.toRoom)&&(identical(other.fileId, _this.fileId) || other.fileId == _this.fileId)&&(identical(other.file, _this.file) || other.file == _this.file)&&(identical(other.isRead, _this.isRead) || other.isRead == _this.isRead)&&const DeepCollectionEquality().equals(other.reactions, _this.reactions));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChatMessage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.fromUserId, _this.fromUserId) || other.fromUserId == _this.fromUserId)&&(identical(other.fromUser, _this.fromUser) || other.fromUser == _this.fromUser)&&(identical(other.toUserId, _this.toUserId) || other.toUserId == _this.toUserId)&&(identical(other.toUser, _this.toUser) || other.toUser == _this.toUser)&&(identical(other.toRoomId, _this.toRoomId) || other.toRoomId == _this.toRoomId)&&(identical(other.toRoom, _this.toRoom) || other.toRoom == _this.toRoom)&&(identical(other.fileId, _this.fileId) || other.fileId == _this.fileId)&&(identical(other.file, _this.file) || other.file == _this.file)&&(identical(other.isRead, _this.isRead) || other.isRead == _this.isRead)&&const DeepCollectionEquality().equals(other.reactions, _this.reactions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ChatMessage;
-  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.text,_this.fromUserId,_this.fromUser,_this.toUserId,_this.toUser,_this.toRoomId,_this.toRoom,_this.fileId,_this.file,_this.isRead,const DeepCollectionEquality().hash(_this.reactions));
+  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.updatedAt,_this.text,_this.fromUserId,_this.fromUser,_this.toUserId,_this.toUser,_this.toRoomId,_this.toRoom,_this.fileId,_this.file,_this.isRead,const DeepCollectionEquality().hash(_this.reactions));
 }
 
 @override
 String toString() {
   final _this = this as ChatMessage;
-  return 'ChatMessage(id: ${_this.id}, createdAt: ${_this.createdAt}, text: ${_this.text}, fromUserId: ${_this.fromUserId}, fromUser: ${_this.fromUser}, toUserId: ${_this.toUserId}, toUser: ${_this.toUser}, toRoomId: ${_this.toRoomId}, toRoom: ${_this.toRoom}, fileId: ${_this.fileId}, file: ${_this.file}, isRead: ${_this.isRead}, reactions: ${_this.reactions})';
+  return 'ChatMessage(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, text: ${_this.text}, fromUserId: ${_this.fromUserId}, fromUser: ${_this.fromUser}, toUserId: ${_this.toUserId}, toUser: ${_this.toUser}, toRoomId: ${_this.toRoomId}, toRoom: ${_this.toRoom}, fileId: ${_this.fileId}, file: ${_this.file}, isRead: ${_this.isRead}, reactions: ${_this.reactions})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $ChatMessageCopyWith<$Res>  {
   factory $ChatMessageCopyWith(ChatMessage value, $Res Function(ChatMessage) _then) = _$ChatMessageCopyWithImpl;
 @useResult
 $Res call({
- String id,@DateTimeConverter() DateTime createdAt, String? text, String fromUserId, UserLite? fromUser, String? toUserId, UserLite? toUser, String? toRoomId, ChatRoom? toRoom, String? fileId, DriveFile? file, bool? isRead, List<ChatMessageReaction> reactions
+ String id,@DateTimeConverter() DateTime createdAt,@NullableDateTimeConverter() DateTime? updatedAt, String? text, String fromUserId, UserLite? fromUser, String? toUserId, UserLite? toUser, String? toRoomId, ChatRoom? toRoom, String? fileId, DriveFile? file, bool? isRead, List<ChatMessageReaction> reactions
 });
 
 
@@ -69,11 +69,12 @@ class _$ChatMessageCopyWithImpl<$Res>
 
 /// Create a copy of ChatMessage
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? text = freezed,Object? fromUserId = null,Object? fromUser = freezed,Object? toUserId = freezed,Object? toUser = freezed,Object? toRoomId = freezed,Object? toRoom = freezed,Object? fileId = freezed,Object? file = freezed,Object? isRead = freezed,Object? reactions = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? updatedAt = freezed,Object? text = freezed,Object? fromUserId = null,Object? fromUser = freezed,Object? toUserId = freezed,Object? toUser = freezed,Object? toRoomId = freezed,Object? toRoom = freezed,Object? fileId = freezed,Object? file = freezed,Object? isRead = freezed,Object? reactions = null,}) {
   return _then(ChatMessage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: freezed == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,text: freezed == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String?,fromUserId: null == fromUserId ? _self.fromUserId : fromUserId // ignore: cast_nullable_to_non_nullable
 as String,fromUser: freezed == fromUser ? _self.fromUser : fromUser // ignore: cast_nullable_to_non_nullable
 as UserLite?,toUserId: freezed == toUserId ? _self.toUserId : toUserId // ignore: cast_nullable_to_non_nullable

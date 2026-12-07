@@ -28,20 +28,20 @@ $NotesReactionsDeleteRequestCopyWith<NotesReactionsDeleteRequest> get copyWith =
 @override
 bool operator ==(Object other) {
   final _this = this as NotesReactionsDeleteRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesReactionsDeleteRequest&&(identical(other.noteId, _this.noteId) || other.noteId == _this.noteId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesReactionsDeleteRequest&&(identical(other.noteId, _this.noteId) || other.noteId == _this.noteId)&&(identical(other.reaction, _this.reaction) || other.reaction == _this.reaction));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NotesReactionsDeleteRequest;
-  return Object.hash(runtimeType,_this.noteId);
+  return Object.hash(runtimeType,_this.noteId,_this.reaction);
 }
 
 @override
 String toString() {
   final _this = this as NotesReactionsDeleteRequest;
-  return 'NotesReactionsDeleteRequest(noteId: ${_this.noteId})';
+  return 'NotesReactionsDeleteRequest(noteId: ${_this.noteId}, reaction: ${_this.reaction})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $NotesReactionsDeleteRequestCopyWith<$Res>  {
   factory $NotesReactionsDeleteRequestCopyWith(NotesReactionsDeleteRequest value, $Res Function(NotesReactionsDeleteRequest) _then) = _$NotesReactionsDeleteRequestCopyWithImpl;
 @useResult
 $Res call({
- String noteId
+ String noteId, String? reaction
 });
 
 
@@ -69,10 +69,11 @@ class _$NotesReactionsDeleteRequestCopyWithImpl<$Res>
 
 /// Create a copy of NotesReactionsDeleteRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? noteId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? noteId = null,Object? reaction = freezed,}) {
   return _then(NotesReactionsDeleteRequest(
 noteId: null == noteId ? _self.noteId : noteId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,reaction: freezed == reaction ? _self.reaction : reaction // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

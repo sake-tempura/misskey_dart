@@ -225,6 +225,76 @@ class MisskeyNotes({required final ApiService _apiService}) {
     }
   }
 
+  /// Tempura拡張のカスタムタイムラインを取得します。
+  Future<Iterable<Note>> customTimeline(
+    NotesCustomTimelineRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "notes/custom-timeline",
+      request.toJson(),
+    );
+    return response.map((e) => Note.fromJson(e));
+  }
+
+  /// ノートを非公開化します。
+  Future<void> makePrivate(NotesMakePrivateRequest request) async {
+    await _apiService.post<void>("notes/make-private", request.toJson());
+  }
+
+  /// 期間指定の非公開化対象件数とpreviewを取得します。
+  Future<NotesMakePrivateManyPreviewResponse> makePrivateManyPreview(
+    NotesMakePrivateManyPreviewRequest request,
+  ) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/make-private-many-preview",
+      request.toJson(),
+    );
+    return NotesMakePrivateManyPreviewResponse.fromJson(response);
+  }
+
+  /// 期間指定の非公開化対象件数を取得します。
+  Future<int> makePrivateManyCount(
+    NotesMakePrivateManyCountRequest request,
+  ) async {
+    return _apiService.post<int>(
+      "notes/make-private-many-count",
+      request.toJson(),
+    );
+  }
+
+  /// 期間指定でノートを一括非公開化します。
+  Future<void> makePrivateMany(NotesMakePrivateManyRequest request) async {
+    await _apiService.post<void>("notes/make-private-many", request.toJson());
+  }
+
+  /// ノートの引用一覧を取得します。
+  Future<Iterable<Note>> quotes(NotesQuotesRequest request) async {
+    final response = await _apiService.post<List>(
+      "notes/quotes",
+      request.toJson(),
+    );
+    return response.map((e) => Note.fromJson(e));
+  }
+
+  /// TempuraのLLM生成endpointを呼び出します。responseはOpenAI互換JSONをそのまま返します。
+  Future<Map<String, dynamic>> llmGen(NotesLlmGenRequest request) async {
+    return _apiService.post<Map<String, dynamic>>(
+      "notes/llm-gen",
+      request.toJson(),
+    );
+  }
+
+  /// server/user-specified LLMのモデル一覧を取得します。
+  Future<NotesLlmModelsResponse> llmModels(
+    NotesLlmModelsRequest request,
+  ) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/llm-models",
+      request.toJson(),
+    );
+    return NotesLlmModelsResponse.fromJson(response);
+  }
+
   Future<Note> edit(NotesEditRequest request) async {
     final response = await _apiService.post<Map<String, dynamic>>(
       "notes/edit",

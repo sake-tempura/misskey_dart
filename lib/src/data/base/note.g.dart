@@ -59,6 +59,21 @@ Note _$NoteFromJson(Map<String, dynamic> json) => Note(
   reply: json['reply'] == null
       ? null
       : Note.fromJson(json['reply'] as Map<String, dynamic>),
+  dontShowOnLtl: json['dontShowOnLtl'] as bool? ?? false,
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
+  deleteAt: _$JsonConverterFromJson<String, DateTime>(
+    json['deleteAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
+  isHidden: json['isHidden'] as bool?,
+  myReactions: (json['myReactions'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  hasPoll: json['hasPoll'] as bool?,
   visibleUserIds:
       (json['visibleUserIds'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -110,6 +125,12 @@ Map<String, dynamic> _$NoteToJson(Note instance) => <String, dynamic>{
       ?_$ReactionAcceptanceEnumMap[instance.reactionAcceptance],
   'renote': ?instance.renote?.toJson(),
   'reply': ?instance.reply?.toJson(),
+  'dontShowOnLtl': instance.dontShowOnLtl,
+  'deliveryTargets': ?instance.deliveryTargets?.toJson(),
+  'deleteAt': const NullableDateTimeConverter().toJson(instance.deleteAt),
+  'isHidden': ?instance.isHidden,
+  'myReactions': ?instance.myReactions,
+  'hasPoll': ?instance.hasPoll,
   'visibleUserIds': instance.visibleUserIds,
   'mentions': instance.mentions,
   'myReaction': ?instance.myReaction,
@@ -129,6 +150,7 @@ Value? _$JsonConverterFromJson<Json, Value>(
 
 const _$NoteVisibilityEnumMap = {
   NoteVisibility.public: 'public',
+  NoteVisibility.publicNonLtl: 'public_non_ltl',
   NoteVisibility.home: 'home',
   NoteVisibility.followers: 'followers',
   NoteVisibility.specified: 'specified',

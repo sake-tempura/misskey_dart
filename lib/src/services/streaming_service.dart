@@ -48,6 +48,12 @@ abstract class StreamingController {
     String? id,
   });
 
+  /// リレータイムラインに接続します。
+  Stream<StreamingResponse> relayTimelineStream({
+    required String relayId,
+    String? id,
+  });
+
   /// チャンネル（トピック毎の機能の方）に接続します。
   Stream<StreamingResponse> channelStream({
     required String channelId,

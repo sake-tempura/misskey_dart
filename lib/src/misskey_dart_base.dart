@@ -22,6 +22,11 @@ class Misskey._({
   final blocking = MisskeyBlocking(apiService: apiService);
   final mute = MisskeyMute(apiService: apiService);
   final renoteMute = MisskeyRenoteMute(apiService: apiService);
+  final quoteMute = MisskeyQuoteMute(apiService: apiService);
+  final avatarDecorationMuting = MisskeyAvatarDecorationMuting(
+    apiService: apiService,
+  );
+  final relays = MisskeyRelays(apiService: apiService);
   final federation = MisskeyFederation(apiService: apiService);
   final roles = MisskeyRoles(apiService: apiService);
   final hashtags = MisskeyHashtags(apiService: apiService);
@@ -137,6 +142,48 @@ class Misskey._({
   /// サーバーに設定されたアバターデコレーション情報を取得します。
   Future<Iterable<GetAvatarDecorationsResponse>> getAvatarDecorations() async {
     final response = await apiService.post<List>("get-avatar-decorations", {});
+    return response.map((e) => GetAvatarDecorationsResponse.fromJson(e));
+  }
+
+  /// ユーザーまたはサイトのreaction統計を取得します。
+  Future<ReactionStatsResponse> reactionStats(
+    ReactionStatsRequest request,
+  ) async {
+    final response = await apiService.post<Map<String, dynamic>>(
+      "reaction-stats",
+      request.toJson(),
+    );
+    return ReactionStatsResponse.fromJson(response);
+  }
+
+  /// コンタクトフォームを送信します。
+  Future<ContactFormSubmitResponse> contactFormSubmit(
+    ContactFormSubmitRequest request,
+  ) async {
+    final response = await apiService.post<Map<String, dynamic>>(
+      "contact-form/submit",
+      request.toJson(),
+    );
+    return ContactFormSubmitResponse.fromJson(response);
+  }
+
+  /// 招待コード/合言葉を検証します。
+  Future<InviteCheckResponse> inviteCheck(InviteCheckRequest request) async {
+    final response = await apiService.post<Map<String, dynamic>>(
+      "invite/check",
+      request.toJson(),
+    );
+    return InviteCheckResponse.fromJson(response);
+  }
+
+  /// local/remoteのavatar decorationを検索します。
+  Future<Iterable<GetAvatarDecorationsResponse>> searchAvatarDecorations(
+    SearchAvatarDecorationsRequest request,
+  ) async {
+    final response = await apiService.post<List>(
+      "search-avatar-decorations",
+      request.toJson(),
+    );
     return response.map((e) => GetAvatarDecorationsResponse.fromJson(e));
   }
 

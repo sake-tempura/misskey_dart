@@ -9,7 +9,7 @@ part 'get_avatar_decorations_response.g.dart';
 class const GetAvatarDecorationsResponse({
   required final String id,
   required final String name,
-  required final String description,
+  final String? description,
   @NullableUriConverter() final Uri? url,
   final List<String> roleIdsThatCanBeUsedThisDecoration = const [],
   final String? category,

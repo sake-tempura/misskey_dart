@@ -48,6 +48,16 @@ NoteDraft _$NoteDraftFromJson(Map<String, dynamic> json) => NoteDraft(
     _$ReactionAcceptanceEnumMap,
     json['reactionAcceptance'],
   ),
+  scheduledDelete: json['scheduledDelete'] == null
+      ? null
+      : NotesScheduledDelete.fromJson(
+          json['scheduledDelete'] as Map<String, dynamic>,
+        ),
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
   scheduledAt: _$JsonConverterFromJson<int, DateTime>(
     json['scheduledAt'],
     const EpocTimeDateTimeConverter().fromJson,
@@ -77,6 +87,8 @@ Map<String, dynamic> _$NoteDraftToJson(NoteDraft instance) => <String, dynamic>{
   'localOnly': ?instance.localOnly,
   'reactionAcceptance':
       ?_$ReactionAcceptanceEnumMap[instance.reactionAcceptance],
+  'scheduledDelete': ?instance.scheduledDelete?.toJson(),
+  'deliveryTargets': ?instance.deliveryTargets?.toJson(),
   'scheduledAt': ?_$JsonConverterToJson<int, DateTime>(
     instance.scheduledAt,
     const EpocTimeDateTimeConverter().toJson,
@@ -86,6 +98,7 @@ Map<String, dynamic> _$NoteDraftToJson(NoteDraft instance) => <String, dynamic>{
 
 const _$NoteVisibilityEnumMap = {
   NoteVisibility.public: 'public',
+  NoteVisibility.publicNonLtl: 'public_non_ltl',
   NoteVisibility.home: 'home',
   NoteVisibility.followers: 'followers',
   NoteVisibility.specified: 'specified',

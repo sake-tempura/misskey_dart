@@ -74,6 +74,7 @@ Map<String, dynamic> _$NotesScheduleCreateRequestToJson(
 
 const _$NoteVisibilityEnumMap = {
   NoteVisibility.public: 'public',
+  NoteVisibility.publicNonLtl: 'public_non_ltl',
   NoteVisibility.home: 'home',
   NoteVisibility.followers: 'followers',
   NoteVisibility.specified: 'specified',

@@ -72,6 +72,65 @@ MetaResponse _$MetaResponseFromJson(Map<String, dynamic> json) => MetaResponse(
     json['privacyPolicyUrl'] as String?,
   ),
   maxNoteTextLength: (json['maxNoteTextLength'] as num?)?.toInt(),
+  serverOpenAIEnabled: json['serverOpenAIEnabled'] as bool?,
+  serverOpenAIDestinationId: json['serverOpenAIDestinationId'] as String?,
+  recommendedClientPreferences:
+      (json['recommendedClientPreferences'] as List<dynamic>?)
+          ?.map(
+            (e) => MetaRecommendedClientPreference.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList() ??
+      const [],
+  customSplashText: (json['customSplashText'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  backgroundImageUrls:
+      (json['backgroundImageUrls'] as List<dynamic>?)
+          ?.map((e) => MetaBackgroundImage.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
+  customCursorUrl: const NullableUriConverter().fromJson(
+    json['customCursorUrl'] as String?,
+  ),
+  customCursorPointerUrl: const NullableUriConverter().fromJson(
+    json['customCursorPointerUrl'] as String?,
+  ),
+  customCursorTextUrl: const NullableUriConverter().fromJson(
+    json['customCursorTextUrl'] as String?,
+  ),
+  customCursorProgressUrl: const NullableUriConverter().fromJson(
+    json['customCursorProgressUrl'] as String?,
+  ),
+  customCursorWaitUrl: const NullableUriConverter().fromJson(
+    json['customCursorWaitUrl'] as String?,
+  ),
+  enableContactForm: json['enableContactForm'] as bool?,
+  contactFormLimit: (json['contactFormLimit'] as num?)?.toInt(),
+  contactFormRequireAuth: json['contactFormRequireAuth'] as bool?,
+  contactFormCategories:
+      (json['contactFormCategories'] as List<dynamic>?)
+          ?.map(
+            (e) => MetaContactFormCategory.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const [],
+  useHanaEntrance: json['useHanaEntrance'] as bool?,
+  entranceShowTimeLine: json['entranceShowTimeLine'] as bool?,
+  entranceShowFeatured: json['entranceShowFeatured'] as bool?,
+  entranceShowEmojis: json['entranceShowEmojis'] as bool?,
+  entranceSelectEmojis:
+      (json['entranceSelectEmojis'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  entranceShowStats: json['entranceShowStats'] as bool?,
+  entranceShowFederation: json['entranceShowFederation'] as bool?,
+  entranceShowDashboard: json['entranceShowDashboard'] as bool?,
+  entranceShowSignup: json['entranceShowSignup'] as bool?,
+  entranceShowAnotherInstance: json['entranceShowAnotherInstance'] as bool?,
+  entranceShowSignin: json['entranceShowSignin'] as bool?,
   ads:
       (json['ads'] as List<dynamic>?)
           ?.map((e) => MetaAd.fromJson(e as Map<String, dynamic>))
@@ -160,6 +219,47 @@ Map<String, dynamic> _$MetaResponseToJson(
     instance.privacyPolicyUrl,
   ),
   'maxNoteTextLength': ?instance.maxNoteTextLength,
+  'serverOpenAIEnabled': ?instance.serverOpenAIEnabled,
+  'serverOpenAIDestinationId': ?instance.serverOpenAIDestinationId,
+  'recommendedClientPreferences': instance.recommendedClientPreferences
+      .map((e) => e.toJson())
+      .toList(),
+  'customSplashText': ?instance.customSplashText,
+  'backgroundImageUrls': instance.backgroundImageUrls
+      .map((e) => e.toJson())
+      .toList(),
+  'customCursorUrl': ?const NullableUriConverter().toJson(
+    instance.customCursorUrl,
+  ),
+  'customCursorPointerUrl': ?const NullableUriConverter().toJson(
+    instance.customCursorPointerUrl,
+  ),
+  'customCursorTextUrl': ?const NullableUriConverter().toJson(
+    instance.customCursorTextUrl,
+  ),
+  'customCursorProgressUrl': ?const NullableUriConverter().toJson(
+    instance.customCursorProgressUrl,
+  ),
+  'customCursorWaitUrl': ?const NullableUriConverter().toJson(
+    instance.customCursorWaitUrl,
+  ),
+  'enableContactForm': ?instance.enableContactForm,
+  'contactFormLimit': ?instance.contactFormLimit,
+  'contactFormRequireAuth': ?instance.contactFormRequireAuth,
+  'contactFormCategories': instance.contactFormCategories
+      .map((e) => e.toJson())
+      .toList(),
+  'useHanaEntrance': ?instance.useHanaEntrance,
+  'entranceShowTimeLine': ?instance.entranceShowTimeLine,
+  'entranceShowFeatured': ?instance.entranceShowFeatured,
+  'entranceShowEmojis': ?instance.entranceShowEmojis,
+  'entranceSelectEmojis': instance.entranceSelectEmojis,
+  'entranceShowStats': ?instance.entranceShowStats,
+  'entranceShowFederation': ?instance.entranceShowFederation,
+  'entranceShowDashboard': ?instance.entranceShowDashboard,
+  'entranceShowSignup': ?instance.entranceShowSignup,
+  'entranceShowAnotherInstance': ?instance.entranceShowAnotherInstance,
+  'entranceShowSignin': ?instance.entranceShowSignin,
   'ads': instance.ads.map((e) => e.toJson()).toList(),
   'notesPerOneAd': ?instance.notesPerOneAd,
   'serverRules': instance.serverRules,
@@ -182,6 +282,44 @@ const _$MetaFederationEnumMap = {
   MetaFederation.all: 'all',
   MetaFederation.specified: 'specified',
   MetaFederation.none: 'none',
+};
+
+MetaRecommendedClientPreference _$MetaRecommendedClientPreferenceFromJson(
+  Map<String, dynamic> json,
+) => MetaRecommendedClientPreference(
+  key: json['key'] as String,
+  value: json['value'],
+);
+
+Map<String, dynamic> _$MetaRecommendedClientPreferenceToJson(
+  MetaRecommendedClientPreference instance,
+) => <String, dynamic>{'key': instance.key, 'value': ?instance.value};
+
+MetaBackgroundImage _$MetaBackgroundImageFromJson(Map<String, dynamic> json) =>
+    MetaBackgroundImage(url: Uri.parse(json['url'] as String));
+
+Map<String, dynamic> _$MetaBackgroundImageToJson(
+  MetaBackgroundImage instance,
+) => <String, dynamic>{'url': instance.url.toString()};
+
+MetaContactFormCategory _$MetaContactFormCategoryFromJson(
+  Map<String, dynamic> json,
+) => MetaContactFormCategory(
+  key: json['key'] as String,
+  text: json['text'] as String,
+  enabled: json['enabled'] as bool? ?? true,
+  order: (json['order'] as num?)?.toInt() ?? 0,
+  isDefault: json['isDefault'] as bool? ?? false,
+);
+
+Map<String, dynamic> _$MetaContactFormCategoryToJson(
+  MetaContactFormCategory instance,
+) => <String, dynamic>{
+  'key': instance.key,
+  'text': instance.text,
+  'enabled': instance.enabled,
+  'order': instance.order,
+  'isDefault': instance.isDefault,
 };
 
 MetaAd _$MetaAdFromJson(Map<String, dynamic> json) => MetaAd(

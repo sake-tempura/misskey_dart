@@ -5,8 +5,10 @@ part 'notes_reactions_delete_request.g.dart';
 
 @freezed
 @JsonSerializable()
-class const NotesReactionsDeleteRequest({required final String noteId})
-    with _$NotesReactionsDeleteRequest {
+class const NotesReactionsDeleteRequest({
+  required final String noteId,
+  final String? reaction,
+}) with _$NotesReactionsDeleteRequest {
   factory fromJson(Map<String, Object?> json) =>
       _$NotesReactionsDeleteRequestFromJson(json);
 

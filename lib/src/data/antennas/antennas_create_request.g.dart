@@ -18,6 +18,15 @@ AntennasCreateRequest _$AntennasCreateRequestFromJson(
   excludeKeywords: (json['excludeKeywords'] as List<dynamic>)
       .map((e) => (e as List<dynamic>).map((e) => e as String).toList())
       .toList(),
+  mustExcludeKeywords: (json['mustExcludeKeywords'] as List<dynamic>?)
+      ?.map((e) => (e as List<dynamic>).map((e) => e as String).toList())
+      .toList(),
+  expression: json['expression'] as String?,
+  keywordMode: $enumDecodeNullable(
+    _$AntennaKeywordModeEnumMap,
+    json['keywordMode'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
   users: (json['users'] as List<dynamic>).map((e) => e as String).toList(),
   instances:
       (json['instances'] as List<dynamic>?)?.map((e) => e as String).toList() ??
@@ -30,6 +39,7 @@ AntennasCreateRequest _$AntennasCreateRequestFromJson(
   excludeBots: json['excludeBots'] as bool?,
   excludeNotesInSensitiveChannel:
       json['excludeNotesInSensitiveChannel'] as bool?,
+  onlyFollowers: json['onlyFollowers'] as bool?,
 );
 
 Map<String, dynamic> _$AntennasCreateRequestToJson(
@@ -40,6 +50,9 @@ Map<String, dynamic> _$AntennasCreateRequestToJson(
   'userListId': ?instance.userListId,
   'keywords': instance.keywords,
   'excludeKeywords': instance.excludeKeywords,
+  'mustExcludeKeywords': ?instance.mustExcludeKeywords,
+  'expression': ?instance.expression,
+  'keywordMode': ?_$AntennaKeywordModeEnumMap[instance.keywordMode],
   'users': instance.users,
   'instances': instance.instances,
   'caseSensitive': instance.caseSensitive,
@@ -49,6 +62,7 @@ Map<String, dynamic> _$AntennasCreateRequestToJson(
   'localOnly': ?instance.localOnly,
   'excludeBots': ?instance.excludeBots,
   'excludeNotesInSensitiveChannel': ?instance.excludeNotesInSensitiveChannel,
+  'onlyFollowers': ?instance.onlyFollowers,
 };
 
 const _$AntennaSourceEnumMap = {
@@ -57,4 +71,9 @@ const _$AntennaSourceEnumMap = {
   AntennaSource.users: 'users',
   AntennaSource.usersBlackList: 'users_blacklist',
   AntennaSource.list: 'list',
+};
+
+const _$AntennaKeywordModeEnumMap = {
+  AntennaKeywordMode.literal: 'literal',
+  AntennaKeywordMode.regex: 'regex',
 };

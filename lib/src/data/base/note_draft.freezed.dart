@@ -28,20 +28,20 @@ $NoteDraftCopyWith<NoteDraft> get copyWith => _$NoteDraftCopyWithImpl<NoteDraft>
 @override
 bool operator ==(Object other) {
   final _this = this as NoteDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.renote, _this.renote) || other.renote == _this.renote)&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&const DeepCollectionEquality().equals(other.files, _this.files)&&(identical(other.hashtag, _this.hashtag) || other.hashtag == _this.hashtag)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.channel, _this.channel) || other.channel == _this.channel)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.isActuallyScheduled, _this.isActuallyScheduled) || other.isActuallyScheduled == _this.isActuallyScheduled));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NoteDraft&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.user, _this.user) || other.user == _this.user)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.renote, _this.renote) || other.renote == _this.renote)&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&const DeepCollectionEquality().equals(other.files, _this.files)&&(identical(other.hashtag, _this.hashtag) || other.hashtag == _this.hashtag)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.channel, _this.channel) || other.channel == _this.channel)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.scheduledDelete, _this.scheduledDelete) || other.scheduledDelete == _this.scheduledDelete)&&(identical(other.deliveryTargets, _this.deliveryTargets) || other.deliveryTargets == _this.deliveryTargets)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.isActuallyScheduled, _this.isActuallyScheduled) || other.isActuallyScheduled == _this.isActuallyScheduled));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NoteDraft;
-  return Object.hashAll([runtimeType,_this.id,_this.createdAt,_this.text,_this.cw,_this.userId,_this.user,_this.replyId,_this.renoteId,_this.reply,_this.renote,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),const DeepCollectionEquality().hash(_this.fileIds),const DeepCollectionEquality().hash(_this.files),_this.hashtag,_this.poll,_this.channelId,_this.channel,_this.localOnly,_this.reactionAcceptance,_this.scheduledAt,_this.isActuallyScheduled]);
+  return Object.hashAll([runtimeType,_this.id,_this.createdAt,_this.text,_this.cw,_this.userId,_this.user,_this.replyId,_this.renoteId,_this.reply,_this.renote,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),const DeepCollectionEquality().hash(_this.fileIds),const DeepCollectionEquality().hash(_this.files),_this.hashtag,_this.poll,_this.channelId,_this.channel,_this.localOnly,_this.reactionAcceptance,_this.scheduledDelete,_this.deliveryTargets,_this.scheduledAt,_this.isActuallyScheduled]);
 }
 
 @override
 String toString() {
   final _this = this as NoteDraft;
-  return 'NoteDraft(id: ${_this.id}, createdAt: ${_this.createdAt}, text: ${_this.text}, cw: ${_this.cw}, userId: ${_this.userId}, user: ${_this.user}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, reply: ${_this.reply}, renote: ${_this.renote}, visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, fileIds: ${_this.fileIds}, files: ${_this.files}, hashtag: ${_this.hashtag}, poll: ${_this.poll}, channelId: ${_this.channelId}, channel: ${_this.channel}, localOnly: ${_this.localOnly}, reactionAcceptance: ${_this.reactionAcceptance}, scheduledAt: ${_this.scheduledAt}, isActuallyScheduled: ${_this.isActuallyScheduled})';
+  return 'NoteDraft(id: ${_this.id}, createdAt: ${_this.createdAt}, text: ${_this.text}, cw: ${_this.cw}, userId: ${_this.userId}, user: ${_this.user}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, reply: ${_this.reply}, renote: ${_this.renote}, visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, fileIds: ${_this.fileIds}, files: ${_this.files}, hashtag: ${_this.hashtag}, poll: ${_this.poll}, channelId: ${_this.channelId}, channel: ${_this.channel}, localOnly: ${_this.localOnly}, reactionAcceptance: ${_this.reactionAcceptance}, scheduledDelete: ${_this.scheduledDelete}, deliveryTargets: ${_this.deliveryTargets}, scheduledAt: ${_this.scheduledAt}, isActuallyScheduled: ${_this.isActuallyScheduled})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $NoteDraftCopyWith<$Res>  {
   factory $NoteDraftCopyWith(NoteDraft value, $Res Function(NoteDraft) _then) = _$NoteDraftCopyWithImpl;
 @useResult
 $Res call({
- String id,@DateTimeConverter() DateTime createdAt, String? text, String? cw, String userId, UserLite user, String? replyId, String? renoteId, Note? reply, Note? renote,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) NoteVisibility? visibility, List<String>? visibleUserIds, List<String>? fileIds, List<DriveFile>? files, String? hashtag, NoteDraftPoll? poll, String? channelId, NoteChannelInfo? channel, bool? localOnly, ReactionAcceptance? reactionAcceptance,@EpocTimeDateTimeConverter() DateTime? scheduledAt, bool? isActuallyScheduled
+ String id,@DateTimeConverter() DateTime createdAt, String? text, String? cw, String userId, UserLite user, String? replyId, String? renoteId, Note? reply, Note? renote,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) NoteVisibility? visibility, List<String>? visibleUserIds, List<String>? fileIds, List<DriveFile>? files, String? hashtag, NoteDraftPoll? poll, String? channelId, NoteChannelInfo? channel, bool? localOnly, ReactionAcceptance? reactionAcceptance, NotesScheduledDelete? scheduledDelete, NoteDeliveryTargets? deliveryTargets,@EpocTimeDateTimeConverter() DateTime? scheduledAt, bool? isActuallyScheduled
 });
 
 
-$UserLiteCopyWith<$Res> get user;$NoteCopyWith<$Res>? get reply;$NoteCopyWith<$Res>? get renote;$NoteDraftPollCopyWith<$Res>? get poll;$NoteChannelInfoCopyWith<$Res>? get channel;
+$UserLiteCopyWith<$Res> get user;$NoteCopyWith<$Res>? get reply;$NoteCopyWith<$Res>? get renote;$NoteDraftPollCopyWith<$Res>? get poll;$NoteChannelInfoCopyWith<$Res>? get channel;$NotesScheduledDeleteCopyWith<$Res>? get scheduledDelete;$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets;
 
 }
 /// @nodoc
@@ -69,7 +69,7 @@ class _$NoteDraftCopyWithImpl<$Res>
 
 /// Create a copy of NoteDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? text = freezed,Object? cw = freezed,Object? userId = null,Object? user = null,Object? replyId = freezed,Object? renoteId = freezed,Object? reply = freezed,Object? renote = freezed,Object? visibility = freezed,Object? visibleUserIds = freezed,Object? fileIds = freezed,Object? files = freezed,Object? hashtag = freezed,Object? poll = freezed,Object? channelId = freezed,Object? channel = freezed,Object? localOnly = freezed,Object? reactionAcceptance = freezed,Object? scheduledAt = freezed,Object? isActuallyScheduled = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? text = freezed,Object? cw = freezed,Object? userId = null,Object? user = null,Object? replyId = freezed,Object? renoteId = freezed,Object? reply = freezed,Object? renote = freezed,Object? visibility = freezed,Object? visibleUserIds = freezed,Object? fileIds = freezed,Object? files = freezed,Object? hashtag = freezed,Object? poll = freezed,Object? channelId = freezed,Object? channel = freezed,Object? localOnly = freezed,Object? reactionAcceptance = freezed,Object? scheduledDelete = freezed,Object? deliveryTargets = freezed,Object? scheduledAt = freezed,Object? isActuallyScheduled = freezed,}) {
   return _then(NoteDraft(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
@@ -91,7 +91,9 @@ as NoteDraftPoll?,channelId: freezed == channelId ? _self.channelId : channelId 
 as String?,channel: freezed == channel ? _self.channel : channel // ignore: cast_nullable_to_non_nullable
 as NoteChannelInfo?,localOnly: freezed == localOnly ? _self.localOnly : localOnly // ignore: cast_nullable_to_non_nullable
 as bool?,reactionAcceptance: freezed == reactionAcceptance ? _self.reactionAcceptance : reactionAcceptance // ignore: cast_nullable_to_non_nullable
-as ReactionAcceptance?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
+as ReactionAcceptance?,scheduledDelete: freezed == scheduledDelete ? _self.scheduledDelete : scheduledDelete // ignore: cast_nullable_to_non_nullable
+as NotesScheduledDelete?,deliveryTargets: freezed == deliveryTargets ? _self.deliveryTargets : deliveryTargets // ignore: cast_nullable_to_non_nullable
+as NoteDeliveryTargets?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,isActuallyScheduled: freezed == isActuallyScheduled ? _self.isActuallyScheduled : isActuallyScheduled // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
@@ -152,6 +154,30 @@ $NoteChannelInfoCopyWith<$Res>? get channel {
 
   return $NoteChannelInfoCopyWith<$Res>(_self.channel!, (value) {
     return _then(_self.copyWith(channel: value));
+  });
+}/// Create a copy of NoteDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NotesScheduledDeleteCopyWith<$Res>? get scheduledDelete {
+    if (_self.scheduledDelete == null) {
+    return null;
+  }
+
+  return $NotesScheduledDeleteCopyWith<$Res>(_self.scheduledDelete!, (value) {
+    return _then(_self.copyWith(scheduledDelete: value));
+  });
+}/// Create a copy of NoteDraft
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets {
+    if (_self.deliveryTargets == null) {
+    return null;
+  }
+
+  return $NoteDeliveryTargetsCopyWith<$Res>(_self.deliveryTargets!, (value) {
+    return _then(_self.copyWith(deliveryTargets: value));
   });
 }
 }

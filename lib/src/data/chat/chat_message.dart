@@ -10,6 +10,7 @@ part 'chat_message.g.dart';
 class const ChatMessage({
   required final String id,
   @DateTimeConverter() required final DateTime createdAt,
+  @NullableDateTimeConverter() final DateTime? updatedAt,
   final String? text,
   required final String fromUserId,
   final UserLite? fromUser,

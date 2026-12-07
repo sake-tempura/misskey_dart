@@ -8,8 +8,14 @@ part of 'notes_reactions_delete_request.dart';
 
 NotesReactionsDeleteRequest _$NotesReactionsDeleteRequestFromJson(
   Map<String, dynamic> json,
-) => NotesReactionsDeleteRequest(noteId: json['noteId'] as String);
+) => NotesReactionsDeleteRequest(
+  noteId: json['noteId'] as String,
+  reaction: json['reaction'] as String?,
+);
 
 Map<String, dynamic> _$NotesReactionsDeleteRequestToJson(
   NotesReactionsDeleteRequest instance,
-) => <String, dynamic>{'noteId': instance.noteId};
+) => <String, dynamic>{
+  'noteId': instance.noteId,
+  'reaction': ?instance.reaction,
+};

@@ -190,6 +190,12 @@ UserDetailedNotMe _$UserDetailedNotMeFromJson(
   pinnedPageId: json['pinnedPageId'] as String?,
   pinnedPage: json['pinnedPage'] as Map<String, dynamic>?,
   publicReactions: json['publicReactions'] as bool? ?? false,
+  listenbrainz: json['listenbrainz'] as String?,
+  hideActivity: json['hideActivity'] as bool?,
+  hideNoteFromOverview: json['hideNoteFromOverview'] as bool?,
+  hidePublicNotes: json['hidePublicNotes'] as bool?,
+  hideHomeNotes: json['hideHomeNotes'] as bool?,
+  hideLocalOnlyNotes: json['hideLocalOnlyNotes'] as bool?,
   ffVisibility: $enumDecodeNullable(
     _$FFVisibilityEnumMap,
     json['ffVisibility'],
@@ -280,6 +286,12 @@ Map<String, dynamic> _$UserDetailedNotMeToJson(
   'pinnedPageId': ?instance.pinnedPageId,
   'pinnedPage': ?instance.pinnedPage,
   'publicReactions': instance.publicReactions,
+  'listenbrainz': ?instance.listenbrainz,
+  'hideActivity': ?instance.hideActivity,
+  'hideNoteFromOverview': ?instance.hideNoteFromOverview,
+  'hidePublicNotes': ?instance.hidePublicNotes,
+  'hideHomeNotes': ?instance.hideHomeNotes,
+  'hideLocalOnlyNotes': ?instance.hideLocalOnlyNotes,
   'ffVisibility': ?_$FFVisibilityEnumMap[instance.ffVisibility],
   'followersVisibility': ?_$FFVisibilityEnumMap[instance.followersVisibility],
   'followingVisibility': ?_$FFVisibilityEnumMap[instance.followingVisibility],
@@ -400,6 +412,12 @@ UserDetailedNotMeWithRelations _$UserDetailedNotMeWithRelationsFromJson(
   pinnedPageId: json['pinnedPageId'] as String?,
   pinnedPage: json['pinnedPage'] as Map<String, dynamic>?,
   publicReactions: json['publicReactions'] as bool? ?? false,
+  listenbrainz: json['listenbrainz'] as String?,
+  hideActivity: json['hideActivity'] as bool?,
+  hideNoteFromOverview: json['hideNoteFromOverview'] as bool?,
+  hidePublicNotes: json['hidePublicNotes'] as bool?,
+  hideHomeNotes: json['hideHomeNotes'] as bool?,
+  hideLocalOnlyNotes: json['hideLocalOnlyNotes'] as bool?,
   ffVisibility: $enumDecodeNullable(
     _$FFVisibilityEnumMap,
     json['ffVisibility'],
@@ -438,6 +456,8 @@ UserDetailedNotMeWithRelations _$UserDetailedNotMeWithRelationsFromJson(
   isBlocked: json['isBlocked'] as bool,
   isMuted: json['isMuted'] as bool,
   isRenoteMuted: json['isRenoteMuted'] as bool? ?? false,
+  isQuoteMuted: json['isQuoteMuted'] as bool?,
+  isAvatarDecorationMuted: json['isAvatarDecorationMuted'] as bool?,
   notify: $enumDecodeNullable(_$NotifyEnumMap, json['notify']),
   withReplies: json['withReplies'] as bool?,
   followedMessage: json['followedMessage'] as String?,
@@ -502,6 +522,12 @@ Map<String, dynamic> _$UserDetailedNotMeWithRelationsToJson(
   'pinnedPageId': ?instance.pinnedPageId,
   'pinnedPage': ?instance.pinnedPage,
   'publicReactions': instance.publicReactions,
+  'listenbrainz': ?instance.listenbrainz,
+  'hideActivity': ?instance.hideActivity,
+  'hideNoteFromOverview': ?instance.hideNoteFromOverview,
+  'hidePublicNotes': ?instance.hidePublicNotes,
+  'hideHomeNotes': ?instance.hideHomeNotes,
+  'hideLocalOnlyNotes': ?instance.hideLocalOnlyNotes,
   'ffVisibility': ?_$FFVisibilityEnumMap[instance.ffVisibility],
   'followersVisibility': ?_$FFVisibilityEnumMap[instance.followersVisibility],
   'followingVisibility': ?_$FFVisibilityEnumMap[instance.followingVisibility],
@@ -521,6 +547,8 @@ Map<String, dynamic> _$UserDetailedNotMeWithRelationsToJson(
   'isBlocked': instance.isBlocked,
   'isMuted': instance.isMuted,
   'isRenoteMuted': instance.isRenoteMuted,
+  'isQuoteMuted': ?instance.isQuoteMuted,
+  'isAvatarDecorationMuted': ?instance.isAvatarDecorationMuted,
   'notify': ?_$NotifyEnumMap[instance.notify],
   'withReplies': ?instance.withReplies,
   'followedMessage': ?instance.followedMessage,
@@ -619,6 +647,12 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
   pinnedPageId: json['pinnedPageId'] as String?,
   pinnedPage: json['pinnedPage'] as Map<String, dynamic>?,
   publicReactions: json['publicReactions'] as bool? ?? false,
+  listenbrainz: json['listenbrainz'] as String?,
+  hideActivity: json['hideActivity'] as bool?,
+  hideNoteFromOverview: json['hideNoteFromOverview'] as bool?,
+  hidePublicNotes: json['hidePublicNotes'] as bool?,
+  hideHomeNotes: json['hideHomeNotes'] as bool?,
+  hideLocalOnlyNotes: json['hideLocalOnlyNotes'] as bool?,
   ffVisibility: $enumDecodeNullable(
     _$FFVisibilityEnumMap,
     json['ffVisibility'],
@@ -659,6 +693,22 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
   autoSensitive: json['autoSensitive'] as bool? ?? false,
   carefulBot: json['carefulBot'] as bool,
   autoAcceptFollowed: json['autoAcceptFollowed'] as bool,
+  autoRejectFollowRequest: json['autoRejectFollowRequest'] as bool?,
+  autoFollowBack: json['autoFollowBack'] as bool?,
+  autoFollowOnMove: json['autoFollowOnMove'] as bool?,
+  outboxFilter: json['outboxFilter'] == null
+      ? null
+      : UserOutboxFilter.fromJson(json['outboxFilter'] as Map<String, dynamic>),
+  webFeedFilter: json['webFeedFilter'] == null
+      ? null
+      : UserWebFeedFilter.fromJson(
+          json['webFeedFilter'] as Map<String, dynamic>,
+        ),
+  receiveSpecifiedNotesFrom: $enumDecodeNullable(
+    _$ReceiveSpecifiedNotesFromEnumMap,
+    json['receiveSpecifiedNotesFrom'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
   followApprovalLocalSeconds: (json['followApprovalLocalSeconds'] as num?)
       ?.toInt(),
   followApprovalRemoteSeconds: (json['followApprovalRemoteSeconds'] as num?)
@@ -698,6 +748,11 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
       .toList(),
   mutedInstances:
       (json['mutedInstances'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
+  blockedInstances:
+      (json['blockedInstances'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const [],
@@ -784,6 +839,12 @@ Map<String, dynamic> _$MeDetailedToJson(
   'pinnedPageId': ?instance.pinnedPageId,
   'pinnedPage': ?instance.pinnedPage,
   'publicReactions': instance.publicReactions,
+  'listenbrainz': ?instance.listenbrainz,
+  'hideActivity': ?instance.hideActivity,
+  'hideNoteFromOverview': ?instance.hideNoteFromOverview,
+  'hidePublicNotes': ?instance.hidePublicNotes,
+  'hideHomeNotes': ?instance.hideHomeNotes,
+  'hideLocalOnlyNotes': ?instance.hideLocalOnlyNotes,
   'ffVisibility': ?_$FFVisibilityEnumMap[instance.ffVisibility],
   'followersVisibility': ?_$FFVisibilityEnumMap[instance.followersVisibility],
   'followingVisibility': ?_$FFVisibilityEnumMap[instance.followingVisibility],
@@ -806,6 +867,13 @@ Map<String, dynamic> _$MeDetailedToJson(
   'autoSensitive': instance.autoSensitive,
   'carefulBot': instance.carefulBot,
   'autoAcceptFollowed': instance.autoAcceptFollowed,
+  'autoRejectFollowRequest': ?instance.autoRejectFollowRequest,
+  'autoFollowBack': ?instance.autoFollowBack,
+  'autoFollowOnMove': ?instance.autoFollowOnMove,
+  'outboxFilter': ?instance.outboxFilter?.toJson(),
+  'webFeedFilter': ?instance.webFeedFilter?.toJson(),
+  'receiveSpecifiedNotesFrom':
+      ?_$ReceiveSpecifiedNotesFromEnumMap[instance.receiveSpecifiedNotesFrom],
   'followApprovalLocalSeconds': ?instance.followApprovalLocalSeconds,
   'followApprovalRemoteSeconds': ?instance.followApprovalRemoteSeconds,
   'preventAiLearning': ?instance.preventAiLearning,
@@ -834,12 +902,19 @@ Map<String, dynamic> _$MeDetailedToJson(
       ?.map(const MuteWordsConverter().toJson)
       .toList(),
   'mutedInstances': instance.mutedInstances,
+  'blockedInstances': instance.blockedInstances,
   'mutingNotificationTypes': ?instance.mutingNotificationTypes,
   'notificationRecieveConfig': instance.notificationRecieveConfig.toJson(),
   'emailNotificationTypes': instance.emailNotificationTypes,
   'achievements': instance.achievements.map((e) => e.toJson()).toList(),
   'loggedInDays': ?instance.loggedInDays,
   'policies': ?instance.policies?.toJson(),
+};
+
+const _$ReceiveSpecifiedNotesFromEnumMap = {
+  ReceiveSpecifiedNotesFrom.all: 'all',
+  ReceiveSpecifiedNotesFrom.following: 'following',
+  ReceiveSpecifiedNotesFrom.nobody: 'nobody',
 };
 
 const _$TwoFactorBackupCodesStockEnumMap = {
@@ -908,6 +983,34 @@ Map<String, dynamic> _$UserBadgeRoleToJson(UserBadgeRole instance) =>
     <String, dynamic>{
       'name': instance.name,
       'iconUrl': ?const NullableUriConverter().toJson(instance.iconUrl),
+    };
+
+UserOutboxFilter _$UserOutboxFilterFromJson(Map<String, dynamic> json) =>
+    UserOutboxFilter(
+      public: json['public'] as bool? ?? true,
+      publicNonLtl: json['public_non_ltl'] as bool? ?? true,
+      home: json['home'] as bool? ?? true,
+    );
+
+Map<String, dynamic> _$UserOutboxFilterToJson(UserOutboxFilter instance) =>
+    <String, dynamic>{
+      'public': instance.public,
+      'public_non_ltl': instance.publicNonLtl,
+      'home': instance.home,
+    };
+
+UserWebFeedFilter _$UserWebFeedFilterFromJson(Map<String, dynamic> json) =>
+    UserWebFeedFilter(
+      disableRss: json['disableRss'] as bool? ?? false,
+      disableAtom: json['disableAtom'] as bool? ?? false,
+      disableJson: json['disableJson'] as bool? ?? false,
+    );
+
+Map<String, dynamic> _$UserWebFeedFilterToJson(UserWebFeedFilter instance) =>
+    <String, dynamic>{
+      'disableRss': instance.disableRss,
+      'disableAtom': instance.disableAtom,
+      'disableJson': instance.disableJson,
     };
 
 UserRole _$UserRoleFromJson(Map<String, dynamic> json) => UserRole(
@@ -995,6 +1098,22 @@ UserPolicies _$UserPoliciesFromJson(Map<String, dynamic> json) => UserPolicies(
   mutualLinkSectionLimit: (json['mutualLinkSectionLimit'] as num?)?.toInt(),
   mutualLinkLimit: (json['mutualLinkLimit'] as num?)?.toInt(),
   scheduleNoteMax: (json['scheduleNoteMax'] as num?)?.toInt(),
+  canAddRoles: json['canAddRoles'] as bool?,
+  canCreateRole: json['canCreateRole'] as bool?,
+  canUseUnFollowNotification: json['canUseUnFollowNotification'] as bool?,
+  canUseBlockedNotification: json['canUseBlockedNotification'] as bool?,
+  canUseUnBlockedNotification: json['canUseUnBlockedNotification'] as bool?,
+  canPublicNonLtlNote: json['canPublicNonLtlNote'] as bool?,
+  canReadFollowHistory: json['canReadFollowHistory'] as bool?,
+  canAutoFollowBack: json['canAutoFollowBack'] as bool?,
+  canUseTruncate: json['canUseTruncate'] as bool?,
+  canUseMakePrivate: json['canUseMakePrivate'] as bool?,
+  canUpdateCounters: json['canUpdateCounters'] as bool?,
+  canUseGeminiLLMAPI: json['canUseGeminiLLMAPI'] as bool?,
+  canSkipInviteEmailAuth: json['canSkipInviteEmailAuth'] as bool?,
+  canSkipInviteApproval: json['canSkipInviteApproval'] as bool?,
+  canHomeNote: json['canHomeNote'] as bool?,
+  canUseRemoteIconDecorations: json['canUseRemoteIconDecorations'] as bool?,
 );
 
 Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
@@ -1042,6 +1161,22 @@ Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
       'mutualLinkSectionLimit': ?instance.mutualLinkSectionLimit,
       'mutualLinkLimit': ?instance.mutualLinkLimit,
       'scheduleNoteMax': ?instance.scheduleNoteMax,
+      'canAddRoles': ?instance.canAddRoles,
+      'canCreateRole': ?instance.canCreateRole,
+      'canUseUnFollowNotification': ?instance.canUseUnFollowNotification,
+      'canUseBlockedNotification': ?instance.canUseBlockedNotification,
+      'canUseUnBlockedNotification': ?instance.canUseUnBlockedNotification,
+      'canPublicNonLtlNote': ?instance.canPublicNonLtlNote,
+      'canReadFollowHistory': ?instance.canReadFollowHistory,
+      'canAutoFollowBack': ?instance.canAutoFollowBack,
+      'canUseTruncate': ?instance.canUseTruncate,
+      'canUseMakePrivate': ?instance.canUseMakePrivate,
+      'canUpdateCounters': ?instance.canUpdateCounters,
+      'canUseGeminiLLMAPI': ?instance.canUseGeminiLLMAPI,
+      'canSkipInviteEmailAuth': ?instance.canSkipInviteEmailAuth,
+      'canSkipInviteApproval': ?instance.canSkipInviteApproval,
+      'canHomeNote': ?instance.canHomeNote,
+      'canUseRemoteIconDecorations': ?instance.canUseRemoteIconDecorations,
     };
 
 const _$ChatAvailabilityEnumMap = {
@@ -1114,6 +1249,11 @@ NotificationRecieveConfigs _$NotificationRecieveConfigsFromJson(
       : NotificationRecieveConfig.fromJson(
           json['follow'] as Map<String, dynamic>,
         ),
+  unfollow: json['unfollow'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['unfollow'] as Map<String, dynamic>,
+        ),
   mention: json['mention'] == null
       ? null
       : NotificationRecieveConfig.fromJson(
@@ -1164,6 +1304,26 @@ NotificationRecieveConfigs _$NotificationRecieveConfigsFromJson(
       : NotificationRecieveConfig.fromJson(
           json['followRequestAccepted'] as Map<String, dynamic>,
         ),
+  followRequestRejected: json['followRequestRejected'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['followRequestRejected'] as Map<String, dynamic>,
+        ),
+  blocked: json['blocked'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['blocked'] as Map<String, dynamic>,
+        ),
+  unblocked: json['unblocked'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['unblocked'] as Map<String, dynamic>,
+        ),
+  loginFailed: json['loginFailed'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['loginFailed'] as Map<String, dynamic>,
+        ),
   roleAssigned: json['roleAssigned'] == null
       ? null
       : NotificationRecieveConfig.fromJson(
@@ -1194,6 +1354,7 @@ Map<String, dynamic> _$NotificationRecieveConfigsToJson(
 ) => <String, dynamic>{
   'note': ?instance.note?.toJson(),
   'follow': ?instance.follow?.toJson(),
+  'unfollow': ?instance.unfollow?.toJson(),
   'mention': ?instance.mention?.toJson(),
   'reply': ?instance.reply?.toJson(),
   'renote': ?instance.renote?.toJson(),
@@ -1204,6 +1365,10 @@ Map<String, dynamic> _$NotificationRecieveConfigsToJson(
   'scheduledNotePostFailed': ?instance.scheduledNotePostFailed?.toJson(),
   'receiveFollowRequest': ?instance.receiveFollowRequest?.toJson(),
   'followRequestAccepted': ?instance.followRequestAccepted?.toJson(),
+  'followRequestRejected': ?instance.followRequestRejected?.toJson(),
+  'blocked': ?instance.blocked?.toJson(),
+  'unblocked': ?instance.unblocked?.toJson(),
+  'loginFailed': ?instance.loginFailed?.toJson(),
   'roleAssigned': ?instance.roleAssigned?.toJson(),
   'chatRoomInvitationReceived': ?instance.chatRoomInvitationReceived?.toJson(),
   'achievementEarned': ?instance.achievementEarned?.toJson(),

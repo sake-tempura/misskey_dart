@@ -15,6 +15,9 @@ class const IUpdateRequest({
   final String? followedMessage,
   final String? location,
   @BirthdayConverter() final DateTime? birthday,
+  final String? listenbrainz,
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final bool clearListenbrainz = false,
   final String? lang,
   final String? avatarId,
   final List<IUpdateAvatarDecoration>? avatarDecorations,
@@ -24,8 +27,20 @@ class const IUpdateRequest({
   final bool? isExplorable,
   final bool? hideOnlineStatus,
   final bool? publicReactions,
+  final bool? hideActivity,
+  final bool? hideNoteFromOverview,
+  final bool? hidePublicNotes,
+  final bool? hideHomeNotes,
+  final bool? hideLocalOnlyNotes,
   final bool? carefulBot,
   final bool? autoAcceptFollowed,
+  final bool? autoRejectFollowRequest,
+  final bool? autoFollowBack,
+  final bool? autoFollowOnMove,
+  final UserOutboxFilter? outboxFilter,
+  final UserWebFeedFilter? webFeedFilter,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final ReceiveSpecifiedNotesFrom? receiveSpecifiedNotesFrom,
   final int? followApprovalLocalSeconds,
   final int? followApprovalRemoteSeconds,
   final bool? noCrawle,
@@ -50,6 +65,7 @@ class const IUpdateRequest({
   @MuteWordsConverter() final List<MuteWord>? mutedWords,
   @MuteWordsConverter() final List<MuteWord>? hardMutedWords,
   final List<String>? mutedInstances,
+  final List<String>? blockedInstances,
   final NotificationRecieveConfigs? notificationRecieveConfig,
   final List<String>? emailNotificationTypes,
   final List<String>? alsoKnownAs,
@@ -57,7 +73,13 @@ class const IUpdateRequest({
 }) with _$IUpdateRequest {
   factory fromJson(Map<String, dynamic> json) => _$IUpdateRequestFromJson(json);
 
-  Map<String, dynamic> toJson() => _$IUpdateRequestToJson(this);
+  Map<String, dynamic> toJson() {
+    final json = _$IUpdateRequestToJson(this);
+    if (clearListenbrainz && listenbrainz == null) {
+      json['listenbrainz'] = null;
+    }
+    return json;
+  }
 }
 
 @freezed
