@@ -129,4 +129,36 @@ void main() {
     expect(response.models.single.contextWindowSnake, 128000);
     expect(response.models.single.isServerModel, isTrue);
   });
+
+  test('chat update request serializes explicit null text and fileId', () {
+    final json = ChatMessagesUpdateRequest(
+      messageId: 'message1',
+      text: null,
+      fileId: null,
+    ).toJson();
+
+    expect(json.containsKey('text'), isTrue);
+    expect(json.containsKey('fileId'), isTrue);
+    expect(json['text'], isNull);
+    expect(json['fileId'], isNull);
+  });
+
+  test('i update request serializes explicit listenbrainz clear only', () {
+    final normal = IUpdateRequest().toJson();
+    final clear = IUpdateRequest(clearListenbrainz: true).toJson();
+
+    expect(normal.containsKey('listenbrainz'), isFalse);
+    expect(clear.containsKey('listenbrainz'), isTrue);
+    expect(clear['listenbrainz'], isNull);
+  });
+
+  test('LLM model context length accepts numeric strings', () {
+    final response = NotesLlmModelsResponse.fromJson({
+      'models': [
+        {'id': 'model1', 'context_length': '128000'},
+      ],
+    });
+
+    expect(response.models.single.contextLengthSnake, 128000);
+  });
 }

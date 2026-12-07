@@ -120,7 +120,7 @@ abstract mixin class $NotesLlmModelCopyWith<$Res>  {
   factory $NotesLlmModelCopyWith(NotesLlmModel value, $Res Function(NotesLlmModel) _then) = _$NotesLlmModelCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'input_modalities') Object? inputModalitiesSnake, Object? inputModalities, Object? modality, Object? type, Object? architecture, Object? capabilities,@JsonKey(name: 'context_window') int? contextWindowSnake, int? contextWindow,@JsonKey(name: 'max_context_length') int? maxContextLengthSnake, int? maxContextLength,@JsonKey(name: 'context_length') int? contextLengthSnake, int? contextLength, bool? isServerModel
+ String id,@JsonKey(name: 'input_modalities') Object? inputModalitiesSnake, Object? inputModalities, Object? modality, Object? type, Object? architecture, Object? capabilities,@JsonKey(name: 'context_window')@NullableIntConverter() int? contextWindowSnake,@NullableIntConverter() int? contextWindow,@JsonKey(name: 'max_context_length')@NullableIntConverter() int? maxContextLengthSnake,@NullableIntConverter() int? maxContextLength,@JsonKey(name: 'context_length')@NullableIntConverter() int? contextLengthSnake,@NullableIntConverter() int? contextLength, bool? isServerModel
 });
 
 

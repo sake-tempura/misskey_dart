@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:misskey_dart/src/converters/int_converter.dart';
 
 part 'notes_llm_models_response.freezed.dart';
 part 'notes_llm_models_response.g.dart';
@@ -23,12 +24,18 @@ class const NotesLlmModel({
   final Object? type,
   final Object? architecture,
   final Object? capabilities,
-  @JsonKey(name: 'context_window') final int? contextWindowSnake,
-  final int? contextWindow,
-  @JsonKey(name: 'max_context_length') final int? maxContextLengthSnake,
-  final int? maxContextLength,
-  @JsonKey(name: 'context_length') final int? contextLengthSnake,
-  final int? contextLength,
+  @JsonKey(name: 'context_window')
+  @NullableIntConverter()
+  final int? contextWindowSnake,
+  @NullableIntConverter() final int? contextWindow,
+  @JsonKey(name: 'max_context_length')
+  @NullableIntConverter()
+  final int? maxContextLengthSnake,
+  @NullableIntConverter() final int? maxContextLength,
+  @JsonKey(name: 'context_length')
+  @NullableIntConverter()
+  final int? contextLengthSnake,
+  @NullableIntConverter() final int? contextLength,
   final bool? isServerModel,
 }) with _$NotesLlmModel {
   factory fromJson(Map<String, Object?> json) => _$NotesLlmModelFromJson(json);
