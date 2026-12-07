@@ -322,6 +322,10 @@ class const UserDetailedNotMeWithRelations({
   required final bool isMuted,
   // Added in Misskey 13.10.0
   final bool isRenoteMuted = false,
+  // Misskey Tempura extension
+  final bool? isQuoteMuted,
+  // Misskey Tempura extension
+  final bool? isAvatarDecorationMuted,
   final Notify? notify,
   final bool? withReplies,
   final String? followedMessage,
