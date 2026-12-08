@@ -158,6 +158,26 @@ void main() {
     expect(clear['listenbrainz'], isNull);
   });
 
+  test('UserDetailedNotMe parses remote registeredAt', () {
+    final user = UserDetailedNotMe.fromJson({
+      'id': 'user1',
+      'username': 'tester',
+      'isBot': false,
+      'isCat': false,
+      'createdAt': '2026-01-01T00:00:00.000Z',
+      'registeredAt': '2025-12-01T00:00:00.000Z',
+      'isLocked': false,
+      'isSilenced': false,
+      'isSuspended': false,
+      'followersCount': 0,
+      'followingCount': 0,
+      'notesCount': 0,
+    });
+
+    expect(user.registeredAt, DateTime.utc(2025, 12, 1));
+    expect(user.toJson()['registeredAt'], '2025-12-01T00:00:00.000Z');
+  });
+
   test('LLM model context length accepts numeric strings', () {
     final response = NotesLlmModelsResponse.fromJson({
       'models': [

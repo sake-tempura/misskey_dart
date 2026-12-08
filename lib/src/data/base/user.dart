@@ -50,6 +50,7 @@ abstract class UserDetailed implements User {
   DateTime get createdAt;
   DateTime? get updatedAt;
   DateTime? get lastFetchedAt;
+  DateTime? get registeredAt;
   Uri? get bannerUrl;
   String? get bannerBlurhash;
   bool get isLocked;
@@ -168,6 +169,7 @@ class const UserDetailedNotMe({
   @override @DateTimeConverter() required final DateTime createdAt,
   @override @NullableDateTimeConverter() final DateTime? updatedAt,
   @override @NullableDateTimeConverter() final DateTime? lastFetchedAt,
+  @override @NullableDateTimeConverter() final DateTime? registeredAt,
   @override @NullableUriConverter() final Uri? bannerUrl,
   @override final String? bannerBlurhash,
   @override required final bool isLocked,
@@ -260,6 +262,7 @@ class const UserDetailedNotMeWithRelations({
   @override @DateTimeConverter() required final DateTime createdAt,
   @override @NullableDateTimeConverter() final DateTime? updatedAt,
   @override @NullableDateTimeConverter() final DateTime? lastFetchedAt,
+  @override @NullableDateTimeConverter() final DateTime? registeredAt,
   @override @NullableUriConverter() final Uri? bannerUrl,
   @override final String? bannerBlurhash,
   @override required final bool isLocked,
@@ -368,6 +371,7 @@ class const MeDetailed({
   @override @DateTimeConverter() required final DateTime createdAt,
   @override @NullableDateTimeConverter() final DateTime? updatedAt,
   @override @NullableDateTimeConverter() final DateTime? lastFetchedAt,
+  @override @NullableDateTimeConverter() final DateTime? registeredAt,
   @override @NullableUriConverter() final Uri? bannerUrl,
   @override final String? bannerBlurhash,
   @override required final bool isLocked,

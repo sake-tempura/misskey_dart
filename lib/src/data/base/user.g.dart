@@ -156,6 +156,10 @@ UserDetailedNotMe _$UserDetailedNotMeFromJson(
     json['lastFetchedAt'],
     const NullableDateTimeConverter().fromJson,
   ),
+  registeredAt: _$JsonConverterFromJson<String, DateTime>(
+    json['registeredAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
   bannerUrl: const NullableUriConverter().fromJson(
     json['bannerUrl'] as String?,
   ),
@@ -263,6 +267,9 @@ Map<String, dynamic> _$UserDetailedNotMeToJson(
   'updatedAt': const NullableDateTimeConverter().toJson(instance.updatedAt),
   'lastFetchedAt': const NullableDateTimeConverter().toJson(
     instance.lastFetchedAt,
+  ),
+  'registeredAt': const NullableDateTimeConverter().toJson(
+    instance.registeredAt,
   ),
   'bannerUrl': ?const NullableUriConverter().toJson(instance.bannerUrl),
   'bannerBlurhash': ?instance.bannerBlurhash,
@@ -376,6 +383,10 @@ UserDetailedNotMeWithRelations _$UserDetailedNotMeWithRelationsFromJson(
   ),
   lastFetchedAt: _$JsonConverterFromJson<String, DateTime>(
     json['lastFetchedAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
+  registeredAt: _$JsonConverterFromJson<String, DateTime>(
+    json['registeredAt'],
     const NullableDateTimeConverter().fromJson,
   ),
   bannerUrl: const NullableUriConverter().fromJson(
@@ -500,6 +511,9 @@ Map<String, dynamic> _$UserDetailedNotMeWithRelationsToJson(
   'lastFetchedAt': const NullableDateTimeConverter().toJson(
     instance.lastFetchedAt,
   ),
+  'registeredAt': const NullableDateTimeConverter().toJson(
+    instance.registeredAt,
+  ),
   'bannerUrl': ?const NullableUriConverter().toJson(instance.bannerUrl),
   'bannerBlurhash': ?instance.bannerBlurhash,
   'isLocked': instance.isLocked,
@@ -611,6 +625,10 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
   ),
   lastFetchedAt: _$JsonConverterFromJson<String, DateTime>(
     json['lastFetchedAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
+  registeredAt: _$JsonConverterFromJson<String, DateTime>(
+    json['registeredAt'],
     const NullableDateTimeConverter().fromJson,
   ),
   bannerUrl: const NullableUriConverter().fromJson(
@@ -816,6 +834,9 @@ Map<String, dynamic> _$MeDetailedToJson(
   'updatedAt': const NullableDateTimeConverter().toJson(instance.updatedAt),
   'lastFetchedAt': const NullableDateTimeConverter().toJson(
     instance.lastFetchedAt,
+  ),
+  'registeredAt': const NullableDateTimeConverter().toJson(
+    instance.registeredAt,
   ),
   'bannerUrl': ?const NullableUriConverter().toJson(instance.bannerUrl),
   'bannerBlurhash': ?instance.bannerBlurhash,
