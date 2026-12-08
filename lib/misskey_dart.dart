@@ -175,6 +175,7 @@ export 'src/data/i/gallery/i_gallery_posts_request.dart';
 export 'src/data/i/i_favorites_request.dart';
 export 'src/data/i/i_favorites_response.dart';
 export 'src/data/i/i_followers_servers_response.dart';
+export 'src/data/i/i_import_antennas_request.dart';
 export 'src/data/i/i_login_risk_footprints_request.dart';
 export 'src/data/i/i_notifications_grouped_request.dart';
 export 'src/data/i/i_notifications_request.dart';

@@ -143,6 +143,12 @@ void main() {
     expect(json['fileId'], isNull);
   });
 
+  test('i import antennas request serializes fileId', () {
+    final json = IImportAntennasRequest(fileId: 'file1').toJson();
+
+    expect(json, {'fileId': 'file1'});
+  });
+
   test('i update request serializes explicit listenbrainz clear only', () {
     final normal = IUpdateRequest().toJson();
     final clear = IUpdateRequest(clearListenbrainz: true).toJson();

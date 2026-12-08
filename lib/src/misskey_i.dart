@@ -69,6 +69,16 @@ class MisskeyI({required final ApiService _apiService}) {
     return IFollowersServersResponse.fromJson(response);
   }
 
+  /// アンテナのエクスポートを要求します。
+  Future<void> exportAntennas() async {
+    await _apiService.post<void>("i/export-antennas", {});
+  }
+
+  /// アンテナのインポートを要求します。
+  Future<void> importAntennas(IImportAntennasRequest request) async {
+    await _apiService.post<void>("i/import-antennas", request.toJson());
+  }
+
   /// アカウント整理を実行します。
   Future<void> truncateAccount(ITruncateAccountRequest request) async {
     await _apiService.post<void>("i/truncate-account", request.toJson());
