@@ -52,6 +52,12 @@ class const Signin({
   required final String ip,
   final Object? headers,
   required final bool success,
+  final String? country,
+  final int? asn,
+  final int? riskScore,
+  final List<String>? riskReasons,
+  @JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue)
+  final SigninChallenge? challenge,
 }) with _$Signin {
   factory fromJson(Map<String, dynamic> json) => _$SigninFromJson(json);
 

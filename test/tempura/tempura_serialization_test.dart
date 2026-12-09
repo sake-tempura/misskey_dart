@@ -178,6 +178,28 @@ void main() {
     expect(user.toJson()['registeredAt'], '2025-12-01T00:00:00.000Z');
   });
 
+  test('Signin parses login risk fields', () {
+    final signin = Signin.fromJson({
+      'id': 'signin1',
+      'createdAt': '2026-01-01T00:00:00.000Z',
+      'ip': '192.0.2.1',
+      'headers': <String, Object?>{},
+      'success': true,
+      'country': 'JP',
+      'asn': 2516,
+      'riskScore': 42,
+      'riskReasons': ['newCountry', 'highReputation'],
+      'challenge': 'emailCode',
+    });
+
+    expect(signin.country, 'JP');
+    expect(signin.asn, 2516);
+    expect(signin.riskScore, 42);
+    expect(signin.riskReasons, ['newCountry', 'highReputation']);
+    expect(signin.challenge, SigninChallenge.emailCode);
+    expect(signin.toJson()['challenge'], 'emailCode');
+  });
+
   test('LLM model context length accepts numeric strings', () {
     final response = NotesLlmModelsResponse.fromJson({
       'models': [
