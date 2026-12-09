@@ -1539,7 +1539,6 @@ as List<String>?,
 
 
 
-
 /// @nodoc
 mixin _$NotificationRecieveConfigs {
 
@@ -1555,20 +1554,20 @@ $NotificationRecieveConfigsCopyWith<NotificationRecieveConfigs> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as NotificationRecieveConfigs;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationRecieveConfigs&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.follow, _this.follow) || other.follow == _this.follow)&&(identical(other.unfollow, _this.unfollow) || other.unfollow == _this.unfollow)&&(identical(other.mention, _this.mention) || other.mention == _this.mention)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.renote, _this.renote) || other.renote == _this.renote)&&(identical(other.quote, _this.quote) || other.quote == _this.quote)&&(identical(other.reaction, _this.reaction) || other.reaction == _this.reaction)&&(identical(other.pollEnded, _this.pollEnded) || other.pollEnded == _this.pollEnded)&&(identical(other.scheduledNotePosted, _this.scheduledNotePosted) || other.scheduledNotePosted == _this.scheduledNotePosted)&&(identical(other.scheduledNotePostFailed, _this.scheduledNotePostFailed) || other.scheduledNotePostFailed == _this.scheduledNotePostFailed)&&(identical(other.receiveFollowRequest, _this.receiveFollowRequest) || other.receiveFollowRequest == _this.receiveFollowRequest)&&(identical(other.followRequestAccepted, _this.followRequestAccepted) || other.followRequestAccepted == _this.followRequestAccepted)&&(identical(other.followRequestRejected, _this.followRequestRejected) || other.followRequestRejected == _this.followRequestRejected)&&(identical(other.blocked, _this.blocked) || other.blocked == _this.blocked)&&(identical(other.unblocked, _this.unblocked) || other.unblocked == _this.unblocked)&&(identical(other.loginFailed, _this.loginFailed) || other.loginFailed == _this.loginFailed)&&(identical(other.roleAssigned, _this.roleAssigned) || other.roleAssigned == _this.roleAssigned)&&(identical(other.chatRoomInvitationReceived, _this.chatRoomInvitationReceived) || other.chatRoomInvitationReceived == _this.chatRoomInvitationReceived)&&(identical(other.achievementEarned, _this.achievementEarned) || other.achievementEarned == _this.achievementEarned)&&(identical(other.app, _this.app) || other.app == _this.app)&&(identical(other.test, _this.test) || other.test == _this.test));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotificationRecieveConfigs&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.follow, _this.follow) || other.follow == _this.follow)&&(identical(other.unfollow, _this.unfollow) || other.unfollow == _this.unfollow)&&(identical(other.mention, _this.mention) || other.mention == _this.mention)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.renote, _this.renote) || other.renote == _this.renote)&&(identical(other.quote, _this.quote) || other.quote == _this.quote)&&(identical(other.reaction, _this.reaction) || other.reaction == _this.reaction)&&(identical(other.pollEnded, _this.pollEnded) || other.pollEnded == _this.pollEnded)&&(identical(other.scheduledNotePosted, _this.scheduledNotePosted) || other.scheduledNotePosted == _this.scheduledNotePosted)&&(identical(other.scheduledNotePostFailed, _this.scheduledNotePostFailed) || other.scheduledNotePostFailed == _this.scheduledNotePostFailed)&&(identical(other.receiveFollowRequest, _this.receiveFollowRequest) || other.receiveFollowRequest == _this.receiveFollowRequest)&&(identical(other.followRequestAccepted, _this.followRequestAccepted) || other.followRequestAccepted == _this.followRequestAccepted)&&(identical(other.followRequestRejected, _this.followRequestRejected) || other.followRequestRejected == _this.followRequestRejected)&&(identical(other.blocked, _this.blocked) || other.blocked == _this.blocked)&&(identical(other.unblocked, _this.unblocked) || other.unblocked == _this.unblocked)&&(identical(other.loginFailed, _this.loginFailed) || other.loginFailed == _this.loginFailed)&&(identical(other.roleAssigned, _this.roleAssigned) || other.roleAssigned == _this.roleAssigned)&&(identical(other.chatRoomInvitationReceived, _this.chatRoomInvitationReceived) || other.chatRoomInvitationReceived == _this.chatRoomInvitationReceived)&&(identical(other.achievementEarned, _this.achievementEarned) || other.achievementEarned == _this.achievementEarned)&&(identical(other.exportCompleted, _this.exportCompleted) || other.exportCompleted == _this.exportCompleted)&&(identical(other.app, _this.app) || other.app == _this.app)&&(identical(other.test, _this.test) || other.test == _this.test)&&(identical(other.login, _this.login) || other.login == _this.login)&&(identical(other.createToken, _this.createToken) || other.createToken == _this.createToken)&&(identical(other.llmModerationQueue, _this.llmModerationQueue) || other.llmModerationQueue == _this.llmModerationQueue)&&const DeepCollectionEquality().equals(other.additionalConfigs, _this.additionalConfigs));
 }
 
-@JsonKey(includeFromJson: false, includeToJson: false)
+
 @override
 int get hashCode {
   final _this = this as NotificationRecieveConfigs;
-  return Object.hashAll([runtimeType,_this.note,_this.follow,_this.unfollow,_this.mention,_this.reply,_this.renote,_this.quote,_this.reaction,_this.pollEnded,_this.scheduledNotePosted,_this.scheduledNotePostFailed,_this.receiveFollowRequest,_this.followRequestAccepted,_this.followRequestRejected,_this.blocked,_this.unblocked,_this.loginFailed,_this.roleAssigned,_this.chatRoomInvitationReceived,_this.achievementEarned,_this.app,_this.test]);
+  return Object.hashAll([runtimeType,_this.note,_this.follow,_this.unfollow,_this.mention,_this.reply,_this.renote,_this.quote,_this.reaction,_this.pollEnded,_this.scheduledNotePosted,_this.scheduledNotePostFailed,_this.receiveFollowRequest,_this.followRequestAccepted,_this.followRequestRejected,_this.blocked,_this.unblocked,_this.loginFailed,_this.roleAssigned,_this.chatRoomInvitationReceived,_this.achievementEarned,_this.exportCompleted,_this.app,_this.test,_this.login,_this.createToken,_this.llmModerationQueue,const DeepCollectionEquality().hash(_this.additionalConfigs)]);
 }
 
 @override
 String toString() {
   final _this = this as NotificationRecieveConfigs;
-  return 'NotificationRecieveConfigs(note: ${_this.note}, follow: ${_this.follow}, unfollow: ${_this.unfollow}, mention: ${_this.mention}, reply: ${_this.reply}, renote: ${_this.renote}, quote: ${_this.quote}, reaction: ${_this.reaction}, pollEnded: ${_this.pollEnded}, scheduledNotePosted: ${_this.scheduledNotePosted}, scheduledNotePostFailed: ${_this.scheduledNotePostFailed}, receiveFollowRequest: ${_this.receiveFollowRequest}, followRequestAccepted: ${_this.followRequestAccepted}, followRequestRejected: ${_this.followRequestRejected}, blocked: ${_this.blocked}, unblocked: ${_this.unblocked}, loginFailed: ${_this.loginFailed}, roleAssigned: ${_this.roleAssigned}, chatRoomInvitationReceived: ${_this.chatRoomInvitationReceived}, achievementEarned: ${_this.achievementEarned}, app: ${_this.app}, test: ${_this.test})';
+  return 'NotificationRecieveConfigs(note: ${_this.note}, follow: ${_this.follow}, unfollow: ${_this.unfollow}, mention: ${_this.mention}, reply: ${_this.reply}, renote: ${_this.renote}, quote: ${_this.quote}, reaction: ${_this.reaction}, pollEnded: ${_this.pollEnded}, scheduledNotePosted: ${_this.scheduledNotePosted}, scheduledNotePostFailed: ${_this.scheduledNotePostFailed}, receiveFollowRequest: ${_this.receiveFollowRequest}, followRequestAccepted: ${_this.followRequestAccepted}, followRequestRejected: ${_this.followRequestRejected}, blocked: ${_this.blocked}, unblocked: ${_this.unblocked}, loginFailed: ${_this.loginFailed}, roleAssigned: ${_this.roleAssigned}, chatRoomInvitationReceived: ${_this.chatRoomInvitationReceived}, achievementEarned: ${_this.achievementEarned}, exportCompleted: ${_this.exportCompleted}, app: ${_this.app}, test: ${_this.test}, login: ${_this.login}, createToken: ${_this.createToken}, llmModerationQueue: ${_this.llmModerationQueue}, additionalConfigs: ${_this.additionalConfigs})';
 }
 
 
@@ -1579,11 +1578,11 @@ abstract mixin class $NotificationRecieveConfigsCopyWith<$Res>  {
   factory $NotificationRecieveConfigsCopyWith(NotificationRecieveConfigs value, $Res Function(NotificationRecieveConfigs) _then) = _$NotificationRecieveConfigsCopyWithImpl;
 @useResult
 $Res call({
- NotificationRecieveConfig? note, NotificationRecieveConfig? follow, NotificationRecieveConfig? unfollow, NotificationRecieveConfig? mention, NotificationRecieveConfig? reply, NotificationRecieveConfig? renote, NotificationRecieveConfig? quote, NotificationRecieveConfig? reaction, NotificationRecieveConfig? pollEnded, NotificationRecieveConfig? scheduledNotePosted, NotificationRecieveConfig? scheduledNotePostFailed, NotificationRecieveConfig? receiveFollowRequest, NotificationRecieveConfig? followRequestAccepted, NotificationRecieveConfig? followRequestRejected, NotificationRecieveConfig? blocked, NotificationRecieveConfig? unblocked, NotificationRecieveConfig? loginFailed, NotificationRecieveConfig? roleAssigned, NotificationRecieveConfig? chatRoomInvitationReceived, NotificationRecieveConfig? achievementEarned, NotificationRecieveConfig? app, NotificationRecieveConfig? test
+ NotificationRecieveConfig? note, NotificationRecieveConfig? follow, NotificationRecieveConfig? unfollow, NotificationRecieveConfig? mention, NotificationRecieveConfig? reply, NotificationRecieveConfig? renote, NotificationRecieveConfig? quote, NotificationRecieveConfig? reaction, NotificationRecieveConfig? pollEnded, NotificationRecieveConfig? scheduledNotePosted, NotificationRecieveConfig? scheduledNotePostFailed, NotificationRecieveConfig? receiveFollowRequest, NotificationRecieveConfig? followRequestAccepted, NotificationRecieveConfig? followRequestRejected, NotificationRecieveConfig? blocked, NotificationRecieveConfig? unblocked, NotificationRecieveConfig? loginFailed, NotificationRecieveConfig? roleAssigned, NotificationRecieveConfig? chatRoomInvitationReceived, NotificationRecieveConfig? achievementEarned, NotificationRecieveConfig? exportCompleted, NotificationRecieveConfig? app, NotificationRecieveConfig? test, NotificationRecieveConfig? login, NotificationRecieveConfig? createToken, NotificationRecieveConfig? llmModerationQueue,@JsonKey(includeFromJson: false, includeToJson: false) Map<String, Object?> additionalConfigs
 });
 
 
-$NotificationRecieveConfigCopyWith<$Res>? get note;$NotificationRecieveConfigCopyWith<$Res>? get follow;$NotificationRecieveConfigCopyWith<$Res>? get unfollow;$NotificationRecieveConfigCopyWith<$Res>? get mention;$NotificationRecieveConfigCopyWith<$Res>? get reply;$NotificationRecieveConfigCopyWith<$Res>? get renote;$NotificationRecieveConfigCopyWith<$Res>? get quote;$NotificationRecieveConfigCopyWith<$Res>? get reaction;$NotificationRecieveConfigCopyWith<$Res>? get pollEnded;$NotificationRecieveConfigCopyWith<$Res>? get scheduledNotePosted;$NotificationRecieveConfigCopyWith<$Res>? get scheduledNotePostFailed;$NotificationRecieveConfigCopyWith<$Res>? get receiveFollowRequest;$NotificationRecieveConfigCopyWith<$Res>? get followRequestAccepted;$NotificationRecieveConfigCopyWith<$Res>? get followRequestRejected;$NotificationRecieveConfigCopyWith<$Res>? get blocked;$NotificationRecieveConfigCopyWith<$Res>? get unblocked;$NotificationRecieveConfigCopyWith<$Res>? get loginFailed;$NotificationRecieveConfigCopyWith<$Res>? get roleAssigned;$NotificationRecieveConfigCopyWith<$Res>? get chatRoomInvitationReceived;$NotificationRecieveConfigCopyWith<$Res>? get achievementEarned;$NotificationRecieveConfigCopyWith<$Res>? get app;$NotificationRecieveConfigCopyWith<$Res>? get test;
+$NotificationRecieveConfigCopyWith<$Res>? get note;$NotificationRecieveConfigCopyWith<$Res>? get follow;$NotificationRecieveConfigCopyWith<$Res>? get unfollow;$NotificationRecieveConfigCopyWith<$Res>? get mention;$NotificationRecieveConfigCopyWith<$Res>? get reply;$NotificationRecieveConfigCopyWith<$Res>? get renote;$NotificationRecieveConfigCopyWith<$Res>? get quote;$NotificationRecieveConfigCopyWith<$Res>? get reaction;$NotificationRecieveConfigCopyWith<$Res>? get pollEnded;$NotificationRecieveConfigCopyWith<$Res>? get scheduledNotePosted;$NotificationRecieveConfigCopyWith<$Res>? get scheduledNotePostFailed;$NotificationRecieveConfigCopyWith<$Res>? get receiveFollowRequest;$NotificationRecieveConfigCopyWith<$Res>? get followRequestAccepted;$NotificationRecieveConfigCopyWith<$Res>? get followRequestRejected;$NotificationRecieveConfigCopyWith<$Res>? get blocked;$NotificationRecieveConfigCopyWith<$Res>? get unblocked;$NotificationRecieveConfigCopyWith<$Res>? get loginFailed;$NotificationRecieveConfigCopyWith<$Res>? get roleAssigned;$NotificationRecieveConfigCopyWith<$Res>? get chatRoomInvitationReceived;$NotificationRecieveConfigCopyWith<$Res>? get achievementEarned;$NotificationRecieveConfigCopyWith<$Res>? get exportCompleted;$NotificationRecieveConfigCopyWith<$Res>? get app;$NotificationRecieveConfigCopyWith<$Res>? get test;$NotificationRecieveConfigCopyWith<$Res>? get login;$NotificationRecieveConfigCopyWith<$Res>? get createToken;$NotificationRecieveConfigCopyWith<$Res>? get llmModerationQueue;
 
 }
 /// @nodoc
@@ -1596,7 +1595,7 @@ class _$NotificationRecieveConfigsCopyWithImpl<$Res>
 
 /// Create a copy of NotificationRecieveConfigs
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? note = freezed,Object? follow = freezed,Object? unfollow = freezed,Object? mention = freezed,Object? reply = freezed,Object? renote = freezed,Object? quote = freezed,Object? reaction = freezed,Object? pollEnded = freezed,Object? scheduledNotePosted = freezed,Object? scheduledNotePostFailed = freezed,Object? receiveFollowRequest = freezed,Object? followRequestAccepted = freezed,Object? followRequestRejected = freezed,Object? blocked = freezed,Object? unblocked = freezed,Object? loginFailed = freezed,Object? roleAssigned = freezed,Object? chatRoomInvitationReceived = freezed,Object? achievementEarned = freezed,Object? app = freezed,Object? test = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? note = freezed,Object? follow = freezed,Object? unfollow = freezed,Object? mention = freezed,Object? reply = freezed,Object? renote = freezed,Object? quote = freezed,Object? reaction = freezed,Object? pollEnded = freezed,Object? scheduledNotePosted = freezed,Object? scheduledNotePostFailed = freezed,Object? receiveFollowRequest = freezed,Object? followRequestAccepted = freezed,Object? followRequestRejected = freezed,Object? blocked = freezed,Object? unblocked = freezed,Object? loginFailed = freezed,Object? roleAssigned = freezed,Object? chatRoomInvitationReceived = freezed,Object? achievementEarned = freezed,Object? exportCompleted = freezed,Object? app = freezed,Object? test = freezed,Object? login = freezed,Object? createToken = freezed,Object? llmModerationQueue = freezed,Object? additionalConfigs = null,}) {
   return _then(NotificationRecieveConfigs(
 note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as NotificationRecieveConfig?,follow: freezed == follow ? _self.follow : follow // ignore: cast_nullable_to_non_nullable
@@ -1618,9 +1617,14 @@ as NotificationRecieveConfig?,loginFailed: freezed == loginFailed ? _self.loginF
 as NotificationRecieveConfig?,roleAssigned: freezed == roleAssigned ? _self.roleAssigned : roleAssigned // ignore: cast_nullable_to_non_nullable
 as NotificationRecieveConfig?,chatRoomInvitationReceived: freezed == chatRoomInvitationReceived ? _self.chatRoomInvitationReceived : chatRoomInvitationReceived // ignore: cast_nullable_to_non_nullable
 as NotificationRecieveConfig?,achievementEarned: freezed == achievementEarned ? _self.achievementEarned : achievementEarned // ignore: cast_nullable_to_non_nullable
+as NotificationRecieveConfig?,exportCompleted: freezed == exportCompleted ? _self.exportCompleted : exportCompleted // ignore: cast_nullable_to_non_nullable
 as NotificationRecieveConfig?,app: freezed == app ? _self.app : app // ignore: cast_nullable_to_non_nullable
 as NotificationRecieveConfig?,test: freezed == test ? _self.test : test // ignore: cast_nullable_to_non_nullable
-as NotificationRecieveConfig?,
+as NotificationRecieveConfig?,login: freezed == login ? _self.login : login // ignore: cast_nullable_to_non_nullable
+as NotificationRecieveConfig?,createToken: freezed == createToken ? _self.createToken : createToken // ignore: cast_nullable_to_non_nullable
+as NotificationRecieveConfig?,llmModerationQueue: freezed == llmModerationQueue ? _self.llmModerationQueue : llmModerationQueue // ignore: cast_nullable_to_non_nullable
+as NotificationRecieveConfig?,additionalConfigs: null == additionalConfigs ? _self.additionalConfigs : additionalConfigs // ignore: cast_nullable_to_non_nullable
+as Map<String, Object?>,
   ));
 }
 /// Create a copy of NotificationRecieveConfigs
@@ -1867,6 +1871,18 @@ $NotificationRecieveConfigCopyWith<$Res>? get achievementEarned {
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
+$NotificationRecieveConfigCopyWith<$Res>? get exportCompleted {
+    if (_self.exportCompleted == null) {
+    return null;
+  }
+
+  return $NotificationRecieveConfigCopyWith<$Res>(_self.exportCompleted!, (value) {
+    return _then(_self.copyWith(exportCompleted: value));
+  });
+}/// Create a copy of NotificationRecieveConfigs
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
 $NotificationRecieveConfigCopyWith<$Res>? get app {
     if (_self.app == null) {
     return null;
@@ -1886,6 +1902,42 @@ $NotificationRecieveConfigCopyWith<$Res>? get test {
 
   return $NotificationRecieveConfigCopyWith<$Res>(_self.test!, (value) {
     return _then(_self.copyWith(test: value));
+  });
+}/// Create a copy of NotificationRecieveConfigs
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NotificationRecieveConfigCopyWith<$Res>? get login {
+    if (_self.login == null) {
+    return null;
+  }
+
+  return $NotificationRecieveConfigCopyWith<$Res>(_self.login!, (value) {
+    return _then(_self.copyWith(login: value));
+  });
+}/// Create a copy of NotificationRecieveConfigs
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NotificationRecieveConfigCopyWith<$Res>? get createToken {
+    if (_self.createToken == null) {
+    return null;
+  }
+
+  return $NotificationRecieveConfigCopyWith<$Res>(_self.createToken!, (value) {
+    return _then(_self.copyWith(createToken: value));
+  });
+}/// Create a copy of NotificationRecieveConfigs
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NotificationRecieveConfigCopyWith<$Res>? get llmModerationQueue {
+    if (_self.llmModerationQueue == null) {
+    return null;
+  }
+
+  return $NotificationRecieveConfigCopyWith<$Res>(_self.llmModerationQueue!, (value) {
+    return _then(_self.copyWith(llmModerationQueue: value));
   });
 }
 }

@@ -749,13 +749,57 @@ class const NotificationRecieveConfigs({
   final NotificationRecieveConfig? roleAssigned,
   final NotificationRecieveConfig? chatRoomInvitationReceived,
   final NotificationRecieveConfig? achievementEarned,
+  final NotificationRecieveConfig? exportCompleted,
   final NotificationRecieveConfig? app,
   final NotificationRecieveConfig? test,
+  final NotificationRecieveConfig? login,
+  final NotificationRecieveConfig? createToken,
+  final NotificationRecieveConfig? llmModerationQueue,
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  final Map<String, Object?> additionalConfigs = const {},
 }) with _$NotificationRecieveConfigs {
-  factory fromJson(Map<String, Object?> json) =>
-      _$NotificationRecieveConfigsFromJson(json);
+  static const _knownKeys = {
+    'note',
+    'follow',
+    'unfollow',
+    'mention',
+    'reply',
+    'renote',
+    'quote',
+    'reaction',
+    'pollEnded',
+    'scheduledNotePosted',
+    'scheduledNotePostFailed',
+    'receiveFollowRequest',
+    'followRequestAccepted',
+    'followRequestRejected',
+    'blocked',
+    'unblocked',
+    'loginFailed',
+    'roleAssigned',
+    'chatRoomInvitationReceived',
+    'achievementEarned',
+    'exportCompleted',
+    'app',
+    'test',
+    'login',
+    'createToken',
+    'llmModerationQueue',
+  };
 
-  Map<String, dynamic> toJson() => _$NotificationRecieveConfigsToJson(this);
+  factory fromJson(Map<String, Object?> json) {
+    final configs = _$NotificationRecieveConfigsFromJson(json);
+    final additionalConfigs = <String, Object?>{
+      for (final entry in json.entries)
+        if (!_knownKeys.contains(entry.key)) entry.key: entry.value,
+    };
+    return configs.copyWith(additionalConfigs: additionalConfigs);
+  }
+
+  Map<String, dynamic> toJson() => {
+    ...additionalConfigs,
+    ..._$NotificationRecieveConfigsToJson(this),
+  };
 }
 
 @freezed
