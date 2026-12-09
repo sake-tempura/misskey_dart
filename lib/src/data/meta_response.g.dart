@@ -64,6 +64,9 @@ MetaResponse _$MetaResponseFromJson(Map<String, dynamic> json) => MetaResponse(
   notFountImageUrl: const NullableUriConverter().fromJson(
     json['notFountImageUrl'] as String?,
   ),
+  youBlockedImageUrl: const NullableUriConverter().fromJson(
+    json['youBlockedImageUrl'] as String?,
+  ),
   iconUrl: const NullableUriConverter().fromJson(json['iconUrl'] as String?),
   backgroundImageUrl: const NullableUriConverter().fromJson(
     json['backgroundImageUrl'] as String?,
@@ -220,6 +223,9 @@ Map<String, dynamic> _$MetaResponseToJson(
   ),
   'notFountImageUrl': ?const NullableUriConverter().toJson(
     instance.notFountImageUrl,
+  ),
+  'youBlockedImageUrl': ?const NullableUriConverter().toJson(
+    instance.youBlockedImageUrl,
   ),
   'iconUrl': ?const NullableUriConverter().toJson(instance.iconUrl),
   'backgroundImageUrl': ?const NullableUriConverter().toJson(
