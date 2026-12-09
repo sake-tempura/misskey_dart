@@ -58,6 +58,20 @@ void main() {
     });
   });
 
+  test('AntennasNotesRequest serializes timeline search query', () {
+    final json = AntennasNotesRequest(
+      antennaId: 'antenna1',
+      query: 'keyword',
+      untilId: 'note1',
+      limit: 30,
+    ).toJson();
+
+    expect(json['antennaId'], 'antenna1');
+    expect(json['query'], 'keyword');
+    expect(json['untilId'], 'note1');
+    expect(json['limit'], 30);
+  });
+
   test('custom timeline request serializes enum values', () {
     final json = NotesCustomTimelineRequest(
       useHome: true,
