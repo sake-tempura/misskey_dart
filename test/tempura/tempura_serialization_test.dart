@@ -176,6 +176,35 @@ void main() {
     expect(json, {'fileId': 'file1'});
   });
 
+  test(
+    'notification receive config parses new keys and preserves unknown keys',
+    () {
+      final configs = NotificationRecieveConfigs.fromJson({
+        'reaction': {'type': 'followingOrFollower'},
+        'exportCompleted': {'type': 'never'},
+        'login': {'type': 'never'},
+        'createToken': {'type': 'never'},
+        'llmModerationQueue': {'type': 'never'},
+        'futureNotificationType': {'type': 'list', 'userListId': 'list1'},
+      });
+
+      expect(configs.reaction?.type, 'followingOrFollower');
+      expect(configs.exportCompleted?.type, 'never');
+      expect(configs.login?.type, 'never');
+      expect(configs.createToken?.type, 'never');
+      expect(configs.llmModerationQueue?.type, 'never');
+
+      final json = IUpdateRequest(notificationRecieveConfig: configs).toJson();
+      final serialized =
+          json['notificationRecieveConfig']! as Map<String, Object?>;
+      expect(serialized['futureNotificationType'], {
+        'type': 'list',
+        'userListId': 'list1',
+      });
+      expect(serialized['llmModerationQueue'], {'type': 'never'});
+    },
+  );
+
   test('i update request serializes explicit listenbrainz clear only', () {
     final normal = IUpdateRequest().toJson();
     final clear = IUpdateRequest(clearListenbrainz: true).toJson();

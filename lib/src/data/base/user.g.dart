@@ -1360,6 +1360,11 @@ NotificationRecieveConfigs _$NotificationRecieveConfigsFromJson(
       : NotificationRecieveConfig.fromJson(
           json['achievementEarned'] as Map<String, dynamic>,
         ),
+  exportCompleted: json['exportCompleted'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['exportCompleted'] as Map<String, dynamic>,
+        ),
   app: json['app'] == null
       ? null
       : NotificationRecieveConfig.fromJson(json['app'] as Map<String, dynamic>),
@@ -1367,6 +1372,21 @@ NotificationRecieveConfigs _$NotificationRecieveConfigsFromJson(
       ? null
       : NotificationRecieveConfig.fromJson(
           json['test'] as Map<String, dynamic>,
+        ),
+  login: json['login'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['login'] as Map<String, dynamic>,
+        ),
+  createToken: json['createToken'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['createToken'] as Map<String, dynamic>,
+        ),
+  llmModerationQueue: json['llmModerationQueue'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['llmModerationQueue'] as Map<String, dynamic>,
         ),
 );
 
@@ -1393,8 +1413,12 @@ Map<String, dynamic> _$NotificationRecieveConfigsToJson(
   'roleAssigned': ?instance.roleAssigned?.toJson(),
   'chatRoomInvitationReceived': ?instance.chatRoomInvitationReceived?.toJson(),
   'achievementEarned': ?instance.achievementEarned?.toJson(),
+  'exportCompleted': ?instance.exportCompleted?.toJson(),
   'app': ?instance.app?.toJson(),
   'test': ?instance.test?.toJson(),
+  'login': ?instance.login?.toJson(),
+  'createToken': ?instance.createToken?.toJson(),
+  'llmModerationQueue': ?instance.llmModerationQueue?.toJson(),
 };
 
 NotificationRecieveConfig _$NotificationRecieveConfigFromJson(
