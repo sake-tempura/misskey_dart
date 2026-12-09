@@ -11,6 +11,7 @@ class const AntennasNotesRequest({
   final int? limit,
   final String? sinceId,
   final String? untilId,
+  final String? query,
   @EpocTimeDateTimeConverter() final DateTime? sinceDate,
   @EpocTimeDateTimeConverter() final DateTime? untilDate,
   final String? pagination,

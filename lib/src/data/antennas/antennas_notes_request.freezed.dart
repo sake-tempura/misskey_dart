@@ -28,20 +28,20 @@ $AntennasNotesRequestCopyWith<AntennasNotesRequest> get copyWith => _$AntennasNo
 @override
 bool operator ==(Object other) {
   final _this = this as AntennasNotesRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AntennasNotesRequest&&(identical(other.antennaId, _this.antennaId) || other.antennaId == _this.antennaId)&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.sinceId, _this.sinceId) || other.sinceId == _this.sinceId)&&(identical(other.untilId, _this.untilId) || other.untilId == _this.untilId)&&(identical(other.sinceDate, _this.sinceDate) || other.sinceDate == _this.sinceDate)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.pagination, _this.pagination) || other.pagination == _this.pagination));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AntennasNotesRequest&&(identical(other.antennaId, _this.antennaId) || other.antennaId == _this.antennaId)&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.sinceId, _this.sinceId) || other.sinceId == _this.sinceId)&&(identical(other.untilId, _this.untilId) || other.untilId == _this.untilId)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.sinceDate, _this.sinceDate) || other.sinceDate == _this.sinceDate)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.pagination, _this.pagination) || other.pagination == _this.pagination));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as AntennasNotesRequest;
-  return Object.hash(runtimeType,_this.antennaId,_this.limit,_this.sinceId,_this.untilId,_this.sinceDate,_this.untilDate,_this.pagination);
+  return Object.hash(runtimeType,_this.antennaId,_this.limit,_this.sinceId,_this.untilId,_this.query,_this.sinceDate,_this.untilDate,_this.pagination);
 }
 
 @override
 String toString() {
   final _this = this as AntennasNotesRequest;
-  return 'AntennasNotesRequest(antennaId: ${_this.antennaId}, limit: ${_this.limit}, sinceId: ${_this.sinceId}, untilId: ${_this.untilId}, sinceDate: ${_this.sinceDate}, untilDate: ${_this.untilDate}, pagination: ${_this.pagination})';
+  return 'AntennasNotesRequest(antennaId: ${_this.antennaId}, limit: ${_this.limit}, sinceId: ${_this.sinceId}, untilId: ${_this.untilId}, query: ${_this.query}, sinceDate: ${_this.sinceDate}, untilDate: ${_this.untilDate}, pagination: ${_this.pagination})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $AntennasNotesRequestCopyWith<$Res>  {
   factory $AntennasNotesRequestCopyWith(AntennasNotesRequest value, $Res Function(AntennasNotesRequest) _then) = _$AntennasNotesRequestCopyWithImpl;
 @useResult
 $Res call({
- String antennaId, int? limit, String? sinceId, String? untilId,@EpocTimeDateTimeConverter() DateTime? sinceDate,@EpocTimeDateTimeConverter() DateTime? untilDate, String? pagination
+ String antennaId, int? limit, String? sinceId, String? untilId, String? query,@EpocTimeDateTimeConverter() DateTime? sinceDate,@EpocTimeDateTimeConverter() DateTime? untilDate, String? pagination
 });
 
 
@@ -69,12 +69,13 @@ class _$AntennasNotesRequestCopyWithImpl<$Res>
 
 /// Create a copy of AntennasNotesRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? antennaId = null,Object? limit = freezed,Object? sinceId = freezed,Object? untilId = freezed,Object? sinceDate = freezed,Object? untilDate = freezed,Object? pagination = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? antennaId = null,Object? limit = freezed,Object? sinceId = freezed,Object? untilId = freezed,Object? query = freezed,Object? sinceDate = freezed,Object? untilDate = freezed,Object? pagination = freezed,}) {
   return _then(AntennasNotesRequest(
 antennaId: null == antennaId ? _self.antennaId : antennaId // ignore: cast_nullable_to_non_nullable
 as String,limit: freezed == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int?,sinceId: freezed == sinceId ? _self.sinceId : sinceId // ignore: cast_nullable_to_non_nullable
 as String?,untilId: freezed == untilId ? _self.untilId : untilId // ignore: cast_nullable_to_non_nullable
+as String?,query: freezed == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String?,sinceDate: freezed == sinceDate ? _self.sinceDate : sinceDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,untilDate: freezed == untilDate ? _self.untilDate : untilDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,pagination: freezed == pagination ? _self.pagination : pagination // ignore: cast_nullable_to_non_nullable

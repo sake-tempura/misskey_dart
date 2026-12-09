@@ -13,6 +13,7 @@ AntennasNotesRequest _$AntennasNotesRequestFromJson(
   limit: (json['limit'] as num?)?.toInt(),
   sinceId: json['sinceId'] as String?,
   untilId: json['untilId'] as String?,
+  query: json['query'] as String?,
   sinceDate: _$JsonConverterFromJson<int, DateTime>(
     json['sinceDate'],
     const EpocTimeDateTimeConverter().fromJson,
@@ -31,6 +32,7 @@ Map<String, dynamic> _$AntennasNotesRequestToJson(
   'limit': ?instance.limit,
   'sinceId': ?instance.sinceId,
   'untilId': ?instance.untilId,
+  'query': ?instance.query,
   'sinceDate': ?_$JsonConverterToJson<int, DateTime>(
     instance.sinceDate,
     const EpocTimeDateTimeConverter().toJson,
