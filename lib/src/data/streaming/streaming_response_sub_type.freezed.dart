@@ -246,20 +246,20 @@ $SigninCopyWith<Signin> get copyWith => _$SigninCopyWithImpl<Signin>(this as Sig
 @override
 bool operator ==(Object other) {
   final _this = this as Signin;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Signin&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.ip, _this.ip) || other.ip == _this.ip)&&const DeepCollectionEquality().equals(other.headers, _this.headers)&&(identical(other.success, _this.success) || other.success == _this.success));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Signin&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.ip, _this.ip) || other.ip == _this.ip)&&const DeepCollectionEquality().equals(other.headers, _this.headers)&&(identical(other.success, _this.success) || other.success == _this.success)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.asn, _this.asn) || other.asn == _this.asn)&&(identical(other.riskScore, _this.riskScore) || other.riskScore == _this.riskScore)&&const DeepCollectionEquality().equals(other.riskReasons, _this.riskReasons)&&(identical(other.challenge, _this.challenge) || other.challenge == _this.challenge));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Signin;
-  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.ip,const DeepCollectionEquality().hash(_this.headers),_this.success);
+  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.ip,const DeepCollectionEquality().hash(_this.headers),_this.success,_this.country,_this.asn,_this.riskScore,const DeepCollectionEquality().hash(_this.riskReasons),_this.challenge);
 }
 
 @override
 String toString() {
   final _this = this as Signin;
-  return 'Signin(id: ${_this.id}, createdAt: ${_this.createdAt}, ip: ${_this.ip}, headers: ${_this.headers}, success: ${_this.success})';
+  return 'Signin(id: ${_this.id}, createdAt: ${_this.createdAt}, ip: ${_this.ip}, headers: ${_this.headers}, success: ${_this.success}, country: ${_this.country}, asn: ${_this.asn}, riskScore: ${_this.riskScore}, riskReasons: ${_this.riskReasons}, challenge: ${_this.challenge})';
 }
 
 
@@ -270,7 +270,7 @@ abstract mixin class $SigninCopyWith<$Res>  {
   factory $SigninCopyWith(Signin value, $Res Function(Signin) _then) = _$SigninCopyWithImpl;
 @useResult
 $Res call({
- String id,@DateTimeConverter() DateTime createdAt, String ip, Object? headers, bool success
+ String id,@DateTimeConverter() DateTime createdAt, String ip, Object? headers, bool success, String? country, int? asn, int? riskScore, List<String>? riskReasons,@JsonKey(unknownEnumValue: JsonKey.nullForUndefinedEnumValue) SigninChallenge? challenge
 });
 
 
@@ -287,13 +287,18 @@ class _$SigninCopyWithImpl<$Res>
 
 /// Create a copy of Signin
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? ip = null,Object? headers = freezed,Object? success = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? ip = null,Object? headers = freezed,Object? success = null,Object? country = freezed,Object? asn = freezed,Object? riskScore = freezed,Object? riskReasons = freezed,Object? challenge = freezed,}) {
   return _then(Signin(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,ip: null == ip ? _self.ip : ip // ignore: cast_nullable_to_non_nullable
 as String,headers: freezed == headers ? _self.headers : headers ,success: null == success ? _self.success : success // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,country: freezed == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
+as String?,asn: freezed == asn ? _self.asn : asn // ignore: cast_nullable_to_non_nullable
+as int?,riskScore: freezed == riskScore ? _self.riskScore : riskScore // ignore: cast_nullable_to_non_nullable
+as int?,riskReasons: freezed == riskReasons ? _self.riskReasons : riskReasons // ignore: cast_nullable_to_non_nullable
+as List<String>?,challenge: freezed == challenge ? _self.challenge : challenge // ignore: cast_nullable_to_non_nullable
+as SigninChallenge?,
   ));
 }
 

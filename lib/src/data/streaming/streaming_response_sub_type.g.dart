@@ -58,6 +58,17 @@ Signin _$SigninFromJson(Map<String, dynamic> json) => Signin(
   ip: json['ip'] as String,
   headers: json['headers'],
   success: json['success'] as bool,
+  country: json['country'] as String?,
+  asn: (json['asn'] as num?)?.toInt(),
+  riskScore: (json['riskScore'] as num?)?.toInt(),
+  riskReasons: (json['riskReasons'] as List<dynamic>?)
+      ?.map((e) => e as String)
+      .toList(),
+  challenge: $enumDecodeNullable(
+    _$SigninChallengeEnumMap,
+    json['challenge'],
+    unknownValue: JsonKey.nullForUndefinedEnumValue,
+  ),
 );
 
 Map<String, dynamic> _$SigninToJson(Signin instance) => <String, dynamic>{
@@ -66,6 +77,17 @@ Map<String, dynamic> _$SigninToJson(Signin instance) => <String, dynamic>{
   'ip': instance.ip,
   'headers': ?instance.headers,
   'success': instance.success,
+  'country': ?instance.country,
+  'asn': ?instance.asn,
+  'riskScore': ?instance.riskScore,
+  'riskReasons': ?instance.riskReasons,
+  'challenge': ?_$SigninChallengeEnumMap[instance.challenge],
+};
+
+const _$SigninChallengeEnumMap = {
+  SigninChallenge.emailCode: 'emailCode',
+  SigninChallenge.passed: 'passed',
+  SigninChallenge.failed: 'failed',
 };
 
 TimelineVoted _$TimelineVotedFromJson(Map<String, dynamic> json) =>

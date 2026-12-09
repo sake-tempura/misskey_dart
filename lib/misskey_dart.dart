@@ -366,6 +366,7 @@ export 'src/enums/online_status.dart';
 export 'src/enums/origin.dart';
 export 'src/enums/permissions.dart';
 export 'src/enums/reaction_acceptance.dart';
+export 'src/enums/signin_challenge.dart';
 export 'src/enums/streaming_request_type.dart';
 export 'src/enums/users_sort_type.dart';
 export 'src/enums/users_state.dart';
