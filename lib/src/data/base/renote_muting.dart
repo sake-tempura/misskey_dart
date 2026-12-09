@@ -10,6 +10,7 @@ part 'renote_muting.g.dart';
 class const RenoteMuting({
   required final String id,
   @DateTimeConverter() required final DateTime createdAt,
+  @NullableDateTimeConverter() final DateTime? expiresAt,
   required final String muteeId,
   required final UserDetailedNotMe mutee,
 }) with _$RenoteMuting {

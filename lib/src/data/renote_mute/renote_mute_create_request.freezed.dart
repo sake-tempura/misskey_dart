@@ -28,20 +28,20 @@ $RenoteMuteCreateRequestCopyWith<RenoteMuteCreateRequest> get copyWith => _$Reno
 @override
 bool operator ==(Object other) {
   final _this = this as RenoteMuteCreateRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RenoteMuteCreateRequest&&(identical(other.userId, _this.userId) || other.userId == _this.userId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RenoteMuteCreateRequest&&(identical(other.userId, _this.userId) || other.userId == _this.userId)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RenoteMuteCreateRequest;
-  return Object.hash(runtimeType,_this.userId);
+  return Object.hash(runtimeType,_this.userId,_this.expiresAt);
 }
 
 @override
 String toString() {
   final _this = this as RenoteMuteCreateRequest;
-  return 'RenoteMuteCreateRequest(userId: ${_this.userId})';
+  return 'RenoteMuteCreateRequest(userId: ${_this.userId}, expiresAt: ${_this.expiresAt})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $RenoteMuteCreateRequestCopyWith<$Res>  {
   factory $RenoteMuteCreateRequestCopyWith(RenoteMuteCreateRequest value, $Res Function(RenoteMuteCreateRequest) _then) = _$RenoteMuteCreateRequestCopyWithImpl;
 @useResult
 $Res call({
- String userId
+ String userId,@EpocTimeDateTimeConverter() DateTime? expiresAt
 });
 
 
@@ -69,10 +69,11 @@ class _$RenoteMuteCreateRequestCopyWithImpl<$Res>
 
 /// Create a copy of RenoteMuteCreateRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? userId = null,Object? expiresAt = freezed,}) {
   return _then(RenoteMuteCreateRequest(
 userId: null == userId ? _self.userId : userId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
