@@ -93,6 +93,10 @@ void main() {
       'enableContactForm': true,
       'contactFormLimit': 3,
       'contactFormRequireAuth': false,
+      'enableCap': true,
+      'capSiteKey': 'cap-site',
+      'capInstanceUrl': 'https://captcha.example.com',
+      'enableTestcaptcha': true,
       'contactFormCategories': [
         {
           'key': 'bug_report',
@@ -108,6 +112,10 @@ void main() {
     expect(meta.serverOpenAIDestinationId, 'destination');
     expect(meta.contactFormCategories.single.key, 'bug_report');
     expect(meta.contactFormCategories.single.isDefault, isTrue);
+    expect(meta.enableCap, isTrue);
+    expect(meta.capSiteKey, 'cap-site');
+    expect(meta.capInstanceUrl, Uri.parse('https://captcha.example.com'));
+    expect(meta.enableTestcaptcha, isTrue);
   });
 
   test('UserPolicies parses Tempura policies', () {
