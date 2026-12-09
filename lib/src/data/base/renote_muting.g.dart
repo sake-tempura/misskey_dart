@@ -9,6 +9,10 @@ part of 'renote_muting.dart';
 RenoteMuting _$RenoteMutingFromJson(Map<String, dynamic> json) => RenoteMuting(
   id: json['id'] as String,
   createdAt: const DateTimeConverter().fromJson(json['createdAt'] as String),
+  expiresAt: _$JsonConverterFromJson<String, DateTime>(
+    json['expiresAt'],
+    const NullableDateTimeConverter().fromJson,
+  ),
   muteeId: json['muteeId'] as String,
   mutee: UserDetailedNotMe.fromJson(json['mutee'] as Map<String, dynamic>),
 );
@@ -17,6 +21,12 @@ Map<String, dynamic> _$RenoteMutingToJson(RenoteMuting instance) =>
     <String, dynamic>{
       'id': instance.id,
       'createdAt': const DateTimeConverter().toJson(instance.createdAt),
+      'expiresAt': const NullableDateTimeConverter().toJson(instance.expiresAt),
       'muteeId': instance.muteeId,
       'mutee': instance.mutee.toJson(),
     };
+
+Value? _$JsonConverterFromJson<Json, Value>(
+  Object? json,
+  Value? Function(Json json) fromJson,
+) => json == null ? null : fromJson(json as Json);

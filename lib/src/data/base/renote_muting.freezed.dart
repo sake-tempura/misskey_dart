@@ -28,20 +28,20 @@ $RenoteMutingCopyWith<RenoteMuting> get copyWith => _$RenoteMutingCopyWithImpl<R
 @override
 bool operator ==(Object other) {
   final _this = this as RenoteMuting;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RenoteMuting&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.muteeId, _this.muteeId) || other.muteeId == _this.muteeId)&&(identical(other.mutee, _this.mutee) || other.mutee == _this.mutee));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RenoteMuting&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&(identical(other.muteeId, _this.muteeId) || other.muteeId == _this.muteeId)&&(identical(other.mutee, _this.mutee) || other.mutee == _this.mutee));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RenoteMuting;
-  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.muteeId,_this.mutee);
+  return Object.hash(runtimeType,_this.id,_this.createdAt,_this.expiresAt,_this.muteeId,_this.mutee);
 }
 
 @override
 String toString() {
   final _this = this as RenoteMuting;
-  return 'RenoteMuting(id: ${_this.id}, createdAt: ${_this.createdAt}, muteeId: ${_this.muteeId}, mutee: ${_this.mutee})';
+  return 'RenoteMuting(id: ${_this.id}, createdAt: ${_this.createdAt}, expiresAt: ${_this.expiresAt}, muteeId: ${_this.muteeId}, mutee: ${_this.mutee})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $RenoteMutingCopyWith<$Res>  {
   factory $RenoteMutingCopyWith(RenoteMuting value, $Res Function(RenoteMuting) _then) = _$RenoteMutingCopyWithImpl;
 @useResult
 $Res call({
- String id,@DateTimeConverter() DateTime createdAt, String muteeId, UserDetailedNotMe mutee
+ String id,@DateTimeConverter() DateTime createdAt,@NullableDateTimeConverter() DateTime? expiresAt, String muteeId, UserDetailedNotMe mutee
 });
 
 
@@ -69,11 +69,12 @@ class _$RenoteMutingCopyWithImpl<$Res>
 
 /// Create a copy of RenoteMuting
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? muteeId = null,Object? mutee = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? createdAt = null,Object? expiresAt = freezed,Object? muteeId = null,Object? mutee = null,}) {
   return _then(RenoteMuting(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
-as DateTime,muteeId: null == muteeId ? _self.muteeId : muteeId // ignore: cast_nullable_to_non_nullable
+as DateTime,expiresAt: freezed == expiresAt ? _self.expiresAt : expiresAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,muteeId: null == muteeId ? _self.muteeId : muteeId // ignore: cast_nullable_to_non_nullable
 as String,mutee: null == mutee ? _self.mutee : mutee // ignore: cast_nullable_to_non_nullable
 as UserDetailedNotMe,
   ));

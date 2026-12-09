@@ -265,4 +265,36 @@ void main() {
 
     expect(response.models.single.contextLengthSnake, 128000);
   });
+  test('renote mute expiry serializes and parses', () {
+    final expiresAt = DateTime.utc(2026, 1, 2, 3, 4, 5);
+    final json = RenoteMuteCreateRequest(
+      userId: 'user1',
+      expiresAt: expiresAt,
+    ).toJson();
+
+    expect(json['userId'], 'user1');
+    expect(json['expiresAt'], expiresAt.millisecondsSinceEpoch);
+
+    final muting = RenoteMuting.fromJson({
+      'id': 'mute1',
+      'createdAt': '2026-01-01T00:00:00.000Z',
+      'expiresAt': '2026-01-02T03:04:05.000Z',
+      'muteeId': 'user1',
+      'mutee': {
+        'id': 'user1',
+        'username': 'tester',
+        'isBot': false,
+        'isCat': false,
+        'createdAt': '2026-01-01T00:00:00.000Z',
+        'isLocked': false,
+        'isSilenced': false,
+        'isSuspended': false,
+        'followersCount': 0,
+        'followingCount': 0,
+        'notesCount': 0,
+      },
+    });
+
+    expect(muting.expiresAt, expiresAt);
+  });
 }
