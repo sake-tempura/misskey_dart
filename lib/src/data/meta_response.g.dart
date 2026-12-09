@@ -38,6 +38,12 @@ MetaResponse _$MetaResponseFromJson(Map<String, dynamic> json) => MetaResponse(
   recaptchaSiteKey: json['recaptchaSiteKey'] as String?,
   enableTurnstile: json['enableTurnstile'] as bool?,
   turnstileSiteKey: json['turnstileSiteKey'] as String?,
+  enableCap: json['enableCap'] as bool?,
+  capSiteKey: json['capSiteKey'] as String?,
+  capInstanceUrl: const NullableUriConverter().fromJson(
+    json['capInstanceUrl'] as String?,
+  ),
+  enableTestcaptcha: json['enableTestcaptcha'] as bool?,
   swPublickey: json['swPublickey'] as String?,
   themeColor: json['themeColor'] as String?,
   mascotImageUrl: const NullableUriConverter().fromJson(
@@ -195,6 +201,12 @@ Map<String, dynamic> _$MetaResponseToJson(
   'recaptchaSiteKey': ?instance.recaptchaSiteKey,
   'enableTurnstile': ?instance.enableTurnstile,
   'turnstileSiteKey': ?instance.turnstileSiteKey,
+  'enableCap': ?instance.enableCap,
+  'capSiteKey': ?instance.capSiteKey,
+  'capInstanceUrl': ?const NullableUriConverter().toJson(
+    instance.capInstanceUrl,
+  ),
+  'enableTestcaptcha': ?instance.enableTestcaptcha,
   'swPublickey': ?instance.swPublickey,
   'themeColor': ?instance.themeColor,
   'mascotImageUrl': ?const NullableUriConverter().toJson(
