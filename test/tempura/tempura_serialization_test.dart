@@ -97,6 +97,7 @@ void main() {
       'capSiteKey': 'cap-site',
       'capInstanceUrl': 'https://captcha.example.com',
       'enableTestcaptcha': true,
+      'youBlockedImageUrl': 'https://example.com/blocked.png',
       'contactFormCategories': [
         {
           'key': 'bug_report',
@@ -116,6 +117,10 @@ void main() {
     expect(meta.capSiteKey, 'cap-site');
     expect(meta.capInstanceUrl, Uri.parse('https://captcha.example.com'));
     expect(meta.enableTestcaptcha, isTrue);
+    expect(
+      meta.youBlockedImageUrl,
+      Uri.parse('https://example.com/blocked.png'),
+    );
   });
 
   test('UserPolicies parses Tempura policies', () {

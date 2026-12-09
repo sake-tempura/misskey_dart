@@ -46,6 +46,7 @@ class const MetaResponse({
   final Uri? errorImageUrl, // Removed in Misskey 13.13.2
   @NullableUriConverter() final Uri? serverErrorImageUrl,
   @NullableUriConverter() final Uri? notFountImageUrl,
+  @NullableUriConverter() final Uri? youBlockedImageUrl,
   @NullableUriConverter() final Uri? iconUrl,
   @NullableUriConverter() final Uri? backgroundImageUrl,
   @NullableUriConverter() final Uri? logoImageUrl,
