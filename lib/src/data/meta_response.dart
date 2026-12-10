@@ -24,6 +24,7 @@ class const MetaResponse({
   final String? defaultLightTheme,
   final bool? disableRegistration,
   final bool? emailRequiredForSignup,
+  final bool? approvalRequiredForSignup,
   final bool? enableHcaptcha,
   final String? hcaptchaSiteKey,
   final bool? enableMcaptcha,

@@ -97,6 +97,7 @@ void main() {
       'capSiteKey': 'cap-site',
       'capInstanceUrl': 'https://captcha.example.com',
       'enableTestcaptcha': true,
+      'approvalRequiredForSignup': true,
       'youBlockedImageUrl': 'https://example.com/blocked.png',
       'contactFormCategories': [
         {
@@ -117,6 +118,7 @@ void main() {
     expect(meta.capSiteKey, 'cap-site');
     expect(meta.capInstanceUrl, Uri.parse('https://captcha.example.com'));
     expect(meta.enableTestcaptcha, isTrue);
+    expect(meta.approvalRequiredForSignup, isTrue);
     expect(
       meta.youBlockedImageUrl,
       Uri.parse('https://example.com/blocked.png'),
