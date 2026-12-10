@@ -230,6 +230,8 @@ IUpdateAvatarDecoration _$IUpdateAvatarDecorationFromJson(
   flipH: json['flipH'] as bool? ?? false,
   offsetX: (json['offsetX'] as num?)?.toDouble() ?? 0.0,
   offsetY: (json['offsetY'] as num?)?.toDouble() ?? 0.0,
+  showBelow: json['showBelow'] as bool?,
+  showBehind: json['showBehind'] as bool?,
 );
 
 Map<String, dynamic> _$IUpdateAvatarDecorationToJson(
@@ -240,6 +242,8 @@ Map<String, dynamic> _$IUpdateAvatarDecorationToJson(
   'flipH': instance.flipH,
   'offsetX': instance.offsetX,
   'offsetY': instance.offsetY,
+  'showBelow': ?instance.showBelow,
+  'showBehind': ?instance.showBehind,
 };
 
 IUpdateMutualLinkSection _$IUpdateMutualLinkSectionFromJson(

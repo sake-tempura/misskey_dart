@@ -187,20 +187,20 @@ $IUpdateAvatarDecorationCopyWith<IUpdateAvatarDecoration> get copyWith => _$IUpd
 @override
 bool operator ==(Object other) {
   final _this = this as IUpdateAvatarDecoration;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is IUpdateAvatarDecoration&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.angle, _this.angle) || other.angle == _this.angle)&&(identical(other.flipH, _this.flipH) || other.flipH == _this.flipH)&&(identical(other.offsetX, _this.offsetX) || other.offsetX == _this.offsetX)&&(identical(other.offsetY, _this.offsetY) || other.offsetY == _this.offsetY));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is IUpdateAvatarDecoration&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.angle, _this.angle) || other.angle == _this.angle)&&(identical(other.flipH, _this.flipH) || other.flipH == _this.flipH)&&(identical(other.offsetX, _this.offsetX) || other.offsetX == _this.offsetX)&&(identical(other.offsetY, _this.offsetY) || other.offsetY == _this.offsetY)&&(identical(other.showBelow, _this.showBelow) || other.showBelow == _this.showBelow)&&(identical(other.showBehind, _this.showBehind) || other.showBehind == _this.showBehind));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as IUpdateAvatarDecoration;
-  return Object.hash(runtimeType,_this.id,_this.angle,_this.flipH,_this.offsetX,_this.offsetY);
+  return Object.hash(runtimeType,_this.id,_this.angle,_this.flipH,_this.offsetX,_this.offsetY,_this.showBelow,_this.showBehind);
 }
 
 @override
 String toString() {
   final _this = this as IUpdateAvatarDecoration;
-  return 'IUpdateAvatarDecoration(id: ${_this.id}, angle: ${_this.angle}, flipH: ${_this.flipH}, offsetX: ${_this.offsetX}, offsetY: ${_this.offsetY})';
+  return 'IUpdateAvatarDecoration(id: ${_this.id}, angle: ${_this.angle}, flipH: ${_this.flipH}, offsetX: ${_this.offsetX}, offsetY: ${_this.offsetY}, showBelow: ${_this.showBelow}, showBehind: ${_this.showBehind})';
 }
 
 
@@ -211,7 +211,7 @@ abstract mixin class $IUpdateAvatarDecorationCopyWith<$Res>  {
   factory $IUpdateAvatarDecorationCopyWith(IUpdateAvatarDecoration value, $Res Function(IUpdateAvatarDecoration) _then) = _$IUpdateAvatarDecorationCopyWithImpl;
 @useResult
 $Res call({
- String id, double? angle, bool flipH, double offsetX, double offsetY
+ String id, double? angle, bool flipH, double offsetX, double offsetY, bool? showBelow, bool? showBehind
 });
 
 
@@ -228,14 +228,16 @@ class _$IUpdateAvatarDecorationCopyWithImpl<$Res>
 
 /// Create a copy of IUpdateAvatarDecoration
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? angle = freezed,Object? flipH = null,Object? offsetX = null,Object? offsetY = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? angle = freezed,Object? flipH = null,Object? offsetX = null,Object? offsetY = null,Object? showBelow = freezed,Object? showBehind = freezed,}) {
   return _then(IUpdateAvatarDecoration(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,angle: freezed == angle ? _self.angle : angle // ignore: cast_nullable_to_non_nullable
 as double?,flipH: null == flipH ? _self.flipH : flipH // ignore: cast_nullable_to_non_nullable
 as bool,offsetX: null == offsetX ? _self.offsetX : offsetX // ignore: cast_nullable_to_non_nullable
 as double,offsetY: null == offsetY ? _self.offsetY : offsetY // ignore: cast_nullable_to_non_nullable
-as double,
+as double,showBelow: freezed == showBelow ? _self.showBelow : showBelow // ignore: cast_nullable_to_non_nullable
+as bool?,showBehind: freezed == showBehind ? _self.showBehind : showBehind // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

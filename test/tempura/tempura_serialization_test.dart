@@ -205,6 +205,51 @@ void main() {
     },
   );
 
+  test('avatar decorations preserve showBehind and serialize it on update', () {
+    final decoration = UserAvatarDecoration.fromJson({
+      'id': 'deco1',
+      'url': 'https://example.com/deco.png',
+      'angle': 0.25,
+      'flipH': true,
+      'offsetX': 0.1,
+      'offsetY': -0.1,
+      'showBehind': true,
+    });
+
+    expect(decoration.showBehind, isTrue);
+    expect(decoration.toJson()['showBehind'], isTrue);
+
+    final update = IUpdateAvatarDecoration(
+      id: decoration.id,
+      angle: decoration.angle,
+      flipH: decoration.flipH,
+      offsetX: decoration.offsetX,
+      offsetY: decoration.offsetY,
+      showBehind: decoration.showBehind,
+    ).toJson();
+
+    expect(update['showBehind'], isTrue);
+    expect(update.containsKey('showBelow'), isFalse);
+  });
+
+  test('avatar decorations keep Sharkey showBelow compatibility', () {
+    final decoration = UserAvatarDecoration.fromJson({
+      'id': 'deco1',
+      'url': 'https://example.com/deco.png',
+      'showBelow': true,
+    });
+
+    expect(decoration.showBelow, isTrue);
+
+    final update = IUpdateAvatarDecoration(
+      id: decoration.id,
+      showBelow: decoration.showBelow,
+    ).toJson();
+
+    expect(update['showBelow'], isTrue);
+    expect(update.containsKey('showBehind'), isFalse);
+  });
+
   test('i update request serializes explicit listenbrainz clear only', () {
     final normal = IUpdateRequest().toJson();
     final clear = IUpdateRequest(clearListenbrainz: true).toJson();
