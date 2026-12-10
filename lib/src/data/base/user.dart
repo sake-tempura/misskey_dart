@@ -511,6 +511,7 @@ class const UserAvatarDecoration({
   final double offsetX = 0.0,
   final double offsetY = 0.0,
   final bool? showBelow, // Sharkey
+  final bool? showBehind, // Misskey-Tempura
 }) with _$UserAvatarDecoration {
   factory fromJson(Map<String, Object?> json) =>
       _$UserAvatarDecorationFromJson(json);

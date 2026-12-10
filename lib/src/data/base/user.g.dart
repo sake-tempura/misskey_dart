@@ -954,6 +954,7 @@ UserAvatarDecoration _$UserAvatarDecorationFromJson(
   offsetX: (json['offsetX'] as num?)?.toDouble() ?? 0.0,
   offsetY: (json['offsetY'] as num?)?.toDouble() ?? 0.0,
   showBelow: json['showBelow'] as bool?,
+  showBehind: json['showBehind'] as bool?,
 );
 
 Map<String, dynamic> _$UserAvatarDecorationToJson(
@@ -966,6 +967,7 @@ Map<String, dynamic> _$UserAvatarDecorationToJson(
   'offsetX': instance.offsetX,
   'offsetY': instance.offsetY,
   'showBelow': ?instance.showBelow,
+  'showBehind': ?instance.showBehind,
 };
 
 UserInstanceInfo _$UserInstanceInfoFromJson(Map<String, dynamic> json) =>

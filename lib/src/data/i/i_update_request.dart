@@ -90,6 +90,8 @@ class const IUpdateAvatarDecoration({
   final bool flipH = false,
   final double offsetX = 0.0,
   final double offsetY = 0.0,
+  final bool? showBelow, // Sharkey
+  final bool? showBehind, // Misskey-Tempura
 }) with _$IUpdateAvatarDecoration {
   factory fromJson(Map<String, Object?> json) =>
       _$IUpdateAvatarDecorationFromJson(json);

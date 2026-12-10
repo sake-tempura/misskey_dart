@@ -651,20 +651,20 @@ $UserAvatarDecorationCopyWith<UserAvatarDecoration> get copyWith => _$UserAvatar
 @override
 bool operator ==(Object other) {
   final _this = this as UserAvatarDecoration;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserAvatarDecoration&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.angle, _this.angle) || other.angle == _this.angle)&&(identical(other.flipH, _this.flipH) || other.flipH == _this.flipH)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.offsetX, _this.offsetX) || other.offsetX == _this.offsetX)&&(identical(other.offsetY, _this.offsetY) || other.offsetY == _this.offsetY)&&(identical(other.showBelow, _this.showBelow) || other.showBelow == _this.showBelow));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserAvatarDecoration&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.angle, _this.angle) || other.angle == _this.angle)&&(identical(other.flipH, _this.flipH) || other.flipH == _this.flipH)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.offsetX, _this.offsetX) || other.offsetX == _this.offsetX)&&(identical(other.offsetY, _this.offsetY) || other.offsetY == _this.offsetY)&&(identical(other.showBelow, _this.showBelow) || other.showBelow == _this.showBelow)&&(identical(other.showBehind, _this.showBehind) || other.showBehind == _this.showBehind));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserAvatarDecoration;
-  return Object.hash(runtimeType,_this.id,_this.angle,_this.flipH,_this.url,_this.offsetX,_this.offsetY,_this.showBelow);
+  return Object.hash(runtimeType,_this.id,_this.angle,_this.flipH,_this.url,_this.offsetX,_this.offsetY,_this.showBelow,_this.showBehind);
 }
 
 @override
 String toString() {
   final _this = this as UserAvatarDecoration;
-  return 'UserAvatarDecoration(id: ${_this.id}, angle: ${_this.angle}, flipH: ${_this.flipH}, url: ${_this.url}, offsetX: ${_this.offsetX}, offsetY: ${_this.offsetY}, showBelow: ${_this.showBelow})';
+  return 'UserAvatarDecoration(id: ${_this.id}, angle: ${_this.angle}, flipH: ${_this.flipH}, url: ${_this.url}, offsetX: ${_this.offsetX}, offsetY: ${_this.offsetY}, showBelow: ${_this.showBelow}, showBehind: ${_this.showBehind})';
 }
 
 
@@ -675,7 +675,7 @@ abstract mixin class $UserAvatarDecorationCopyWith<$Res>  {
   factory $UserAvatarDecorationCopyWith(UserAvatarDecoration value, $Res Function(UserAvatarDecoration) _then) = _$UserAvatarDecorationCopyWithImpl;
 @useResult
 $Res call({
- String id, double? angle, bool flipH, String url, double offsetX, double offsetY, bool? showBelow
+ String id, double? angle, bool flipH, String url, double offsetX, double offsetY, bool? showBelow, bool? showBehind
 });
 
 
@@ -692,7 +692,7 @@ class _$UserAvatarDecorationCopyWithImpl<$Res>
 
 /// Create a copy of UserAvatarDecoration
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? angle = freezed,Object? flipH = null,Object? url = null,Object? offsetX = null,Object? offsetY = null,Object? showBelow = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? angle = freezed,Object? flipH = null,Object? url = null,Object? offsetX = null,Object? offsetY = null,Object? showBelow = freezed,Object? showBehind = freezed,}) {
   return _then(UserAvatarDecoration(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,angle: freezed == angle ? _self.angle : angle // ignore: cast_nullable_to_non_nullable
@@ -701,6 +701,7 @@ as bool,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nulla
 as String,offsetX: null == offsetX ? _self.offsetX : offsetX // ignore: cast_nullable_to_non_nullable
 as double,offsetY: null == offsetY ? _self.offsetY : offsetY // ignore: cast_nullable_to_non_nullable
 as double,showBelow: freezed == showBelow ? _self.showBelow : showBelow // ignore: cast_nullable_to_non_nullable
+as bool?,showBehind: freezed == showBehind ? _self.showBehind : showBehind // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
