@@ -130,6 +130,11 @@ void main() {
       'canReadFollowHistory': true,
       'canUseMakePrivate': true,
       'canUpdateCounters': true,
+      'canCreateNote': false,
+      'canFollow': false,
+      'canManageAvatarDecorations': true,
+      'canSearchUsers': false,
+      'reactionsPerNoteLimit': 3,
     });
 
     expect(policies.canPublicNonLtlNote, isTrue);
@@ -137,6 +142,11 @@ void main() {
     expect(policies.canReadFollowHistory, isTrue);
     expect(policies.canUseMakePrivate, isTrue);
     expect(policies.canUpdateCounters, isTrue);
+    expect(policies.canCreateNote, isFalse);
+    expect(policies.canFollow, isFalse);
+    expect(policies.canManageAvatarDecorations, isTrue);
+    expect(policies.canSearchUsers, isFalse);
+    expect(policies.reactionsPerNoteLimit, 3);
   });
 
   test('LLM models response accepts snake_case provider metadata', () {

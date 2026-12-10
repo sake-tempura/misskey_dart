@@ -1075,6 +1075,8 @@ UserPolicies _$UserPoliciesFromJson(Map<String, dynamic> json) => UserPolicies(
   gtlAvailable: json['gtlAvailable'] as bool?,
   ltlAvailable: json['ltlAvailable'] as bool?,
   canPublicNote: json['canPublicNote'] as bool?,
+  canCreateNote: json['canCreateNote'] as bool?,
+  canFollow: json['canFollow'] as bool?,
   mentionLimit: (json['mentionLimit'] as num?)?.toInt(),
   canEditNote: json['canEditNote'] as bool?,
   canScheduleNote: json['canScheduleNote'] as bool?,
@@ -1085,7 +1087,9 @@ UserPolicies _$UserPoliciesFromJson(Map<String, dynamic> json) => UserPolicies(
   inviteLimitCycle: (json['inviteLimitCycle'] as num?)?.toInt(),
   inviteExpirationTime: (json['inviteExpirationTime'] as num?)?.toInt(),
   canManageCustomEmojis: json['canManageCustomEmojis'] as bool?,
+  canManageAvatarDecorations: json['canManageAvatarDecorations'] as bool?,
   canSearchNotes: json['canSearchNotes'] as bool?,
+  canSearchUsers: json['canSearchUsers'] as bool?,
   canUseTranslator: json['canUseTranslator'] as bool?,
   canHideAds: json['canHideAds'] as bool?,
   driveCapacityMb: (json['driveCapacityMb'] as num?)?.toInt(),
@@ -1137,6 +1141,7 @@ UserPolicies _$UserPoliciesFromJson(Map<String, dynamic> json) => UserPolicies(
   canSkipInviteApproval: json['canSkipInviteApproval'] as bool?,
   canHomeNote: json['canHomeNote'] as bool?,
   canUseRemoteIconDecorations: json['canUseRemoteIconDecorations'] as bool?,
+  reactionsPerNoteLimit: (json['reactionsPerNoteLimit'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
@@ -1144,6 +1149,8 @@ Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
       'gtlAvailable': ?instance.gtlAvailable,
       'ltlAvailable': ?instance.ltlAvailable,
       'canPublicNote': ?instance.canPublicNote,
+      'canCreateNote': ?instance.canCreateNote,
+      'canFollow': ?instance.canFollow,
       'mentionLimit': ?instance.mentionLimit,
       'canEditNote': ?instance.canEditNote,
       'canScheduleNote': ?instance.canScheduleNote,
@@ -1154,7 +1161,9 @@ Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
       'inviteLimitCycle': ?instance.inviteLimitCycle,
       'inviteExpirationTime': ?instance.inviteExpirationTime,
       'canManageCustomEmojis': ?instance.canManageCustomEmojis,
+      'canManageAvatarDecorations': ?instance.canManageAvatarDecorations,
       'canSearchNotes': ?instance.canSearchNotes,
+      'canSearchUsers': ?instance.canSearchUsers,
       'canUseTranslator': ?instance.canUseTranslator,
       'canHideAds': ?instance.canHideAds,
       'driveCapacityMb': ?instance.driveCapacityMb,
@@ -1200,6 +1209,7 @@ Map<String, dynamic> _$UserPoliciesToJson(UserPolicies instance) =>
       'canSkipInviteApproval': ?instance.canSkipInviteApproval,
       'canHomeNote': ?instance.canHomeNote,
       'canUseRemoteIconDecorations': ?instance.canUseRemoteIconDecorations,
+      'reactionsPerNoteLimit': ?instance.reactionsPerNoteLimit,
     };
 
 const _$ChatAvailabilityEnumMap = {

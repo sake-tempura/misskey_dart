@@ -614,6 +614,8 @@ class const UserPolicies({
   final bool? gtlAvailable,
   final bool? ltlAvailable,
   final bool? canPublicNote,
+  final bool? canCreateNote,
+  final bool? canFollow,
   final int? mentionLimit,
   final bool? canEditNote,
   final bool? canScheduleNote, // MisskeyIO
@@ -624,7 +626,9 @@ class const UserPolicies({
   final int? inviteLimitCycle,
   final int? inviteExpirationTime,
   final bool? canManageCustomEmojis,
+  final bool? canManageAvatarDecorations,
   final bool? canSearchNotes,
+  final bool? canSearchUsers,
   final bool? canUseTranslator,
   final bool? canHideAds,
   final int? driveCapacityMb,
@@ -671,6 +675,7 @@ class const UserPolicies({
   final bool? canSkipInviteApproval,
   final bool? canHomeNote,
   final bool? canUseRemoteIconDecorations,
+  final int? reactionsPerNoteLimit,
 }) with _$UserPolicies {
   factory fromJson(Map<String, Object?> json) => _$UserPoliciesFromJson(json);
 
