@@ -113,12 +113,20 @@ class ApiService({
     return true;
   }
 
-  Future<T> post<T>(String path, Map<String, dynamic> request) async {
+  Future<T> post<T>(
+    String path,
+    Map<String, dynamic> request, {
+    CancelToken? cancelToken,
+  }) async {
     if (token != null) {
       request["i"] = token;
     }
     try {
-      final response = await dio.request(path, data: request);
+      final response = await dio.request(
+        path,
+        data: request,
+        cancelToken: cancelToken,
+      );
       return response.data;
     } on DioException catch (e) {
       Exception exception;
