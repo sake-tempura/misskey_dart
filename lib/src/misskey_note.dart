@@ -48,10 +48,14 @@ class MisskeyNotes({required final ApiService _apiService}) {
   }
 
   /// ホームタイムラインを取得します。
-  Future<Iterable<Note>> homeTimeline(NotesTimelineRequest request) async {
+  Future<Iterable<Note>> homeTimeline(
+    NotesTimelineRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _apiService.post<List>(
       "notes/timeline",
       request.toJson(),
+      cancelToken: cancelToken,
     );
     return response.map((e) => Note.fromJson(e));
   }
