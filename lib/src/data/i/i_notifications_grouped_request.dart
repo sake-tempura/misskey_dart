@@ -14,6 +14,7 @@ class const INotificationsGroupedRequest({
   @EpocTimeDateTimeConverter() final DateTime? sinceDate,
   @EpocTimeDateTimeConverter() final DateTime? untilDate,
   final bool? markAsRead,
+  final bool? groupNote,
   final List<NotificationType>? includeTypes,
   final List<NotificationType>? excludeTypes,
 }) with _$INotificationsGroupedRequest {

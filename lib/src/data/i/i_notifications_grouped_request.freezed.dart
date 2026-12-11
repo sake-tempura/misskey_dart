@@ -28,20 +28,20 @@ $INotificationsGroupedRequestCopyWith<INotificationsGroupedRequest> get copyWith
 @override
 bool operator ==(Object other) {
   final _this = this as INotificationsGroupedRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is INotificationsGroupedRequest&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.sinceId, _this.sinceId) || other.sinceId == _this.sinceId)&&(identical(other.untilId, _this.untilId) || other.untilId == _this.untilId)&&(identical(other.sinceDate, _this.sinceDate) || other.sinceDate == _this.sinceDate)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.markAsRead, _this.markAsRead) || other.markAsRead == _this.markAsRead)&&const DeepCollectionEquality().equals(other.includeTypes, _this.includeTypes)&&const DeepCollectionEquality().equals(other.excludeTypes, _this.excludeTypes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is INotificationsGroupedRequest&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.sinceId, _this.sinceId) || other.sinceId == _this.sinceId)&&(identical(other.untilId, _this.untilId) || other.untilId == _this.untilId)&&(identical(other.sinceDate, _this.sinceDate) || other.sinceDate == _this.sinceDate)&&(identical(other.untilDate, _this.untilDate) || other.untilDate == _this.untilDate)&&(identical(other.markAsRead, _this.markAsRead) || other.markAsRead == _this.markAsRead)&&(identical(other.groupNote, _this.groupNote) || other.groupNote == _this.groupNote)&&const DeepCollectionEquality().equals(other.includeTypes, _this.includeTypes)&&const DeepCollectionEquality().equals(other.excludeTypes, _this.excludeTypes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as INotificationsGroupedRequest;
-  return Object.hash(runtimeType,_this.limit,_this.sinceId,_this.untilId,_this.sinceDate,_this.untilDate,_this.markAsRead,const DeepCollectionEquality().hash(_this.includeTypes),const DeepCollectionEquality().hash(_this.excludeTypes));
+  return Object.hash(runtimeType,_this.limit,_this.sinceId,_this.untilId,_this.sinceDate,_this.untilDate,_this.markAsRead,_this.groupNote,const DeepCollectionEquality().hash(_this.includeTypes),const DeepCollectionEquality().hash(_this.excludeTypes));
 }
 
 @override
 String toString() {
   final _this = this as INotificationsGroupedRequest;
-  return 'INotificationsGroupedRequest(limit: ${_this.limit}, sinceId: ${_this.sinceId}, untilId: ${_this.untilId}, sinceDate: ${_this.sinceDate}, untilDate: ${_this.untilDate}, markAsRead: ${_this.markAsRead}, includeTypes: ${_this.includeTypes}, excludeTypes: ${_this.excludeTypes})';
+  return 'INotificationsGroupedRequest(limit: ${_this.limit}, sinceId: ${_this.sinceId}, untilId: ${_this.untilId}, sinceDate: ${_this.sinceDate}, untilDate: ${_this.untilDate}, markAsRead: ${_this.markAsRead}, groupNote: ${_this.groupNote}, includeTypes: ${_this.includeTypes}, excludeTypes: ${_this.excludeTypes})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $INotificationsGroupedRequestCopyWith<$Res>  {
   factory $INotificationsGroupedRequestCopyWith(INotificationsGroupedRequest value, $Res Function(INotificationsGroupedRequest) _then) = _$INotificationsGroupedRequestCopyWithImpl;
 @useResult
 $Res call({
- int? limit, String? sinceId, String? untilId,@EpocTimeDateTimeConverter() DateTime? sinceDate,@EpocTimeDateTimeConverter() DateTime? untilDate, bool? markAsRead, List<NotificationType>? includeTypes, List<NotificationType>? excludeTypes
+ int? limit, String? sinceId, String? untilId,@EpocTimeDateTimeConverter() DateTime? sinceDate,@EpocTimeDateTimeConverter() DateTime? untilDate, bool? markAsRead, bool? groupNote, List<NotificationType>? includeTypes, List<NotificationType>? excludeTypes
 });
 
 
@@ -69,7 +69,7 @@ class _$INotificationsGroupedRequestCopyWithImpl<$Res>
 
 /// Create a copy of INotificationsGroupedRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? limit = freezed,Object? sinceId = freezed,Object? untilId = freezed,Object? sinceDate = freezed,Object? untilDate = freezed,Object? markAsRead = freezed,Object? includeTypes = freezed,Object? excludeTypes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? limit = freezed,Object? sinceId = freezed,Object? untilId = freezed,Object? sinceDate = freezed,Object? untilDate = freezed,Object? markAsRead = freezed,Object? groupNote = freezed,Object? includeTypes = freezed,Object? excludeTypes = freezed,}) {
   return _then(INotificationsGroupedRequest(
 limit: freezed == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int?,sinceId: freezed == sinceId ? _self.sinceId : sinceId // ignore: cast_nullable_to_non_nullable
@@ -77,6 +77,7 @@ as String?,untilId: freezed == untilId ? _self.untilId : untilId // ignore: cast
 as String?,sinceDate: freezed == sinceDate ? _self.sinceDate : sinceDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,untilDate: freezed == untilDate ? _self.untilDate : untilDate // ignore: cast_nullable_to_non_nullable
 as DateTime?,markAsRead: freezed == markAsRead ? _self.markAsRead : markAsRead // ignore: cast_nullable_to_non_nullable
+as bool?,groupNote: freezed == groupNote ? _self.groupNote : groupNote // ignore: cast_nullable_to_non_nullable
 as bool?,includeTypes: freezed == includeTypes ? _self.includeTypes : includeTypes // ignore: cast_nullable_to_non_nullable
 as List<NotificationType>?,excludeTypes: freezed == excludeTypes ? _self.excludeTypes : excludeTypes // ignore: cast_nullable_to_non_nullable
 as List<NotificationType>?,
