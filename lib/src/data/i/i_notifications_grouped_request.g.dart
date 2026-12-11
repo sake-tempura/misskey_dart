@@ -21,6 +21,7 @@ INotificationsGroupedRequest _$INotificationsGroupedRequestFromJson(
     const EpocTimeDateTimeConverter().fromJson,
   ),
   markAsRead: json['markAsRead'] as bool?,
+  groupNote: json['groupNote'] as bool?,
   includeTypes: (json['includeTypes'] as List<dynamic>?)
       ?.map((e) => $enumDecode(_$NotificationTypeEnumMap, e))
       .toList(),
@@ -44,6 +45,7 @@ Map<String, dynamic> _$INotificationsGroupedRequestToJson(
     const EpocTimeDateTimeConverter().toJson,
   ),
   'markAsRead': ?instance.markAsRead,
+  'groupNote': ?instance.groupNote,
   'includeTypes': ?instance.includeTypes
       ?.map((e) => _$NotificationTypeEnumMap[e]!)
       .toList(),
