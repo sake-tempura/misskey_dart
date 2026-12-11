@@ -20,10 +20,16 @@ class const NotesLlmModel({
   required final String id,
   @JsonKey(name: 'input_modalities') final Object? inputModalitiesSnake,
   final Object? inputModalities,
+  @JsonKey(name: 'supported_input_modalities')
+  final Object? supportedInputModalitiesSnake,
+  final Object? supportedInputModalities,
   final Object? modality,
   final Object? type,
   final Object? architecture,
   final Object? capabilities,
+  @JsonKey(name: 'supported_parameters') final Object? supportedParametersSnake,
+  final Object? supportedParameters,
+  final Object? parameters,
   @JsonKey(name: 'context_window')
   @NullableIntConverter()
   final int? contextWindowSnake,
