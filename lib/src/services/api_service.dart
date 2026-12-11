@@ -5,6 +5,65 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:misskey_dart/misskey_dart.dart';
 
+const _redactedLogValue = "***";
+
+bool _isSensitiveLogKey(String key) {
+  final normalized = key.toLowerCase().replaceAll(RegExp(r"[^a-z0-9]"), "");
+  if (normalized == "i") {
+    return true;
+  }
+  const sensitiveFragments = [
+    "token",
+    "password",
+    "secret",
+    "apikey",
+    "authorization",
+    "cookie",
+    "credential",
+    "captcharesponse",
+    "turnstileresponse",
+    "session",
+    "email",
+  ];
+  return sensitiveFragments.any(normalized.contains);
+}
+
+Object? _redactForLog(Object? value) {
+  if (value is FormData) {
+    return {
+      "fields": {
+        for (final field in value.fields)
+          field.key: _isSensitiveLogKey(field.key)
+              ? _redactedLogValue
+              : _redactForLog(field.value),
+      },
+      "files": [
+        for (final file in value.files)
+          {
+            "key": file.key,
+            "filename": file.value.filename,
+            "contentType": file.value.contentType?.toString(),
+          },
+      ],
+    };
+  }
+  if (value is Map) {
+    return value.map(
+      (key, child) => MapEntry(
+        key,
+        _isSensitiveLogKey("$key") ? _redactedLogValue : _redactForLog(child),
+      ),
+    );
+  }
+  if (value is List<int>) {
+    return "<binary ${value.length} bytes>";
+  }
+  if (value is Iterable) {
+    return value.map(_redactForLog).toList();
+  }
+  return value;
+}
+
 class ApiService({
   final String? token,
   required final Uri apiUrl,
@@ -19,7 +78,38 @@ class ApiService({
   }
 
   bool _addInterceptor(Dio dio) {
-    dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          print(
+            "*** Request ***\n"
+            "uri: ${options.uri}\n"
+            "method: ${options.method}\n"
+            "data: ${_redactForLog(options.data)}",
+          );
+          handler.next(options);
+        },
+        onResponse: (response, handler) {
+          print(
+            "*** Response ***\n"
+            "uri: ${response.requestOptions.uri}\n"
+            "statusCode: ${response.statusCode}\n"
+            "Response Text:\n"
+            "${_redactForLog(response.data)}",
+          );
+          handler.next(response);
+        },
+        onError: (error, handler) {
+          print(
+            "*** Error ***\n"
+            "uri: ${error.requestOptions.uri}\n"
+            "error: ${error.message ?? error.type}\n"
+            "response: ${_redactForLog(error.response?.data)}",
+          );
+          handler.next(error);
+        },
+      ),
+    );
     return true;
   }
 
