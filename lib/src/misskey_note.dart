@@ -277,20 +277,26 @@ class MisskeyNotes({required final ApiService _apiService}) {
   }
 
   /// TempuraのLLM生成endpointを呼び出します。responseはOpenAI互換JSONをそのまま返します。
-  Future<Map<String, dynamic>> llmGen(NotesLlmGenRequest request) async {
+  Future<Map<String, dynamic>> llmGen(
+    NotesLlmGenRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     return _apiService.post<Map<String, dynamic>>(
       "notes/llm-gen",
       request.toJson(),
+      cancelToken: cancelToken,
     );
   }
 
   /// server/user-specified LLMのモデル一覧を取得します。
   Future<NotesLlmModelsResponse> llmModels(
-    NotesLlmModelsRequest request,
-  ) async {
+    NotesLlmModelsRequest request, {
+    CancelToken? cancelToken,
+  }) async {
     final response = await _apiService.post<Map<String, dynamic>>(
       "notes/llm-models",
       request.toJson(),
+      cancelToken: cancelToken,
     );
     return NotesLlmModelsResponse.fromJson(response);
   }
