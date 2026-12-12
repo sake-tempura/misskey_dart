@@ -590,6 +590,7 @@ class const UserRole({
   final String? description,
   required final bool isModerator,
   required final bool isAdministrator,
+  final bool? isRainbow,
 }) with _$UserRole {
   factory fromJson(Map<String, Object?> json) => _$UserRoleFromJson(json);
 

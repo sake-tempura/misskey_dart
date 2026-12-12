@@ -1008,20 +1008,20 @@ $UserRoleCopyWith<UserRole> get copyWith => _$UserRoleCopyWithImpl<UserRole>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as UserRole;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserRole&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.iconUrl, _this.iconUrl) || other.iconUrl == _this.iconUrl)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.isModerator, _this.isModerator) || other.isModerator == _this.isModerator)&&(identical(other.isAdministrator, _this.isAdministrator) || other.isAdministrator == _this.isAdministrator));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserRole&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.iconUrl, _this.iconUrl) || other.iconUrl == _this.iconUrl)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.isModerator, _this.isModerator) || other.isModerator == _this.isModerator)&&(identical(other.isAdministrator, _this.isAdministrator) || other.isAdministrator == _this.isAdministrator)&&(identical(other.isRainbow, _this.isRainbow) || other.isRainbow == _this.isRainbow));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as UserRole;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.color,_this.iconUrl,_this.description,_this.isModerator,_this.isAdministrator);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.color,_this.iconUrl,_this.description,_this.isModerator,_this.isAdministrator,_this.isRainbow);
 }
 
 @override
 String toString() {
   final _this = this as UserRole;
-  return 'UserRole(id: ${_this.id}, name: ${_this.name}, color: ${_this.color}, iconUrl: ${_this.iconUrl}, description: ${_this.description}, isModerator: ${_this.isModerator}, isAdministrator: ${_this.isAdministrator})';
+  return 'UserRole(id: ${_this.id}, name: ${_this.name}, color: ${_this.color}, iconUrl: ${_this.iconUrl}, description: ${_this.description}, isModerator: ${_this.isModerator}, isAdministrator: ${_this.isAdministrator}, isRainbow: ${_this.isRainbow})';
 }
 
 
@@ -1032,7 +1032,7 @@ abstract mixin class $UserRoleCopyWith<$Res>  {
   factory $UserRoleCopyWith(UserRole value, $Res Function(UserRole) _then) = _$UserRoleCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? color,@NullableUriConverter() Uri? iconUrl, String? description, bool isModerator, bool isAdministrator
+ String id, String name, String? color,@NullableUriConverter() Uri? iconUrl, String? description, bool isModerator, bool isAdministrator, bool? isRainbow
 });
 
 
@@ -1049,7 +1049,7 @@ class _$UserRoleCopyWithImpl<$Res>
 
 /// Create a copy of UserRole
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? color = freezed,Object? iconUrl = freezed,Object? description = freezed,Object? isModerator = null,Object? isAdministrator = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? color = freezed,Object? iconUrl = freezed,Object? description = freezed,Object? isModerator = null,Object? isAdministrator = null,Object? isRainbow = freezed,}) {
   return _then(UserRole(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -1058,7 +1058,8 @@ as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast
 as Uri?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,isModerator: null == isModerator ? _self.isModerator : isModerator // ignore: cast_nullable_to_non_nullable
 as bool,isAdministrator: null == isAdministrator ? _self.isAdministrator : isAdministrator // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,isRainbow: freezed == isRainbow ? _self.isRainbow : isRainbow // ignore: cast_nullable_to_non_nullable
+as bool?,
   ));
 }
 

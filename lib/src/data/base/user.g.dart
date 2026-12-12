@@ -1044,6 +1044,7 @@ UserRole _$UserRoleFromJson(Map<String, dynamic> json) => UserRole(
   description: json['description'] as String?,
   isModerator: json['isModerator'] as bool,
   isAdministrator: json['isAdministrator'] as bool,
+  isRainbow: json['isRainbow'] as bool?,
 );
 
 Map<String, dynamic> _$UserRoleToJson(UserRole instance) => <String, dynamic>{
@@ -1054,6 +1055,7 @@ Map<String, dynamic> _$UserRoleToJson(UserRole instance) => <String, dynamic>{
   'description': ?instance.description,
   'isModerator': instance.isModerator,
   'isAdministrator': instance.isAdministrator,
+  'isRainbow': ?instance.isRainbow,
 };
 
 UserAchievement _$UserAchievementFromJson(Map<String, dynamic> json) =>
