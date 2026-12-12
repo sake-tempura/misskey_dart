@@ -19,6 +19,8 @@ GetAvatarDecorationsResponse _$GetAvatarDecorationsResponseFromJson(
           .toList() ??
       const [],
   category: json['category'] as String?,
+  host: json['host'] as String?,
+  isRemote: json['isRemote'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$GetAvatarDecorationsResponseToJson(
@@ -31,4 +33,6 @@ Map<String, dynamic> _$GetAvatarDecorationsResponseToJson(
   'roleIdsThatCanBeUsedThisDecoration':
       instance.roleIdsThatCanBeUsedThisDecoration,
   'category': ?instance.category,
+  'host': ?instance.host,
+  'isRemote': instance.isRemote,
 };
