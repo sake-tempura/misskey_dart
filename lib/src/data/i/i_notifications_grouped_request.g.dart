@@ -79,6 +79,7 @@ const _$NotificationTypeEnumMap = {
   NotificationType.unblocked: 'unblocked',
   NotificationType.loginFailed: 'loginFailed',
   NotificationType.llmModerationQueue: 'llmModerationQueue',
+  NotificationType.llmJobCompleted: 'llmJobCompleted',
   NotificationType.roleAssigned: 'roleAssigned',
   NotificationType.chatRoomInvitationReceived: 'chatRoomInvitationReceived',
   NotificationType.achievementEarned: 'achievementEarned',

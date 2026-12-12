@@ -52,6 +52,9 @@ PushNotificationBody _$PushNotificationBodyFromJson(
   fileId: json['fileId'] as String?,
   message: json['message'] as String?,
   ip: json['ip'] as String?,
+  jobId: json['jobId'] as String?,
+  purpose: json['purpose'] as String?,
+  jobStatus: json['jobStatus'] as String?,
   errorType: json['errorType'] as String?,
   draft: json['draft'] == null
       ? null
@@ -84,6 +87,9 @@ Map<String, dynamic> _$PushNotificationBodyToJson(
   'fileId': ?instance.fileId,
   'message': ?instance.message,
   'ip': ?instance.ip,
+  'jobId': ?instance.jobId,
+  'purpose': ?instance.purpose,
+  'jobStatus': ?instance.jobStatus,
   'errorType': ?instance.errorType,
   'draft': ?instance.draft?.toJson(),
 };
@@ -108,6 +114,7 @@ const _$NotificationTypeEnumMap = {
   NotificationType.unblocked: 'unblocked',
   NotificationType.loginFailed: 'loginFailed',
   NotificationType.llmModerationQueue: 'llmModerationQueue',
+  NotificationType.llmJobCompleted: 'llmJobCompleted',
   NotificationType.roleAssigned: 'roleAssigned',
   NotificationType.chatRoomInvitationReceived: 'chatRoomInvitationReceived',
   NotificationType.achievementEarned: 'achievementEarned',

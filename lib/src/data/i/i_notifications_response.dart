@@ -34,6 +34,9 @@ class const INotificationsResponse({
   final String? fileId,
   final String? message,
   final String? ip,
+  final String? jobId,
+  final String? purpose,
+  final String? jobStatus,
   final List<String>? noteIds, // CherryPick
   final String? errorType, // CherryPick
   final ScheduledNote? draft, // MisskeyIO

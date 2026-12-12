@@ -1400,6 +1400,11 @@ NotificationRecieveConfigs _$NotificationRecieveConfigsFromJson(
       : NotificationRecieveConfig.fromJson(
           json['llmModerationQueue'] as Map<String, dynamic>,
         ),
+  llmJobCompleted: json['llmJobCompleted'] == null
+      ? null
+      : NotificationRecieveConfig.fromJson(
+          json['llmJobCompleted'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$NotificationRecieveConfigsToJson(
@@ -1431,6 +1436,7 @@ Map<String, dynamic> _$NotificationRecieveConfigsToJson(
   'login': ?instance.login?.toJson(),
   'createToken': ?instance.createToken?.toJson(),
   'llmModerationQueue': ?instance.llmModerationQueue?.toJson(),
+  'llmJobCompleted': ?instance.llmJobCompleted?.toJson(),
 };
 
 NotificationRecieveConfig _$NotificationRecieveConfigFromJson(

@@ -28,20 +28,20 @@ $NotesScheduleCreateRequestCopyWith<NotesScheduleCreateRequest> get copyWith => 
 @override
 bool operator ==(Object other) {
   final _this = this as NotesScheduleCreateRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesScheduleCreateRequest&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.disableRightClick, _this.disableRightClick) || other.disableRightClick == _this.disableRightClick)&&(identical(other.noExtractMentions, _this.noExtractMentions) || other.noExtractMentions == _this.noExtractMentions)&&(identical(other.noExtractHashtags, _this.noExtractHashtags) || other.noExtractHashtags == _this.noExtractHashtags)&&(identical(other.noExtractEmojis, _this.noExtractEmojis) || other.noExtractEmojis == _this.noExtractEmojis)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&const DeepCollectionEquality().equals(other.mediaIds, _this.mediaIds)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&const DeepCollectionEquality().equals(other.event, _this.event)&&(identical(other.scheduleNote, _this.scheduleNote) || other.scheduleNote == _this.scheduleNote)&&(identical(other.scheduledDelete, _this.scheduledDelete) || other.scheduledDelete == _this.scheduledDelete));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesScheduleCreateRequest&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.disableRightClick, _this.disableRightClick) || other.disableRightClick == _this.disableRightClick)&&(identical(other.noExtractMentions, _this.noExtractMentions) || other.noExtractMentions == _this.noExtractMentions)&&(identical(other.noExtractHashtags, _this.noExtractHashtags) || other.noExtractHashtags == _this.noExtractHashtags)&&(identical(other.noExtractEmojis, _this.noExtractEmojis) || other.noExtractEmojis == _this.noExtractEmojis)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&const DeepCollectionEquality().equals(other.mediaIds, _this.mediaIds)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&const DeepCollectionEquality().equals(other.event, _this.event)&&(identical(other.scheduleNote, _this.scheduleNote) || other.scheduleNote == _this.scheduleNote)&&(identical(other.scheduledDelete, _this.scheduledDelete) || other.scheduledDelete == _this.scheduledDelete)&&(identical(other.deliveryTargets, _this.deliveryTargets) || other.deliveryTargets == _this.deliveryTargets));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NotesScheduleCreateRequest;
-  return Object.hashAll([runtimeType,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),_this.cw,_this.reactionAcceptance,_this.disableRightClick,_this.noExtractMentions,_this.noExtractHashtags,_this.noExtractEmojis,_this.replyId,_this.renoteId,_this.text,const DeepCollectionEquality().hash(_this.fileIds),const DeepCollectionEquality().hash(_this.mediaIds),_this.channelId,_this.localOnly,_this.poll,const DeepCollectionEquality().hash(_this.event),_this.scheduleNote,_this.scheduledDelete]);
+  return Object.hashAll([runtimeType,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),_this.cw,_this.reactionAcceptance,_this.disableRightClick,_this.noExtractMentions,_this.noExtractHashtags,_this.noExtractEmojis,_this.replyId,_this.renoteId,_this.text,const DeepCollectionEquality().hash(_this.fileIds),const DeepCollectionEquality().hash(_this.mediaIds),_this.channelId,_this.localOnly,_this.poll,const DeepCollectionEquality().hash(_this.event),_this.scheduleNote,_this.scheduledDelete,_this.deliveryTargets]);
 }
 
 @override
 String toString() {
   final _this = this as NotesScheduleCreateRequest;
-  return 'NotesScheduleCreateRequest(visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, cw: ${_this.cw}, reactionAcceptance: ${_this.reactionAcceptance}, disableRightClick: ${_this.disableRightClick}, noExtractMentions: ${_this.noExtractMentions}, noExtractHashtags: ${_this.noExtractHashtags}, noExtractEmojis: ${_this.noExtractEmojis}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, text: ${_this.text}, fileIds: ${_this.fileIds}, mediaIds: ${_this.mediaIds}, channelId: ${_this.channelId}, localOnly: ${_this.localOnly}, poll: ${_this.poll}, event: ${_this.event}, scheduleNote: ${_this.scheduleNote}, scheduledDelete: ${_this.scheduledDelete})';
+  return 'NotesScheduleCreateRequest(visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, cw: ${_this.cw}, reactionAcceptance: ${_this.reactionAcceptance}, disableRightClick: ${_this.disableRightClick}, noExtractMentions: ${_this.noExtractMentions}, noExtractHashtags: ${_this.noExtractHashtags}, noExtractEmojis: ${_this.noExtractEmojis}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, text: ${_this.text}, fileIds: ${_this.fileIds}, mediaIds: ${_this.mediaIds}, channelId: ${_this.channelId}, localOnly: ${_this.localOnly}, poll: ${_this.poll}, event: ${_this.event}, scheduleNote: ${_this.scheduleNote}, scheduledDelete: ${_this.scheduledDelete}, deliveryTargets: ${_this.deliveryTargets})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $NotesScheduleCreateRequestCopyWith<$Res>  {
   factory $NotesScheduleCreateRequestCopyWith(NotesScheduleCreateRequest value, $Res Function(NotesScheduleCreateRequest) _then) = _$NotesScheduleCreateRequestCopyWithImpl;
 @useResult
 $Res call({
- NoteVisibility? visibility, List<String>? visibleUserIds, String? cw, ReactionAcceptance? reactionAcceptance, bool? disableRightClick, bool? noExtractMentions, bool? noExtractHashtags, bool? noExtractEmojis, String? replyId, String? renoteId, String? text, List<String>? fileIds, List<String>? mediaIds, String? channelId, bool? localOnly, NotesCreatePollRequest? poll, Map<String, dynamic>? event, ScheduleNote scheduleNote, ScheduledDelete? scheduledDelete
+ NoteVisibility? visibility, List<String>? visibleUserIds, String? cw, ReactionAcceptance? reactionAcceptance, bool? disableRightClick, bool? noExtractMentions, bool? noExtractHashtags, bool? noExtractEmojis, String? replyId, String? renoteId, String? text, List<String>? fileIds, List<String>? mediaIds, String? channelId, bool? localOnly, NotesCreatePollRequest? poll, Map<String, dynamic>? event, ScheduleNote scheduleNote, ScheduledDelete? scheduledDelete, NoteDeliveryTargets? deliveryTargets
 });
 
 
-$NotesCreatePollRequestCopyWith<$Res>? get poll;$ScheduleNoteCopyWith<$Res> get scheduleNote;$ScheduledDeleteCopyWith<$Res>? get scheduledDelete;
+$NotesCreatePollRequestCopyWith<$Res>? get poll;$ScheduleNoteCopyWith<$Res> get scheduleNote;$ScheduledDeleteCopyWith<$Res>? get scheduledDelete;$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets;
 
 }
 /// @nodoc
@@ -69,7 +69,7 @@ class _$NotesScheduleCreateRequestCopyWithImpl<$Res>
 
 /// Create a copy of NotesScheduleCreateRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? visibility = freezed,Object? visibleUserIds = freezed,Object? cw = freezed,Object? reactionAcceptance = freezed,Object? disableRightClick = freezed,Object? noExtractMentions = freezed,Object? noExtractHashtags = freezed,Object? noExtractEmojis = freezed,Object? replyId = freezed,Object? renoteId = freezed,Object? text = freezed,Object? fileIds = freezed,Object? mediaIds = freezed,Object? channelId = freezed,Object? localOnly = freezed,Object? poll = freezed,Object? event = freezed,Object? scheduleNote = null,Object? scheduledDelete = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? visibility = freezed,Object? visibleUserIds = freezed,Object? cw = freezed,Object? reactionAcceptance = freezed,Object? disableRightClick = freezed,Object? noExtractMentions = freezed,Object? noExtractHashtags = freezed,Object? noExtractEmojis = freezed,Object? replyId = freezed,Object? renoteId = freezed,Object? text = freezed,Object? fileIds = freezed,Object? mediaIds = freezed,Object? channelId = freezed,Object? localOnly = freezed,Object? poll = freezed,Object? event = freezed,Object? scheduleNote = null,Object? scheduledDelete = freezed,Object? deliveryTargets = freezed,}) {
   return _then(NotesScheduleCreateRequest(
 visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as NoteVisibility?,visibleUserIds: freezed == visibleUserIds ? _self.visibleUserIds : visibleUserIds // ignore: cast_nullable_to_non_nullable
@@ -90,7 +90,8 @@ as bool?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_n
 as NotesCreatePollRequest?,event: freezed == event ? _self.event : event // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,scheduleNote: null == scheduleNote ? _self.scheduleNote : scheduleNote // ignore: cast_nullable_to_non_nullable
 as ScheduleNote,scheduledDelete: freezed == scheduledDelete ? _self.scheduledDelete : scheduledDelete // ignore: cast_nullable_to_non_nullable
-as ScheduledDelete?,
+as ScheduledDelete?,deliveryTargets: freezed == deliveryTargets ? _self.deliveryTargets : deliveryTargets // ignore: cast_nullable_to_non_nullable
+as NoteDeliveryTargets?,
   ));
 }
 /// Create a copy of NotesScheduleCreateRequest
@@ -125,6 +126,18 @@ $ScheduledDeleteCopyWith<$Res>? get scheduledDelete {
 
   return $ScheduledDeleteCopyWith<$Res>(_self.scheduledDelete!, (value) {
     return _then(_self.copyWith(scheduledDelete: value));
+  });
+}/// Create a copy of NotesScheduleCreateRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets {
+    if (_self.deliveryTargets == null) {
+    return null;
+  }
+
+  return $NoteDeliveryTargetsCopyWith<$Res>(_self.deliveryTargets!, (value) {
+    return _then(_self.copyWith(deliveryTargets: value));
   });
 }
 }

@@ -28,6 +28,7 @@ class const NotesScheduleCreateRequest({
   final Map<String, dynamic>? event,
   required final ScheduleNote scheduleNote,
   final ScheduledDelete? scheduledDelete,
+  final NoteDeliveryTargets? deliveryTargets,
 }) with _$NotesScheduleCreateRequest {
   factory fromJson(Map<String, dynamic> json) =>
       _$NotesScheduleCreateRequestFromJson(json);

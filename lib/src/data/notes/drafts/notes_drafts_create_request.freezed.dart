@@ -28,20 +28,20 @@ $NotesDraftsCreateRequestCopyWith<NotesDraftsCreateRequest> get copyWith => _$No
 @override
 bool operator ==(Object other) {
   final _this = this as NotesDraftsCreateRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesDraftsCreateRequest&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.hashtag, _this.hashtag) || other.hashtag == _this.hashtag)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.isActuallyScheduled, _this.isActuallyScheduled) || other.isActuallyScheduled == _this.isActuallyScheduled));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NotesDraftsCreateRequest&&(identical(other.visibility, _this.visibility) || other.visibility == _this.visibility)&&const DeepCollectionEquality().equals(other.visibleUserIds, _this.visibleUserIds)&&(identical(other.cw, _this.cw) || other.cw == _this.cw)&&(identical(other.hashtag, _this.hashtag) || other.hashtag == _this.hashtag)&&(identical(other.localOnly, _this.localOnly) || other.localOnly == _this.localOnly)&&(identical(other.reactionAcceptance, _this.reactionAcceptance) || other.reactionAcceptance == _this.reactionAcceptance)&&(identical(other.replyId, _this.replyId) || other.replyId == _this.replyId)&&(identical(other.renoteId, _this.renoteId) || other.renoteId == _this.renoteId)&&(identical(other.channelId, _this.channelId) || other.channelId == _this.channelId)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.fileIds, _this.fileIds)&&(identical(other.poll, _this.poll) || other.poll == _this.poll)&&(identical(other.scheduledAt, _this.scheduledAt) || other.scheduledAt == _this.scheduledAt)&&(identical(other.isActuallyScheduled, _this.isActuallyScheduled) || other.isActuallyScheduled == _this.isActuallyScheduled)&&(identical(other.scheduledDelete, _this.scheduledDelete) || other.scheduledDelete == _this.scheduledDelete)&&(identical(other.deliveryTargets, _this.deliveryTargets) || other.deliveryTargets == _this.deliveryTargets));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as NotesDraftsCreateRequest;
-  return Object.hash(runtimeType,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),_this.cw,_this.hashtag,_this.localOnly,_this.reactionAcceptance,_this.replyId,_this.renoteId,_this.channelId,_this.text,const DeepCollectionEquality().hash(_this.fileIds),_this.poll,_this.scheduledAt,_this.isActuallyScheduled);
+  return Object.hash(runtimeType,_this.visibility,const DeepCollectionEquality().hash(_this.visibleUserIds),_this.cw,_this.hashtag,_this.localOnly,_this.reactionAcceptance,_this.replyId,_this.renoteId,_this.channelId,_this.text,const DeepCollectionEquality().hash(_this.fileIds),_this.poll,_this.scheduledAt,_this.isActuallyScheduled,_this.scheduledDelete,_this.deliveryTargets);
 }
 
 @override
 String toString() {
   final _this = this as NotesDraftsCreateRequest;
-  return 'NotesDraftsCreateRequest(visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, cw: ${_this.cw}, hashtag: ${_this.hashtag}, localOnly: ${_this.localOnly}, reactionAcceptance: ${_this.reactionAcceptance}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, channelId: ${_this.channelId}, text: ${_this.text}, fileIds: ${_this.fileIds}, poll: ${_this.poll}, scheduledAt: ${_this.scheduledAt}, isActuallyScheduled: ${_this.isActuallyScheduled})';
+  return 'NotesDraftsCreateRequest(visibility: ${_this.visibility}, visibleUserIds: ${_this.visibleUserIds}, cw: ${_this.cw}, hashtag: ${_this.hashtag}, localOnly: ${_this.localOnly}, reactionAcceptance: ${_this.reactionAcceptance}, replyId: ${_this.replyId}, renoteId: ${_this.renoteId}, channelId: ${_this.channelId}, text: ${_this.text}, fileIds: ${_this.fileIds}, poll: ${_this.poll}, scheduledAt: ${_this.scheduledAt}, isActuallyScheduled: ${_this.isActuallyScheduled}, scheduledDelete: ${_this.scheduledDelete}, deliveryTargets: ${_this.deliveryTargets})';
 }
 
 
@@ -52,11 +52,11 @@ abstract mixin class $NotesDraftsCreateRequestCopyWith<$Res>  {
   factory $NotesDraftsCreateRequestCopyWith(NotesDraftsCreateRequest value, $Res Function(NotesDraftsCreateRequest) _then) = _$NotesDraftsCreateRequestCopyWithImpl;
 @useResult
 $Res call({
- NoteVisibility? visibility, List<String>? visibleUserIds, String? cw, String? hashtag, bool? localOnly, ReactionAcceptance? reactionAcceptance, String? replyId, String? renoteId, String? channelId, String? text, List<String>? fileIds, NotesCreatePollRequest? poll,@EpocTimeDateTimeConverter() DateTime? scheduledAt, bool? isActuallyScheduled
+ NoteVisibility? visibility, List<String>? visibleUserIds, String? cw, String? hashtag, bool? localOnly, ReactionAcceptance? reactionAcceptance, String? replyId, String? renoteId, String? channelId, String? text, List<String>? fileIds, NotesCreatePollRequest? poll,@EpocTimeDateTimeConverter() DateTime? scheduledAt, bool? isActuallyScheduled, NotesScheduledDelete? scheduledDelete, NoteDeliveryTargets? deliveryTargets
 });
 
 
-$NotesCreatePollRequestCopyWith<$Res>? get poll;
+$NotesCreatePollRequestCopyWith<$Res>? get poll;$NotesScheduledDeleteCopyWith<$Res>? get scheduledDelete;$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets;
 
 }
 /// @nodoc
@@ -69,7 +69,7 @@ class _$NotesDraftsCreateRequestCopyWithImpl<$Res>
 
 /// Create a copy of NotesDraftsCreateRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? visibility = freezed,Object? visibleUserIds = freezed,Object? cw = freezed,Object? hashtag = freezed,Object? localOnly = freezed,Object? reactionAcceptance = freezed,Object? replyId = freezed,Object? renoteId = freezed,Object? channelId = freezed,Object? text = freezed,Object? fileIds = freezed,Object? poll = freezed,Object? scheduledAt = freezed,Object? isActuallyScheduled = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? visibility = freezed,Object? visibleUserIds = freezed,Object? cw = freezed,Object? hashtag = freezed,Object? localOnly = freezed,Object? reactionAcceptance = freezed,Object? replyId = freezed,Object? renoteId = freezed,Object? channelId = freezed,Object? text = freezed,Object? fileIds = freezed,Object? poll = freezed,Object? scheduledAt = freezed,Object? isActuallyScheduled = freezed,Object? scheduledDelete = freezed,Object? deliveryTargets = freezed,}) {
   return _then(NotesDraftsCreateRequest(
 visibility: freezed == visibility ? _self.visibility : visibility // ignore: cast_nullable_to_non_nullable
 as NoteVisibility?,visibleUserIds: freezed == visibleUserIds ? _self.visibleUserIds : visibleUserIds // ignore: cast_nullable_to_non_nullable
@@ -85,7 +85,9 @@ as String?,fileIds: freezed == fileIds ? _self.fileIds : fileIds // ignore: cast
 as List<String>?,poll: freezed == poll ? _self.poll : poll // ignore: cast_nullable_to_non_nullable
 as NotesCreatePollRequest?,scheduledAt: freezed == scheduledAt ? _self.scheduledAt : scheduledAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,isActuallyScheduled: freezed == isActuallyScheduled ? _self.isActuallyScheduled : isActuallyScheduled // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,scheduledDelete: freezed == scheduledDelete ? _self.scheduledDelete : scheduledDelete // ignore: cast_nullable_to_non_nullable
+as NotesScheduledDelete?,deliveryTargets: freezed == deliveryTargets ? _self.deliveryTargets : deliveryTargets // ignore: cast_nullable_to_non_nullable
+as NoteDeliveryTargets?,
   ));
 }
 /// Create a copy of NotesDraftsCreateRequest
@@ -99,6 +101,30 @@ $NotesCreatePollRequestCopyWith<$Res>? get poll {
 
   return $NotesCreatePollRequestCopyWith<$Res>(_self.poll!, (value) {
     return _then(_self.copyWith(poll: value));
+  });
+}/// Create a copy of NotesDraftsCreateRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NotesScheduledDeleteCopyWith<$Res>? get scheduledDelete {
+    if (_self.scheduledDelete == null) {
+    return null;
+  }
+
+  return $NotesScheduledDeleteCopyWith<$Res>(_self.scheduledDelete!, (value) {
+    return _then(_self.copyWith(scheduledDelete: value));
+  });
+}/// Create a copy of NotesDraftsCreateRequest
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$NoteDeliveryTargetsCopyWith<$Res>? get deliveryTargets {
+    if (_self.deliveryTargets == null) {
+    return null;
+  }
+
+  return $NoteDeliveryTargetsCopyWith<$Res>(_self.deliveryTargets!, (value) {
+    return _then(_self.copyWith(deliveryTargets: value));
   });
 }
 }
