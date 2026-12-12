@@ -28,20 +28,20 @@ $GetAvatarDecorationsResponseCopyWith<GetAvatarDecorationsResponse> get copyWith
 @override
 bool operator ==(Object other) {
   final _this = this as GetAvatarDecorationsResponse;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetAvatarDecorationsResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.url, _this.url) || other.url == _this.url)&&const DeepCollectionEquality().equals(other.roleIdsThatCanBeUsedThisDecoration, _this.roleIdsThatCanBeUsedThisDecoration)&&(identical(other.category, _this.category) || other.category == _this.category));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GetAvatarDecorationsResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.url, _this.url) || other.url == _this.url)&&const DeepCollectionEquality().equals(other.roleIdsThatCanBeUsedThisDecoration, _this.roleIdsThatCanBeUsedThisDecoration)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.isRemote, _this.isRemote) || other.isRemote == _this.isRemote));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GetAvatarDecorationsResponse;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.description,_this.url,const DeepCollectionEquality().hash(_this.roleIdsThatCanBeUsedThisDecoration),_this.category);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.description,_this.url,const DeepCollectionEquality().hash(_this.roleIdsThatCanBeUsedThisDecoration),_this.category,_this.host,_this.isRemote);
 }
 
 @override
 String toString() {
   final _this = this as GetAvatarDecorationsResponse;
-  return 'GetAvatarDecorationsResponse(id: ${_this.id}, name: ${_this.name}, description: ${_this.description}, url: ${_this.url}, roleIdsThatCanBeUsedThisDecoration: ${_this.roleIdsThatCanBeUsedThisDecoration}, category: ${_this.category})';
+  return 'GetAvatarDecorationsResponse(id: ${_this.id}, name: ${_this.name}, description: ${_this.description}, url: ${_this.url}, roleIdsThatCanBeUsedThisDecoration: ${_this.roleIdsThatCanBeUsedThisDecoration}, category: ${_this.category}, host: ${_this.host}, isRemote: ${_this.isRemote})';
 }
 
 
@@ -52,7 +52,7 @@ abstract mixin class $GetAvatarDecorationsResponseCopyWith<$Res>  {
   factory $GetAvatarDecorationsResponseCopyWith(GetAvatarDecorationsResponse value, $Res Function(GetAvatarDecorationsResponse) _then) = _$GetAvatarDecorationsResponseCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? description,@NullableUriConverter() Uri? url, List<String> roleIdsThatCanBeUsedThisDecoration, String? category
+ String id, String name, String? description,@NullableUriConverter() Uri? url, List<String> roleIdsThatCanBeUsedThisDecoration, String? category, String? host, bool isRemote
 });
 
 
@@ -69,7 +69,7 @@ class _$GetAvatarDecorationsResponseCopyWithImpl<$Res>
 
 /// Create a copy of GetAvatarDecorationsResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? url = freezed,Object? roleIdsThatCanBeUsedThisDecoration = null,Object? category = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? description = freezed,Object? url = freezed,Object? roleIdsThatCanBeUsedThisDecoration = null,Object? category = freezed,Object? host = freezed,Object? isRemote = null,}) {
   return _then(GetAvatarDecorationsResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -77,7 +77,9 @@ as String,description: freezed == description ? _self.description : description 
 as String?,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as Uri?,roleIdsThatCanBeUsedThisDecoration: null == roleIdsThatCanBeUsedThisDecoration ? _self.roleIdsThatCanBeUsedThisDecoration : roleIdsThatCanBeUsedThisDecoration // ignore: cast_nullable_to_non_nullable
 as List<String>,category: freezed == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,host: freezed == host ? _self.host : host // ignore: cast_nullable_to_non_nullable
+as String?,isRemote: null == isRemote ? _self.isRemote : isRemote // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

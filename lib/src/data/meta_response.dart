@@ -60,6 +60,7 @@ class const MetaResponse({
   final List<MetaRecommendedClientPreference> recommendedClientPreferences =
       const [],
   final List<String>? customSplashText,
+  @MetaBackgroundImageListConverter()
   final List<MetaBackgroundImage> backgroundImageUrls = const [],
   @NullableUriConverter() final Uri? customCursorUrl,
   @NullableUriConverter() final Uri? customCursorPointerUrl,
@@ -126,6 +127,31 @@ class const MetaBackgroundImage({
       _$MetaBackgroundImageFromJson(json);
 
   Map<String, dynamic> toJson() => _$MetaBackgroundImageToJson(this);
+}
+
+class const MetaBackgroundImageListConverter()
+    extends JsonConverter<List<MetaBackgroundImage>, Object?> {
+  @override
+  List<MetaBackgroundImage> fromJson(Object? json) {
+    if (json is! List) return const [];
+    return json.map((item) {
+      if (item is String) {
+        return MetaBackgroundImage(url: Uri.parse(item.trim()));
+      }
+      if (item is Map<String, dynamic>) {
+        return MetaBackgroundImage.fromJson(item);
+      }
+      if (item is Map) {
+        return MetaBackgroundImage.fromJson(Map<String, dynamic>.from(item));
+      }
+      throw FormatException('Invalid background image entry', item);
+    }).toList();
+  }
+
+  @override
+  Object toJson(List<MetaBackgroundImage> object) {
+    return object.map((item) => item.toJson()).toList();
+  }
 }
 
 @freezed

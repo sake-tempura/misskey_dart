@@ -13,6 +13,8 @@ class const GetAvatarDecorationsResponse({
   @NullableUriConverter() final Uri? url,
   final List<String> roleIdsThatCanBeUsedThisDecoration = const [],
   final String? category,
+  final String? host,
+  final bool isRemote = false,
 }) with _$GetAvatarDecorationsResponse {
   factory fromJson(Map<String, dynamic> json) =>
       _$GetAvatarDecorationsResponseFromJson(json);

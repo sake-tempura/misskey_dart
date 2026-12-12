@@ -97,11 +97,11 @@ MetaResponse _$MetaResponseFromJson(Map<String, dynamic> json) => MetaResponse(
   customSplashText: (json['customSplashText'] as List<dynamic>?)
       ?.map((e) => e as String)
       .toList(),
-  backgroundImageUrls:
-      (json['backgroundImageUrls'] as List<dynamic>?)
-          ?.map((e) => MetaBackgroundImage.fromJson(e as Map<String, dynamic>))
-          .toList() ??
-      const [],
+  backgroundImageUrls: json['backgroundImageUrls'] == null
+      ? const []
+      : const MetaBackgroundImageListConverter().fromJson(
+          json['backgroundImageUrls'],
+        ),
   customCursorUrl: const NullableUriConverter().fromJson(
     json['customCursorUrl'] as String?,
   ),
@@ -247,9 +247,9 @@ Map<String, dynamic> _$MetaResponseToJson(
       .map((e) => e.toJson())
       .toList(),
   'customSplashText': ?instance.customSplashText,
-  'backgroundImageUrls': instance.backgroundImageUrls
-      .map((e) => e.toJson())
-      .toList(),
+  'backgroundImageUrls': ?const MetaBackgroundImageListConverter().toJson(
+    instance.backgroundImageUrls,
+  ),
   'customCursorUrl': ?const NullableUriConverter().toJson(
     instance.customCursorUrl,
   ),

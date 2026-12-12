@@ -125,6 +125,25 @@ void main() {
     );
   });
 
+  test('MetaResponse accepts string and object background image URLs', () {
+    final meta = MetaResponse.fromJson({
+      'backgroundImageUrls': [
+        'https://example.com/string.gif',
+        {'url': 'https://example.com/object.png'},
+      ],
+    });
+
+    expect(meta.backgroundImageUrls, hasLength(2));
+    expect(
+      meta.backgroundImageUrls[0].url,
+      Uri.parse('https://example.com/string.gif'),
+    );
+    expect(
+      meta.backgroundImageUrls[1].url,
+      Uri.parse('https://example.com/object.png'),
+    );
+  });
+
   test('UserPolicies parses Tempura policies', () {
     final policies = UserPolicies.fromJson({
       'canPublicNonLtlNote': true,
@@ -216,6 +235,21 @@ void main() {
       expect(serialized['llmModerationQueue'], {'type': 'never'});
     },
   );
+
+  test('avatar decoration catalog parses remote host metadata', () {
+    final decoration = GetAvatarDecorationsResponse.fromJson({
+      'id': 'deco1',
+      'name': 'Remote deco',
+      'url': 'https://example.com/deco.png',
+      'host': 'remote.example',
+      'isRemote': true,
+    });
+
+    expect(decoration.host, 'remote.example');
+    expect(decoration.isRemote, isTrue);
+    expect(decoration.toJson()['host'], 'remote.example');
+    expect(decoration.toJson()['isRemote'], isTrue);
+  });
 
   test('avatar decorations preserve showBehind and serialize it on update', () {
     final decoration = UserAvatarDecoration.fromJson({
