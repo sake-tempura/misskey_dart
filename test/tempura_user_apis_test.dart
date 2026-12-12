@@ -114,4 +114,18 @@ void main() {
     expect(instance.isQuarantineLimited, isTrue);
     expect(instance.suspensionState, SuspensionState.softwareSuspended);
   });
+  test('deserializes profile community roles without moderation flags', () {
+    final role = UserRole.fromJson({
+      'id': 'role-id',
+      'name': 'community',
+      'color': '#ff0000',
+      'iconUrl': null,
+      'description': '',
+      'isRainbow': true,
+    });
+
+    expect(role.isModerator, isNull);
+    expect(role.isAdministrator, isNull);
+    expect(role.isRainbow, isTrue);
+  });
 }

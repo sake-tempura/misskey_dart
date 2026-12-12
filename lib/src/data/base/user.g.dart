@@ -1054,8 +1054,8 @@ UserRole _$UserRoleFromJson(Map<String, dynamic> json) => UserRole(
   color: json['color'] as String?,
   iconUrl: const NullableUriConverter().fromJson(json['iconUrl'] as String?),
   description: json['description'] as String?,
-  isModerator: json['isModerator'] as bool,
-  isAdministrator: json['isAdministrator'] as bool,
+  isModerator: json['isModerator'] as bool?,
+  isAdministrator: json['isAdministrator'] as bool?,
   isRainbow: json['isRainbow'] as bool?,
 );
 
@@ -1065,8 +1065,8 @@ Map<String, dynamic> _$UserRoleToJson(UserRole instance) => <String, dynamic>{
   'color': ?instance.color,
   'iconUrl': ?const NullableUriConverter().toJson(instance.iconUrl),
   'description': ?instance.description,
-  'isModerator': instance.isModerator,
-  'isAdministrator': instance.isAdministrator,
+  'isModerator': ?instance.isModerator,
+  'isAdministrator': ?instance.isAdministrator,
   'isRainbow': ?instance.isRainbow,
 };
 
