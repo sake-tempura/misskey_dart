@@ -2,6 +2,17 @@ import 'package:misskey_dart/misskey_dart.dart';
 import 'package:misskey_dart/src/services/api_service.dart';
 
 class const MisskeyFederation({required final ApiService _apiService}) {
+  /// 自身のサーバーが保持する外部サーバーの一覧を取得します。
+  Future<Iterable<FederationShowInstanceResponse>> instances(
+    FederationInstancesRequest request,
+  ) async {
+    final response = await _apiService.post<List>(
+      "federation/instances",
+      request.toJson(),
+    );
+    return response.map((e) => FederationShowInstanceResponse.fromJson(e));
+  }
+
   /// 自身のサーバーが保持する外部サーバーの情報を取得します。
   Future<FederationShowInstanceResponse> showInstance(
     FederationShowInstanceRequest request,

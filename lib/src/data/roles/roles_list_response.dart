@@ -20,11 +20,15 @@ class const RolesListResponse({
   required final bool isPublic,
   required final bool isAdministrator,
   required final bool isModerator,
+  final String? permissionGroup,
   required final bool isExplorable,
+  final bool? isRainbow,
   required final bool asBadge,
+  final bool? preserveAssignmentOnMoveAccount,
   required final bool canEditMembersByModerator,
   required final int displayOrder,
   required final int usersCount,
+  final bool? isOwner,
 }) with _$RolesListResponse {
   factory fromJson(Map<String, dynamic> json) =>
       _$RolesListResponseFromJson(json);
