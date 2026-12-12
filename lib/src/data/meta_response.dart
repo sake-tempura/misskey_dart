@@ -25,6 +25,7 @@ class const MetaResponse({
   final bool? disableRegistration,
   final bool? emailRequiredForSignup,
   final bool? approvalRequiredForSignup,
+  final bool? enableSignupRateLimit,
   final bool? enableHcaptcha,
   final String? hcaptchaSiteKey,
   final bool? enableMcaptcha,
