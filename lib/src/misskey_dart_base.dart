@@ -176,6 +176,38 @@ class Misskey._({
     return InviteCheckResponse.fromJson(response);
   }
 
+  /// 招待コードを発行します。
+  Future<InviteCode> inviteCreate(InviteCreateRequest request) async {
+    final response = await apiService.post<Map<String, dynamic>>(
+      "invite/create",
+      request.toJson(),
+    );
+    return InviteCode.fromJson(response);
+  }
+
+  /// 自分が発行した招待コードの一覧を取得します。
+  Future<Iterable<InviteCode>> inviteList(InviteListRequest request) async {
+    final response = await apiService.post<List>(
+      "invite/list",
+      request.toJson(),
+    );
+    return response.map((e) => InviteCode.fromJson(e));
+  }
+
+  /// 招待コードの残り発行数を取得します。
+  Future<InviteLimitResponse> inviteLimit() async {
+    final response = await apiService.post<Map<String, dynamic>>(
+      "invite/limit",
+      {},
+    );
+    return InviteLimitResponse.fromJson(response);
+  }
+
+  /// 未使用の招待コードを削除します。
+  Future<void> inviteDelete(InviteDeleteRequest request) async {
+    await apiService.post("invite/delete", request.toJson());
+  }
+
   /// local/remoteのavatar decorationを検索します。
   Future<Iterable<GetAvatarDecorationsResponse>> searchAvatarDecorations(
     SearchAvatarDecorationsRequest request,

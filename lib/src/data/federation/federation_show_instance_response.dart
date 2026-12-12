@@ -30,6 +30,7 @@ class const FederationShowInstanceResponse({
   final String? maintainerEmail,
   final bool? isSilenced,
   final bool? isMediaSilenced,
+  final bool? isQuarantineLimited,
   @NullableUriConverter() final Uri? iconUrl,
   @NullableUriConverter() final Uri? faviconUrl,
   @NullableColorConverter() final int? themeColor,
@@ -48,4 +49,5 @@ enum SuspensionState {
   manuallySuspended,
   goneSuspended,
   autoSuspendedForNotResponding,
+  softwareSuspended,
 }

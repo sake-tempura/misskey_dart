@@ -35,6 +35,7 @@ FederationShowInstanceResponse _$FederationShowInstanceResponseFromJson(
   maintainerEmail: json['maintainerEmail'] as String?,
   isSilenced: json['isSilenced'] as bool?,
   isMediaSilenced: json['isMediaSilenced'] as bool?,
+  isQuarantineLimited: json['isQuarantineLimited'] as bool?,
   iconUrl: const NullableUriConverter().fromJson(json['iconUrl'] as String?),
   faviconUrl: const NullableUriConverter().fromJson(
     json['faviconUrl'] as String?,
@@ -78,6 +79,7 @@ Map<String, dynamic> _$FederationShowInstanceResponseToJson(
   'maintainerEmail': ?instance.maintainerEmail,
   'isSilenced': ?instance.isSilenced,
   'isMediaSilenced': ?instance.isMediaSilenced,
+  'isQuarantineLimited': ?instance.isQuarantineLimited,
   'iconUrl': ?const NullableUriConverter().toJson(instance.iconUrl),
   'faviconUrl': ?const NullableUriConverter().toJson(instance.faviconUrl),
   'themeColor': ?const NullableColorConverter().toJson(instance.themeColor),
@@ -98,6 +100,7 @@ const _$SuspensionStateEnumMap = {
   SuspensionState.goneSuspended: 'goneSuspended',
   SuspensionState.autoSuspendedForNotResponding:
       'autoSuspendedForNotResponding',
+  SuspensionState.softwareSuspended: 'softwareSuspended',
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(
