@@ -1035,7 +1035,7 @@ abstract mixin class $UserRoleCopyWith<$Res>  {
   factory $UserRoleCopyWith(UserRole value, $Res Function(UserRole) _then) = _$UserRoleCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String? color,@NullableUriConverter() Uri? iconUrl, String? description, bool isModerator, bool isAdministrator, bool? isRainbow
+ String id, String name, String? color,@NullableUriConverter() Uri? iconUrl, String? description, bool? isModerator, bool? isAdministrator, bool? isRainbow
 });
 
 
@@ -1052,16 +1052,16 @@ class _$UserRoleCopyWithImpl<$Res>
 
 /// Create a copy of UserRole
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? color = freezed,Object? iconUrl = freezed,Object? description = freezed,Object? isModerator = null,Object? isAdministrator = null,Object? isRainbow = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? color = freezed,Object? iconUrl = freezed,Object? description = freezed,Object? isModerator = freezed,Object? isAdministrator = freezed,Object? isRainbow = freezed,}) {
   return _then(UserRole(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,color: freezed == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
 as String?,iconUrl: freezed == iconUrl ? _self.iconUrl : iconUrl // ignore: cast_nullable_to_non_nullable
 as Uri?,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String?,isModerator: null == isModerator ? _self.isModerator : isModerator // ignore: cast_nullable_to_non_nullable
-as bool,isAdministrator: null == isAdministrator ? _self.isAdministrator : isAdministrator // ignore: cast_nullable_to_non_nullable
-as bool,isRainbow: freezed == isRainbow ? _self.isRainbow : isRainbow // ignore: cast_nullable_to_non_nullable
+as String?,isModerator: freezed == isModerator ? _self.isModerator : isModerator // ignore: cast_nullable_to_non_nullable
+as bool?,isAdministrator: freezed == isAdministrator ? _self.isAdministrator : isAdministrator // ignore: cast_nullable_to_non_nullable
+as bool?,isRainbow: freezed == isRainbow ? _self.isRainbow : isRainbow // ignore: cast_nullable_to_non_nullable
 as bool?,
   ));
 }
