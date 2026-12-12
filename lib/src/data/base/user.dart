@@ -87,6 +87,7 @@ abstract class UserDetailed implements User {
   bool? get usePasswordLessLogin;
   bool? get securityKeys;
   List<UserRole>? get roles;
+  List<UserRole>? get communityRoles;
   String? get memo;
   String? get moderationNote;
 
@@ -221,6 +222,7 @@ class const UserDetailedNotMe({
   // Added in Misskey 11.24.0, Removed in Misskey 2024.10.0
   @override final bool? securityKeys,
   @override final List<UserRole>? roles,
+  @override final List<UserRole>? communityRoles,
   @override final String? memo,
   @override final String? moderationNote,
 }) with _$UserDetailedNotMe implements UserDetailed {
@@ -314,6 +316,7 @@ class const UserDetailedNotMeWithRelations({
   // Added in Misskey 11.24.0, Removed in Misskey 2024.10.0
   @override final bool? securityKeys,
   @override final List<UserRole>? roles,
+  @override final List<UserRole>? communityRoles,
   @override final String? memo,
   @override final String? moderationNote,
   required final bool isFollowing,
@@ -424,6 +427,7 @@ class const MeDetailed({
   // Removed in Misskey 2024.10.0
   @override final bool? securityKeys,
   @override final List<UserRole>? roles,
+  @override final List<UserRole>? communityRoles,
   @override final String? memo,
   @override final String? moderationNote,
   final String? avatarId,
