@@ -48,8 +48,14 @@ void main() {
         color: '#ff00ff',
         iconUrl: null,
         isPublic: true,
-      ).toJson()['isPublic'],
-      isTrue,
+      ).toJson(),
+      {
+        'name': 'role',
+        'description': 'description',
+        'color': '#ff00ff',
+        'iconUrl': null,
+        'isPublic': true,
+      },
     );
   });
 

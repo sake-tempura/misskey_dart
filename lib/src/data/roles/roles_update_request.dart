@@ -9,8 +9,8 @@ class const RolesUpdateRequest({
   required final String roleId,
   required final String name,
   required final String description,
-  required final String? color,
-  required final String? iconUrl,
+  @JsonKey(includeIfNull: true) required final String? color,
+  @JsonKey(includeIfNull: true) required final String? iconUrl,
   required final bool isPublic,
 }) with _$RolesUpdateRequest {
   factory fromJson(Map<String, dynamic> json) =>
