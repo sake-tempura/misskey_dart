@@ -20,6 +20,7 @@ enum NotificationType {
   unblocked,
   loginFailed,
   llmModerationQueue,
+  llmJobCompleted,
   roleAssigned,
   chatRoomInvitationReceived,
   achievementEarned,

@@ -36,6 +36,16 @@ NotesDraftsUpdateRequest _$NotesDraftsUpdateRequestFromJson(
     const EpocTimeDateTimeConverter().fromJson,
   ),
   isActuallyScheduled: json['isActuallyScheduled'] as bool?,
+  scheduledDelete: json['scheduledDelete'] == null
+      ? null
+      : NotesScheduledDelete.fromJson(
+          json['scheduledDelete'] as Map<String, dynamic>,
+        ),
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$NotesDraftsUpdateRequestToJson(
@@ -60,6 +70,8 @@ Map<String, dynamic> _$NotesDraftsUpdateRequestToJson(
     const EpocTimeDateTimeConverter().toJson,
   ),
   'isActuallyScheduled': ?instance.isActuallyScheduled,
+  'scheduledDelete': ?instance.scheduledDelete?.toJson(),
+  'deliveryTargets': ?instance.deliveryTargets?.toJson(),
 };
 
 const _$NoteVisibilityEnumMap = {

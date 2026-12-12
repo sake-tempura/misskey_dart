@@ -45,6 +45,11 @@ NotesScheduleCreateRequest _$NotesScheduleCreateRequestFromJson(
       : ScheduledDelete.fromJson(
           json['scheduledDelete'] as Map<String, dynamic>,
         ),
+  deliveryTargets: json['deliveryTargets'] == null
+      ? null
+      : NoteDeliveryTargets.fromJson(
+          json['deliveryTargets'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$NotesScheduleCreateRequestToJson(
@@ -70,6 +75,7 @@ Map<String, dynamic> _$NotesScheduleCreateRequestToJson(
   'event': ?instance.event,
   'scheduleNote': instance.scheduleNote.toJson(),
   'scheduledDelete': ?instance.scheduledDelete?.toJson(),
+  'deliveryTargets': ?instance.deliveryTargets?.toJson(),
 };
 
 const _$NoteVisibilityEnumMap = {

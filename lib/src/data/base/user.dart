@@ -761,6 +761,7 @@ class const NotificationRecieveConfigs({
   final NotificationRecieveConfig? login,
   final NotificationRecieveConfig? createToken,
   final NotificationRecieveConfig? llmModerationQueue,
+  final NotificationRecieveConfig? llmJobCompleted,
   @JsonKey(includeFromJson: false, includeToJson: false)
   final Map<String, Object?> additionalConfigs = const {},
 }) with _$NotificationRecieveConfigs {
@@ -791,6 +792,7 @@ class const NotificationRecieveConfigs({
     'login',
     'createToken',
     'llmModerationQueue',
+    'llmJobCompleted',
   };
 
   factory fromJson(Map<String, Object?> json) {

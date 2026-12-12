@@ -292,6 +292,58 @@ class MisskeyNotes({required final ApiService _apiService}) {
     );
   }
 
+  /// Tempuraのserver-provided LLM background jobを作成します。
+  Future<NotesLlmJobsCreateResponse> llmJobsCreate(
+    NotesLlmJobsCreateRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/llm-jobs/create",
+      request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return NotesLlmJobsCreateResponse.fromJson(response);
+  }
+
+  /// Tempuraのserver-provided LLM background jobを取得します。
+  Future<NotesLlmJobsShowResponse> llmJobsShow(
+    NotesLlmJobsShowRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/llm-jobs/show",
+      request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return NotesLlmJobsShowResponse.fromJson(response);
+  }
+
+  /// 自分のTempura server-provided LLM background job一覧を取得します。
+  Future<NotesLlmJobsListResponse> llmJobsList(
+    NotesLlmJobsListRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/llm-jobs/list",
+      request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return NotesLlmJobsListResponse.fromJson(response);
+  }
+
+  /// Tempuraのserver-provided LLM background jobをキャンセルします。
+  Future<NotesLlmJobsCancelResponse> llmJobsCancel(
+    NotesLlmJobsCancelRequest request, {
+    CancelToken? cancelToken,
+  }) async {
+    final response = await _apiService.post<Map<String, dynamic>>(
+      "notes/llm-jobs/cancel",
+      request.toJson(),
+      cancelToken: cancelToken,
+    );
+    return NotesLlmJobsCancelResponse.fromJson(response);
+  }
+
   /// server/user-specified LLMのモデル一覧を取得します。
   Future<NotesLlmModelsResponse> llmModels(
     NotesLlmModelsRequest request, {

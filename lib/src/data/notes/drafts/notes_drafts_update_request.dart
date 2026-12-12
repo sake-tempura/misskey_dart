@@ -23,6 +23,8 @@ class const NotesDraftsUpdateRequest({
   final NotesCreatePollRequest? poll,
   @EpocTimeDateTimeConverter() final DateTime? scheduledAt,
   final bool? isActuallyScheduled,
+  final NotesScheduledDelete? scheduledDelete,
+  final NoteDeliveryTargets? deliveryTargets,
 }) with _$NotesDraftsUpdateRequest {
   factory fromJson(Map<String, Object?> json) =>
       _$NotesDraftsUpdateRequestFromJson(json);

@@ -58,6 +58,9 @@ class const PushNotificationBody({
   final String? fileId,
   final String? message,
   final String? ip,
+  final String? jobId,
+  final String? purpose,
+  final String? jobStatus,
   final String? errorType, // CherryPick
   final ScheduledNote? draft, // MisskeyIO
 }) with _$PushNotificationBody {
