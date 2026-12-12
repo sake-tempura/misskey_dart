@@ -19,7 +19,7 @@ Map<String, dynamic> _$RolesAddRequestToJson(RolesAddRequest instance) =>
     <String, dynamic>{
       'name': instance.name,
       'description': instance.description,
-      'color': ?instance.color,
-      'iconUrl': ?instance.iconUrl,
+      'color': instance.color,
+      'iconUrl': instance.iconUrl,
       'isPublic': instance.isPublic,
     };

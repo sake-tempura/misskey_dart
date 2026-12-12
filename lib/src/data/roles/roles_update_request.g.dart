@@ -21,7 +21,7 @@ Map<String, dynamic> _$RolesUpdateRequestToJson(RolesUpdateRequest instance) =>
       'roleId': instance.roleId,
       'name': instance.name,
       'description': instance.description,
-      'color': ?instance.color,
-      'iconUrl': ?instance.iconUrl,
+      'color': instance.color,
+      'iconUrl': instance.iconUrl,
       'isPublic': instance.isPublic,
     };

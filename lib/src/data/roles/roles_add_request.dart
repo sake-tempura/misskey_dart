@@ -8,8 +8,8 @@ part 'roles_add_request.g.dart';
 class const RolesAddRequest({
   required final String name,
   required final String description,
-  required final String? color,
-  required final String? iconUrl,
+  @JsonKey(includeIfNull: true) required final String? color,
+  @JsonKey(includeIfNull: true) required final String? iconUrl,
   required final bool isPublic,
 }) with _$RolesAddRequest {
   factory fromJson(Map<String, dynamic> json) =>

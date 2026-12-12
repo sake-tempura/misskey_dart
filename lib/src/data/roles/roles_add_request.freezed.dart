@@ -52,7 +52,7 @@ abstract mixin class $RolesAddRequestCopyWith<$Res>  {
   factory $RolesAddRequestCopyWith(RolesAddRequest value, $Res Function(RolesAddRequest) _then) = _$RolesAddRequestCopyWithImpl;
 @useResult
 $Res call({
- String name, String description, String? color, String? iconUrl, bool isPublic
+ String name, String description,@JsonKey(includeIfNull: true) String? color,@JsonKey(includeIfNull: true) String? iconUrl, bool isPublic
 });
 
 
