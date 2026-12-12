@@ -227,6 +227,9 @@ UserDetailedNotMe _$UserDetailedNotMeFromJson(
   roles: (json['roles'] as List<dynamic>?)
       ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
       .toList(),
+  communityRoles: (json['communityRoles'] as List<dynamic>?)
+      ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
+      .toList(),
   memo: json['memo'] as String?,
   moderationNote: json['moderationNote'] as String?,
 );
@@ -308,6 +311,7 @@ Map<String, dynamic> _$UserDetailedNotMeToJson(
   'usePasswordLessLogin': ?instance.usePasswordLessLogin,
   'securityKeys': ?instance.securityKeys,
   'roles': ?instance.roles?.map((e) => e.toJson()).toList(),
+  'communityRoles': ?instance.communityRoles?.map((e) => e.toJson()).toList(),
   'memo': ?instance.memo,
   'moderationNote': ?instance.moderationNote,
 };
@@ -456,6 +460,9 @@ UserDetailedNotMeWithRelations _$UserDetailedNotMeWithRelationsFromJson(
   roles: (json['roles'] as List<dynamic>?)
       ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
       .toList(),
+  communityRoles: (json['communityRoles'] as List<dynamic>?)
+      ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
+      .toList(),
   memo: json['memo'] as String?,
   moderationNote: json['moderationNote'] as String?,
   isFollowing: json['isFollowing'] as bool,
@@ -551,6 +558,7 @@ Map<String, dynamic> _$UserDetailedNotMeWithRelationsToJson(
   'usePasswordLessLogin': ?instance.usePasswordLessLogin,
   'securityKeys': ?instance.securityKeys,
   'roles': ?instance.roles?.map((e) => e.toJson()).toList(),
+  'communityRoles': ?instance.communityRoles?.map((e) => e.toJson()).toList(),
   'memo': ?instance.memo,
   'moderationNote': ?instance.moderationNote,
   'isFollowing': instance.isFollowing,
@@ -696,6 +704,9 @@ MeDetailed _$MeDetailedFromJson(Map<String, dynamic> json) => MeDetailed(
   usePasswordLessLogin: json['usePasswordLessLogin'] as bool?,
   securityKeys: json['securityKeys'] as bool?,
   roles: (json['roles'] as List<dynamic>?)
+      ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  communityRoles: (json['communityRoles'] as List<dynamic>?)
       ?.map((e) => UserRole.fromJson(e as Map<String, dynamic>))
       .toList(),
   memo: json['memo'] as String?,
@@ -875,6 +886,7 @@ Map<String, dynamic> _$MeDetailedToJson(
   'usePasswordLessLogin': ?instance.usePasswordLessLogin,
   'securityKeys': ?instance.securityKeys,
   'roles': ?instance.roles?.map((e) => e.toJson()).toList(),
+  'communityRoles': ?instance.communityRoles?.map((e) => e.toJson()).toList(),
   'memo': ?instance.memo,
   'moderationNote': ?instance.moderationNote,
   'avatarId': ?instance.avatarId,
@@ -1044,6 +1056,7 @@ UserRole _$UserRoleFromJson(Map<String, dynamic> json) => UserRole(
   description: json['description'] as String?,
   isModerator: json['isModerator'] as bool,
   isAdministrator: json['isAdministrator'] as bool,
+  isRainbow: json['isRainbow'] as bool?,
 );
 
 Map<String, dynamic> _$UserRoleToJson(UserRole instance) => <String, dynamic>{
@@ -1054,6 +1067,7 @@ Map<String, dynamic> _$UserRoleToJson(UserRole instance) => <String, dynamic>{
   'description': ?instance.description,
   'isModerator': instance.isModerator,
   'isAdministrator': instance.isAdministrator,
+  'isRainbow': ?instance.isRainbow,
 };
 
 UserAchievement _$UserAchievementFromJson(Map<String, dynamic> json) =>
